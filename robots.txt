@@ -1,4 +1,5 @@
 # OmniHub is a private work umbrella. Do not crawl any path.
+# Personal pages under /personal are especially not for indexing or linking.
 
 User-agent: *
 Disallow: /

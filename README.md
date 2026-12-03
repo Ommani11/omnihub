@@ -26,3 +26,7 @@ Vulnerable Customer Explainer hosts a guidance video on identifying and supporti
 Finance Reflection Guide is a plain-language take-home reflection and clarity guide covering PCP, HP and PCH options, with diagrams, accessibility features, and a customer checklist.
 
 Automotive Finance Foundation is an external compliance training site.
+
+## Personal pages
+
+The `/personal` directory is a private stub for occasional personal pages. It is deliberately not linked from the umbrella landing page. All paths, including `/personal`, are disallowed in `robots.txt` and carry `X-Robots-Tag: noindex, nofollow, noai, noimageai` headers.

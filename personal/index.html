@@ -18,7 +18,10 @@
     .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); margin-bottom: 12px; }
     h1 { font-family: Fraunces, serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; margin-bottom: 16px; }
     p { color: var(--mist); font-size: 1.05rem; max-width: 42ch; margin: 0 auto 24px; }
-    .note { font-size: 0.9rem; opacity: 0.7; }
+    .note { font-size: 0.9rem; opacity: 0.7; margin-bottom: 32px; }
+    .links { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    a.page-link { display: inline-block; padding: 12px 20px; background: var(--navy); color: var(--paper); text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid color-mix(in oklab, white 15%, transparent); }
+    a.page-link:hover { background: #1e4b8a; }
   </style>
 </head>
 <body>
@@ -27,6 +30,9 @@
     <h1>Personal space</h1>
     <p>This area is for occasional personal pages. It is not listed on the OmniHub umbrella and is blocked from indexing and crawling.</p>
     <p class="note">Drop pages here as needed. They stay unlinked from the main hub.</p>
+    <div class="links">
+      <a class="page-link" href="/personal/mattress">Super King Mattress Comparison & Showroom Checklist</a>
+    </div>
   </div>
 </body>
 </html>

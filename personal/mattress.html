@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super King Mattress Comparison &amp; Showroom Checklist</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#143665',
+            brandNavyDark: '#0e2647',
+            brandSlate: '#475569',
+            brandLight: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Arial', 'Helvetica Neue', 'Helvetica', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Clean custom styling and print rules */
+    body {
+      font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth custom checkbox styling */
+    .check-item input[type="checkbox"] {
+      accent-color: #143665;
+      width: 1.25rem;
+      height: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Print-ready layout optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 12px !important;
+      }
+      .print-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      table {
+        font-size: 9pt !important;
+      }
+      th, td {
+        padding: 6px 8px !important;
+      }
+      textarea {
+        border: 1px solid #cbd5e1 !important;
+        resize: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandNavy selection:text-white pb-16">
+
+  <!-- Top Utility Bar -->
+  <div class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-600">
+        <span id="saveIndicatorDot" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span id="saveStatusText">Saved automatically in browser</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brandNavy text-white hover:bg-brandNavyDark transition shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / Save PDF
+        </button>
+        <button type="button" id="openResetModalBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 border border-slate-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset All Checks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="print-container max-w-6xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
+
+    <!-- Header Section -->
+    <header class="print-card bg-brandNavy text-white rounded-xl p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide uppercase mb-2">
+            Back Pain Relief Guide
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+            Super King Mattress Comparison &amp; Showroom Checklist
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-200">
+            Pocket Sprung Options Under £400 | Straiton Retail Park, Edinburgh
+          </p>
+        </div>
+        <div class="bg-white/10 rounded-lg p-3.5 text-xs sm:text-sm text-slate-100 border border-white/15 shrink-0">
+          <div class="font-bold text-white mb-0.5">Target Spec Summary</div>
+          <div>Size: Super King (6ft x 6ft 6in)</div>
+          <div>Ideal Budget: £200 to £300 (Max £400)</div>
+          <div>Core Type: Individual Pocket Springs</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Decision Guide -->
+    <section class="print-card bg-white rounded-xl p-5 sm:p-6 shadow-sm border border-slate-200">
+      <div class="flex items-center gap-2.5 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-brandNavy/10 text-brandNavy flex items-center justify-center font-bold">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-brandNavy">Which One to Test First?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-brandNavy mb-1">Back or Front Sleepers</div>
+          <p class="text-slate-700 leading-relaxed">
+            Start with <strong>IKEA VALEVÅG (Firm)</strong> or <strong>Dreams Maidstone 1000</strong> for firm lumbar resistance and straight spinal alignment.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-brandNavy mb-1">Side Sleepers</div>
+          <p class="text-slate-700 leading-relaxed">
+            Start with <strong>Bensons Simply Support (Medium)</strong> so hips and shoulders sink slightly without painful pressure points.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-brandNavy mb-1">One Single Showroom Trip</div>
+          <p class="text-slate-700 leading-relaxed">
+            All three showrooms sit within minutes of each other at <strong>Straiton Retail Park</strong>, making back-to-back testing quick and easy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Table -->
+    <section class="print-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-brandNavy">Side-by-Side Mattress Comparison</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">All prices reflect Super King (180 x 200 cm) pocket sprung models</p>
+        </div>
+        <span class="no-print text-xs text-slate-400 sm:hidden">Swipe table left/right to compare &rarr;</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+              <th class="py-3.5 px-4 font-bold w-1/5">Feature</th>
+              <th class="py-3.5 px-4 font-bold text-brandNavy w-[26.6%]">
+                1. IKEA VALEVÅG
+                <span class="block text-[11px] font-normal normal-case text-emerald-700 mt-0.5">Best Ideal-Budget Pick</span>
+              </th>
+              <th class="py-3.5 px-4 font-bold text-brandNavy w-[26.6%]">
+                2. Bensons Simply Support
+                <span class="block text-[11px] font-normal normal-case text-blue-700 mt-0.5">Best Tension Choice</span>
+              </th>
+              <th class="py-3.5 px-4 font-bold text-brandNavy w-[26.6%]">
+                3. Dreams Maidstone 1000
+                <span class="block text-[11px] font-normal normal-case text-slate-600 mt-0.5">Best Traditional Support</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Price (Super King)</td>
+              <td class="py-3 px-4 font-bold text-base text-brandNavy">£299 <span class="text-xs font-normal text-emerald-700 block">Within £200 to £300 target</span></td>
+              <td class="py-3 px-4 font-bold text-base text-brandNavy">£339.99 <span class="text-xs font-normal text-slate-500 block">Mid-budget value</span></td>
+              <td class="py-3 px-4 font-bold text-base text-brandNavy">£369 <span class="text-xs font-normal text-slate-500 block">Under £400 ceiling</span></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Firmness Options</td>
+              <td class="py-3 px-4 text-slate-800">Medium-Firm or Firm</td>
+              <td class="py-3 px-4 text-slate-800"><strong>Medium</strong> or <strong>Firm</strong></td>
+              <td class="py-3 px-4 text-slate-800">Firm</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Depth &amp; Build</td>
+              <td class="py-3 px-4 text-slate-700">24cm depth; 5 comfort zones + foam layer</td>
+              <td class="py-3 px-4 text-slate-700">22cm depth; pocket sprung + recycled polyester</td>
+              <td class="py-3 px-4 text-slate-700">24cm depth; 1,000 pocket springs</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Sleep Trial</td>
+              <td class="py-3 px-4 text-slate-700"><strong>365-night exchange</strong> (£25 collection)</td>
+              <td class="py-3 px-4 text-slate-700">40-night comfort exchange</td>
+              <td class="py-3 px-4 text-slate-700">100-night sleep guarantee</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Delivery &amp; Setup</td>
+              <td class="py-3 px-4 text-slate-700">Take home rolled in car, or paid delivery</td>
+              <td class="py-3 px-4 text-slate-700"><strong>Room-of-choice delivery included</strong></td>
+              <td class="py-3 px-4 text-slate-700">Paid delivery; <strong>old mattress removal option</strong></td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-slate-700 bg-slate-50/60">Where to Test</td>
+              <td class="py-3 px-4 font-medium text-slate-800">IKEA Straiton</td>
+              <td class="py-3 px-4 font-medium text-slate-800">Straiton or Craigleith</td>
+              <td class="py-3 px-4 font-medium text-slate-800">Straiton or Craigleith</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-emerald-800 bg-emerald-50/40">Main Advantage</td>
+              <td class="py-3 px-4 text-slate-700 bg-emerald-50/20">Hits £200 to £300 ideal budget and 1-year exchange</td>
+              <td class="py-3 px-4 text-slate-700 bg-emerald-50/20">Medium tension option for side sleepers</td>
+              <td class="py-3 px-4 text-slate-700 bg-emerald-50/20">Strongest lumbar spring support and easy disposal</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-amber-800 bg-amber-50/40">Main Trade-off</td>
+              <td class="py-3 px-4 text-slate-700 bg-amber-50/20">Softer edges when sitting on side</td>
+              <td class="py-3 px-4 text-slate-700 bg-amber-50/20">Thinner comfort padding</td>
+              <td class="py-3 px-4 text-slate-700 bg-amber-50/20">Highest price near £400 ceiling</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Showroom Evaluation Checklists -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-brandNavy">Showroom Evaluation Checklists</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Tick off each check in-store. Progress saves automatically on this device.
+          </p>
+        </div>
+        <div id="winnerBanner" class="hidden text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-lg">
+          Current Top Pick: <span id="winnerNameText"></span>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="checklistCardsContainer" class="print-grid-3 grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Bottom Utility Bar -->
+    <footer class="no-print bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs text-slate-500">
+        Tip: Use <strong>Print / Save PDF</strong> to export your completed showroom notes and scores.
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brandNavy text-white hover:bg-brandNavyDark transition cursor-pointer">
+          Print / Save PDF
+        </button>
+        <button type="button" id="bottomResetBtn" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 border border-slate-300 transition cursor-pointer">
+          Reset All Checks
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (Replaces native confirm) -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-brandNavy">Reset All Showroom Checks?</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        This will clear all checked boxes, tension selections, comfort ratings, notes, and your Top Pick selection from browser memory.
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="cancelResetBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="confirmResetBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Configuration for the 3 Super King Mattresses and 5-Point Showroom Checklist
+     */
+    const STORAGE_KEY = 'edinburgh_superking_mattress_checklist_v1';
+
+    const MATTRESSES = [
+      {
+        id: 'ikea_valevag',
+        number: 'Option 1',
+        name: 'IKEA VALEVÅG',
+        vendor: 'IKEA Straiton',
+        price: '£299',
+        tensions: ['Medium-Firm', 'Firm'],
+        defaultTension: 'Firm'
+      },
+      {
+        id: 'bensons_simply',
+        number: 'Option 2',
+        name: 'Bensons Simply Support',
+        vendor: 'Straiton / Craigleith',
+        price: '£339.99',
+        tensions: ['Medium', 'Firm'],
+        defaultTension: 'Medium'
+      },
+      {
+        id: 'dreams_maidstone',
+        number: 'Option 3',
+        name: 'Dreams Maidstone 1000',
+        vendor: 'Straiton / Craigleith',
+        price: '£369',
+        tensions: ['Firm'],
+        defaultTension: 'Firm'
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      '5-to-10-minute lie-down test completed in normal sleeping position',
+      'No hollow gap under the lower back (lumbar curve supported)',
+      'Hips and shoulders feel cushioned without painful pressure points',
+      'Spine stays straight when lying on side (no sagging or bowing)',
+      'Edge feels stable when sitting on the side or getting out of bed'
+    ];
+
+    /**
+     * Default state generator
+     */
+    function getDefaultState() {
+      const state = {
+        winnerId: null,
+        items: {}
+      };
+      MATTRESSES.forEach(m => {
+        state.items[m.id] = {
+          tension: m.defaultTension,
+          checks: [false, false, false, false, false],
+          rating: 0,
+          notes: ''
+        };
+      });
+      return state;
+    }
+
+    /**
+     * Load state safely from localStorage
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = getDefaultState();
+        // Merge safely in case schema updates
+        base.winnerId = parsed.winnerId || null;
+        MATTRESSES.forEach(m => {
+          if (parsed.items && parsed.items[m.id]) {
+            base.items[m.id] = {
+              tension: parsed.items[m.id].tension || m.defaultTension,
+              checks: Array.isArray(parsed.items[m.id].checks) && parsed.items[m.id].checks.length === 5
+                ? parsed.items[m.id].checks
+                : [false, false, false, false, false],
+              rating: Number(parsed.items[m.id].rating) || 0,
+              notes: typeof parsed.items[m.id].notes === 'string' ? parsed.items[m.id].notes : ''
+            };
+          }
+        });
+        return base;
+      } catch (e) {
+        console.error('Error loading state from localStorage:', e);
+        return getDefaultState();
+      }
+    }
+
+    let appState = loadState();
+
+    /**
+     * Save state to localStorage and flash subtle confirmation
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const statusText = document.getElementById('saveStatusText');
+        const dot = document.getElementById('saveIndicatorDot');
+        if (statusText && dot) {
+          statusText.textContent = 'Saved just now';
+          dot.classList.remove('bg-emerald-500');
+          dot.classList.add('bg-blue-500');
+          clearTimeout(window.saveFeedbackTimer);
+          window.saveFeedbackTimer = setTimeout(() => {
+            statusText.textContent = 'Saved automatically in browser';
+            dot.classList.remove('bg-blue-500');
+            dot.classList.add('bg-emerald-500');
+          }, 1200);
+        }
+      } catch (e) {
+        console.error('Error saving state to localStorage:', e);
+      }
+    }
+
+    /**
+     * Render all 3 interactive mattress evaluation cards
+     */
+    function renderCards() {
+      const container = document.getElementById('checklistCardsContainer');
+      const winnerBanner = document.getElementById('winnerBanner');
+      const winnerNameText = document.getElementById('winnerNameText');
+
+      // Update top winner banner
+      if (appState.winnerId) {
+        const winMattress = MATTRESSES.find(m => m.id === appState.winnerId);
+        if (winMattress) {
+          winnerBanner.classList.remove('hidden');
+          winnerNameText.textContent = `${winMattress.name} (${winMattress.price})`;
+        } else {
+          winnerBanner.classList.add('hidden');
+        }
+      } else {
+        winnerBanner.classList.add('hidden');
+      }
+
+      container.innerHTML = '';
+
+      MATTRESSES.forEach(mattress => {
+        const data = appState.items[mattress.id];
+        const isWinner = appState.winnerId === mattress.id;
+        const completedCount = data.checks.filter(Boolean).length;
+
+        const card = document.createElement('article');
+        card.className = `print-card bg-white rounded-xl shadow-sm border-2 transition-all flex flex-col justify-between ${
+          isWinner ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-slate-200'
+        }`;
+
+        // Tension selector buttons HTML
+        const tensionOptions = ['Medium', 'Medium-Firm', 'Firm'];
+        const tensionButtonsHtml = tensionOptions.map(t => {
+          const isSelected = data.tension === t;
+          const isAvailable = mattress.tensions.includes(t);
+          return `
+            <button type="button"
+              onclick="setTension('${mattress.id}', '${t}')"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                isSelected
+                  ? 'bg-brandNavy text-white border-brandNavy shadow-xs'
+                  : isAvailable
+                    ? 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                    : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100'
+              }"
+              title="${isAvailable ? 'Available for this model' : 'Not standard for this model'}">
+              ${t}
+            </button>
+          `;
+        }).join('');
+
+        // Checklist items HTML
+        const checklistHtml = CHECKLIST_ITEMS.map((label, idx) => {
+          const checked = data.checks[idx];
+          return `
+            <label class="check-item flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer select-none transition">
+              <input type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleCheck('${mattress.id}', ${idx}, this.checked)"
+                class="mt-0.5 rounded border-slate-300 shrink-0">
+              <span class="text-xs sm:text-sm leading-snug ${checked ? 'text-slate-900 font-medium' : 'text-slate-700'}">
+                ${label}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        // Rating buttons (1 to 5) HTML
+        const ratingButtonsHtml = [1, 2, 3, 4, 5].map(score => {
+          const active = data.rating >= score;
+          return `
+            <button type="button"
+              onclick="setRating('${mattress.id}', ${score})"
+              aria-label="Rate ${score} out of 5"
+              class="w-9 h-9 rounded-lg font-bold text-sm border transition flex items-center justify-center cursor-pointer ${
+                active
+                  ? 'bg-amber-400 text-slate-900 border-amber-500 shadow-xs'
+                  : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
+              }">
+              ${score}
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <!-- Card Header -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 ${isWinner ? 'bg-emerald-50/70' : 'bg-slate-50/70'} rounded-t-xl">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${mattress.number} | ${mattress.vendor}</span>
+                  <h3 class="text-lg font-bold text-brandNavy mt-0.5">${mattress.name}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-bold text-sm text-brandNavy shrink-0">
+                  ${mattress.price}
+                </span>
+              </div>
+
+              <!-- Top Pick Toggle -->
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-600">
+                  Checks: <span class="text-brandNavy font-bold">${completedCount}/5</span>
+                </span>
+                <button type="button"
+                  onclick="toggleWinner('${mattress.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                    isWinner
+                      ? 'bg-emerald-600 text-white border-emerald-700 shadow-xs'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300'
+                  }">
+                  <svg class="w-3.5 h-3.5" fill="${isWinner ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                  </svg>
+                  ${isWinner ? 'Top Pick Selected' : 'Mark as Top Pick'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Tension Tested Selector -->
+            <div class="p-4 sm:p-5 border-b border-slate-100">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Tension Tested in Store
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${tensionButtonsHtml}
+              </div>
+            </div>
+
+            <!-- 5-Point Showroom Checklist -->
+            <div class="p-4 sm:p-5 border-b border-slate-100">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                5-Point Lower Back Support Check
+              </div>
+              <div class="space-y-1">
+                ${checklistHtml}
+              </div>
+            </div>
+          </div>
+
+          <!-- Comfort Rating & Short Notes -->
+          <div class="p-4 sm:p-5 space-y-4 bg-slate-50/40 rounded-b-xl">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Comfort Score (1 to 5)</span>
+                <span class="text-xs font-semibold text-slate-600">${data.rating > 0 ? data.rating + ' / 5' : 'Not rated'}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${ratingButtonsHtml}
+              </div>
+            </div>
+
+            <div>
+              <label for="notes_${mattress.id}" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Showroom Notes
+              </label>
+              <textarea
+                id="notes_${mattress.id}"
+                rows="2"
+                oninput="updateNotes('${mattress.id}', this.value)"
+                placeholder="e.g., Felt too firm on hips, or Loved the lower back support..."
+                class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:border-brandNavy focus:outline-none focus:ring-2 focus:ring-brandNavy/20"
+              >${escapeHtml(data.notes)}</textarea>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * Escape HTML entities safely for textarea content
+     */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Interactive Event Handlers
+     */
+    window.setTension = function(mattressId, tension) {
+      appState.items[mattressId].tension = tension;
+      saveState();
+      renderCards();
+    };
+
+    window.toggleCheck = function(mattressId, index, isChecked) {
+      appState.items[mattressId].checks[index] = isChecked;
+      saveState();
+      renderCards();
+    };
+
+    window.setRating = function(mattressId, score) {
+      // Toggle off if clicking the same active rating
+      if (appState.items[mattressId].rating === score) {
+        appState.items[mattressId].rating = 0;
+      } else {
+        appState.items[mattressId].rating = score;
+      }
+      saveState();
+      renderCards();
+    };
+
+    window.updateNotes = function(mattressId, text) {
+      appState.items[mattressId].notes = text;
+      saveState();
+    };
+
+    window.toggleWinner = function(mattressId) {
+      if (appState.winnerId === mattressId) {
+        appState.winnerId = null;
+      } else {
+        appState.winnerId = mattressId;
+      }
+      saveState();
+      renderCards();
+    };
+
+    /**
+     * Reset Confirmation Modal Logic
+     */
+    const resetModal = document.getElementById('resetModal');
+    const openResetModalBtn = document.getElementById('openResetModalBtn');
+    const bottomResetBtn = document.getElementById('bottomResetBtn');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+    const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+    function openModal() {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    }
+
+    openResetModalBtn.addEventListener('click', openModal);
+    bottomResetBtn.addEventListener('click', openModal);
+    cancelResetBtn.addEventListener('click', closeModal);
+
+    confirmResetBtn.addEventListener('click', () => {
+      appState = getDefaultState();
+      saveState();
+      renderCards();
+      closeModal();
+    });
+
+    // Close modal when clicking outside dialog
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) {
+        closeModal();
+      }
+    });
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+    });
+  </script>
+</body>
+</html>

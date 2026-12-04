@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <title>Compliant 4:5 Social Finance Graphic Generator</title>
+  <style>
+    :root {
+      --navy: #143665;
+      --navy-dark: #0e274a;
+      --navy-light: #e8eef7;
+      --canvas: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* TOP HEADER */
+    .app-header {
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* MAIN WORKBENCH GRID */
+    .workbench {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* CARDS */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* FORM ELEMENTS */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(20, 54, 101, 0.14);
+    }
+
+    .input[readonly] {
+      background: #f8fafc;
+      color: #334155;
+    }
+
+    .textarea {
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-light);
+      border-color: var(--navy);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11.5px;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--red-bg);
+    }
+
+    /* DROPZONE */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--navy);
+      background: var(--navy-light);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* SLIDERS */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .framing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .slider-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* ALERTS & BANNERS */
+    .banner {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      margin-top: 10px;
+      border: 1px solid transparent;
+    }
+
+    .banner-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .banner-red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .banner-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .locked-disclosure {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--navy-light);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .locked-pill {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* COMPLIANCE GATE LIST */
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gate-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      font-size: 12px;
+    }
+
+    .gate-item.pass {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .gate-item.block {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .gate-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .gate-detail {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rag-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rag-pass {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .rag-block {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .attestation-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* RIGHT COLUMN: MODE TABS & CANVAS */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-tab {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .canvas-stage {
+      background: #cbd5e1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .canvas-frame {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #previewCanvas:active {
+      cursor: grabbing;
+    }
+
+    .carousel-subbar {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .slide-pill {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .slide-pill.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* CAPTION BOX */
+    .caption-output {
+      width: 100%;
+      min-height: 125px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      resize: vertical;
+    }
+
+    .fold-preview {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* AUDIT REGISTER TABLE */
+    .register-scroll {
+      overflow-x: auto;
+    }
+
+    table.register-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: left;
+    }
+
+    table.register-table th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.register-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+
+    .reg-thumb {
+      width: 36px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .mono {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+    }
+
+    /* TOAST MESSAGE */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* FINPROM SUB-NAV BAR */
+    .finprom-nav {
+      background-color: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 20px;
+      font-size: 12px;
+    }
+
+    .finprom-nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+    }
+
+    .finprom-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .finprom-nav a:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .finprom-nav a.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .finprom-nav-sep {
+      color: rgba(255, 255, 255, 0.28);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FINPROM NAVIGATION -->
+  <nav class="finprom-nav" aria-label="Financial Promotions navigation">
+    <div class="finprom-nav-inner">
+      <a href="/finprom">&larr; FinProm Index</a>
+      <span class="finprom-nav-sep" aria-hidden="true">|</span>
+      <a href="/finprom/compliant_social_generator" class="active" aria-current="page">4:5 Graphic Generator</a>
+      <a href="/finprom/fb_finprom_wireframe">Compliance Wireframes</a>
+    </div>
+  </nav>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">Compliant 4:5 Social Finance Graphic Generator</h1>
+        <p class="header-sub">
+          Hybrid Serverless Prototype: Deterministic CONC 3 Parser, Locked 1080x1350 Prominence Renderer &amp; FG24/1 Off-Platform Audit Register
+        </p>
+      </div>
+      <span class="header-badge">FCA CONC 3 / FG24/1 / PRIN 2A.5</span>
+    </div>
+  </header>
+
+  <!-- MAIN TWO-COLUMN WORKBENCH -->
+  <main class="workbench">
+
+    <!-- ================================================================= -->
+    <!-- LEFT COLUMN: UPLOAD, PASTE, CONFIG & COMPLIANCE GATE              -->
+    <!-- ================================================================= -->
+    <div class="col-stack">
+
+      <!-- 1. VEHICLE PHOTO UPLOAD & FRAMING -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">1. Vehicle Photo Upload &amp; Extended Zoom Framing</h2>
+          <button type="button" id="resetPhotoBtn" class="btn btn-secondary btn-sm">Reset to Studio Car</button>
+        </div>
+        <div class="panel-body">
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload vehicle image">
+            <div class="dropzone-title">Drag &amp; drop a car photo here, or click to browse</div>
+            <div class="dropzone-sub">Accepts JPG, PNG, or WebP. Drag directly on the preview canvas or use sliders below.</div>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+          </div>
+
+          <div class="framing-actions">
+            <button type="button" id="fitFullCarBtn" class="btn btn-secondary btn-sm">Fit Full Car</button>
+            <button type="button" id="fillFrameBtn" class="btn btn-secondary btn-sm">Fill Frame (100%)</button>
+            <button type="button" id="centerPanBtn" class="btn btn-secondary btn-sm">Center</button>
+          </div>
+
+          <div class="slider-grid">
+            <div class="slider-item">
+              <label for="zoomSlider"><span>Zoom (25% - 250%)</span><span id="zoomVal">100%</span></label>
+              <input type="range" id="zoomSlider" min="25" max="250" value="100" />
+            </div>
+            <div class="slider-item">
+              <label for="panXSlider"><span>Horizontal Pan</span><span id="panXVal">0%</span></label>
+              <input type="range" id="panXSlider" min="-100" max="100" value="0" />
+            </div>
+            <div class="slider-item">
+              <label for="panYSlider"><span>Vertical Pan</span><span id="panYVal">0%</span></label>
+              <input type="range" id="panYSlider" min="-100" max="100" value="0" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PASTE FINANCE EXAMPLE (SMART DETERMINISTIC PARSER) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">2. Paste Finance Example (Smart Deterministic Parser)</h2>
+          <button type="button" id="reparseBtn" class="btn btn-secondary btn-sm">Re-Parse Pasted Text</button>
+        </div>
+        <div class="panel-body">
+          <div class="field">
+            <label for="financePaste">Paste raw PCP finance example from DMS or calculator (pre-admin fee):</label>
+            <textarea id="financePaste" class="textarea" rows="10">Illustrative Finance Example (PCP - 49 months):
+- Duration: 49 months
+- 48 Monthly Payments: £299
+- Customer Deposit: £1,842.61
+- Retail Cash Price: £17,890
+- Optional Final Payment: £7,020
+- Total Amount Payable: £23,214.61
+- Total Amount of Credit: £16,047.39
+- Representative APR: 11.6%
+- Rate of Interest (fixed): 11.0% nominal</textarea>
+          </div>
+          <div id="adminFeeBanner" class="banner banner-green"></div>
+          <div id="sanitiseBanner" class="banner banner-amber hidden"></div>
+        </div>
+      </section>
+
+      <!-- 3. VEHICLE DETAILS & MISSING MANDATORY PCP INPUTS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">3. Vehicle Details, APR Rate Structure &amp; Mandatory PCP Inputs</h2>
+        </div>
+        <div class="panel-body">
+          <div class="locked-disclosure" style="margin-top: 0; margin-bottom: 12px;">
+            <div>
+              <strong>Compulsory £99.00 Admin Fee (Auto-Added &amp; Never Funded):</strong> Automatically added to Retail Cash Price, Customer Deposit &amp; Total Payable so both sides cancel out in Total Credit (DMCCA 2024 anti-drip pricing).
+            </div>
+            <span class="locked-pill">Auto +£99.00</span>
+          </div>
+
+          <div class="field-grid">
+            <div class="field full">
+              <label for="aprStructure">APR Rate Structure (FCA PS26/24 &amp; CONC 3.5.9R(3))</label>
+              <select id="aprStructure" class="select">
+                <option value="flat" selected>Single Flat APR (All Accepted Customers Receive Promoted Rate - CONC 3.5.9R(3))</option>
+                <option value="tiered">Tiered / Risk-Based APR (51% Test - CONC 3.5.6G)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="vehicleHeadline">Vehicle Headline (Year / Make / Model)</label>
+              <input type="text" id="vehicleHeadline" class="input" value="2023 (73) Used Hybrid Hatchback" />
+            </div>
+            <div class="field">
+              <label for="exactMileage">Exact Mileage (miles)</label>
+              <input type="text" id="exactMileage" class="input" value="14,250" />
+            </div>
+            <div class="field">
+              <label for="annualMileage">Annual Mileage Allowance (miles p.a.)</label>
+              <input type="text" id="annualMileage" class="input" value="6,000" />
+            </div>
+            <div class="field">
+              <label for="excessMileage">Excess Mileage Charge (pence/mile incl. VAT)</label>
+              <input type="text" id="excessMileage" class="input" value="8" />
+            </div>
+            <div class="field">
+              <label for="purchaseFee">Option to Purchase Fee (£)</label>
+              <input type="text" id="purchaseFee" class="input" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="lenderName">Lender / Panel Disclosure</label>
+              <input type="text" id="lenderName" class="input" value="Authorised Finance Panel / Named Lender Ltd" />
+            </div>
+            <div class="field">
+              <label for="expiryDate">Offer Expiry Date</label>
+              <input type="date" id="expiryDate" class="input" />
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-soft);">
+            <label class="checkbox-row" for="includeWarranty">
+              <input type="checkbox" id="includeWarranty" checked />
+              <span><strong>Include Qualified Manufacturer Warranty Note</strong></span>
+            </label>
+            <div class="field" style="margin-top: 8px;">
+              <textarea id="warrantyText" class="textarea" rows="2">Up to 10 years / 100,000 miles manufacturer warranty activated via annual servicing at an authorised centre; terms &amp; exclusions apply.</textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LOCKED LEGAL & BRANCH METADATA -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">4. Locked Legal &amp; Branch Metadata (CONC 3.5.3R &amp; 3.7)</h2>
+        </div>
+        <div class="panel-body">
+          <div class="field-grid">
+            <div class="field full">
+              <label for="branchPreset">Branch Preset</label>
+              <select id="branchPreset" class="select">
+                <option value="edinburgh">Edinburgh West Retail Centre</option>
+                <option value="stirling">Stirling Retail Centre</option>
+                <option value="dundee">Dundee Retail Centre</option>
+                <option value="perth">Perth Retail Centre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="legalEntity">Legal Entity Name (as on FCA Register)</label>
+              <input type="text" id="legalEntity" class="input" readonly />
+            </div>
+            <div class="field">
+              <label for="tradingName">Trading Name</label>
+              <input type="text" id="tradingName" class="input" readonly />
+            </div>
+            <div class="field">
+              <label for="frnNumber">FCA Firm Reference Number (FRN)</label>
+              <input type="text" id="frnNumber" class="input" value="310505" readonly />
+            </div>
+            <div class="field">
+              <label for="postalAddress">Full Postal Address</label>
+              <input type="text" id="postalAddress" class="input" readonly />
+            </div>
+          </div>
+
+          <div class="locked-disclosure">
+            <span><strong>Mandatory Standing Statement:</strong> We are a credit broker and not a lender.</span>
+            <span class="locked-pill">Locked (CONC 3.7.7R)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DETERMINISTIC COMPLIANCE & ARITHMETIC GATE -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">5. Deterministic Compliance &amp; Arithmetic Gate</h2>
+          <span id="overallGateBadge" class="rag-badge rag-pass">READY</span>
+        </div>
+        <div class="panel-body">
+          <div id="gateList" class="gate-list"></div>
+
+          <div class="attestation-box">
+            <label class="checkbox-row" for="aprAttestation">
+              <input type="checkbox" id="aprAttestation" />
+              <span id="aprAttestationText">
+                <strong>Mandatory Compliance Sign-Off (CONC 3.5.9R(3) &amp; FG24/1):</strong> I confirm that all accepted applicants resulting from this promotion receive the stated promoted APR, all figures reconcile, and this promotion meets FG24/1 and Consumer Duty standards.
+              </span>
+            </label>
+            <div class="field" style="margin-top: 10px;">
+              <label for="approverName">Approver Name / Role</label>
+              <input type="text" id="approverName" class="input" value="Compliance Sign-Off" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- RIGHT COLUMN: LIVE CANVAS, EXPORT, CAPTION & AUDIT REGISTER       -->
+    <!-- ================================================================= -->
+    <div class="col-stack">
+
+      <!-- 1 & 2. FORMAT MODE SWITCHER & LIVE 1080x1350 CANVAS -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" data-mode="single">Option B: Single 4:5 Graphic (1080x1350)</button>
+            <button type="button" class="mode-tab" data-mode="carousel">Option C: 2-Slide Carousel (1080x1350 each)</button>
+          </div>
+          <label class="checkbox-row" for="showGuides" style="font-size: 11.5px; font-weight: 700; color: var(--navy);">
+            <input type="checkbox" id="showGuides" />
+            <span>Show Typography &amp; Prominence Guides</span>
+          </label>
+        </div>
+
+        <div class="canvas-stage">
+          <!-- Carousel Slide Switcher (only visible in Option C) -->
+          <div id="carouselBar" class="carousel-subbar hidden">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="slide-pill active" data-slide="1">Slide 1: Clean Vehicle Hero</button>
+              <button type="button" class="slide-pill" data-slide="2">Slide 2: Full Finance Card</button>
+            </div>
+            <span style="font-size: 11px; color: #cbd5e1; font-weight: 700;">1080x1350px</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="previewCanvas" width="1080" height="1350"></canvas>
+          </div>
+        </div>
+
+        <!-- 3. EXPORT CONTROLS & AUTO-ARCHIVING -->
+        <div class="export-bar">
+          <div id="exportSingleWrap" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: 100%; justify-content: space-between;">
+            <button type="button" id="exportSingleBtn" class="btn btn-primary">
+              Export 1080x1350 PNG
+            </button>
+            <span style="font-size: 11.5px; color: var(--muted); font-weight: 700;">Downloads PNG, copies caption &amp; logs to Register</span>
+          </div>
+
+          <div id="exportCarouselWrap" class="hidden" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%;">
+            <button type="button" id="exportSlide1Btn" class="btn btn-primary">Download Slide 1 (Hero PNG)</button>
+            <button type="button" id="exportSlide2Btn" class="btn btn-primary">Download Slide 2 (Finance PNG) &amp; Log</button>
+          </div>
+
+          <div id="exportBlockedBanner" class="banner banner-red hidden" style="width: 100%; margin-top: 4px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. COMPANION FINANCE-FREE FACEBOOK CAPTION BOX -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Companion Finance-Free Facebook Caption</h2>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="captionCharBadge" class="rag-badge rag-pass">0 chars</span>
+            <button type="button" id="copyCaptionBtn" class="btn btn-secondary btn-sm">Copy Caption</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <textarea id="captionOutput" class="caption-output" readonly></textarea>
+          <div id="foldPreview" class="fold-preview"></div>
+        </div>
+      </section>
+
+      <!-- 5. SIMULATED SERVERLESS OFF-PLATFORM AUDIT REGISTER (FG24/1) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Off-Platform Audit Register (FG24/1 LocalStorage Simulation)</h2>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">Export Register as CSV</button>
+            <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm">Export Register as JSON</button>
+            <button type="button" id="clearLogBtn" class="btn btn-danger-outline btn-sm">Clear Demo Log</button>
+          </div>
+        </div>
+        <div class="panel-body" style="padding: 0;">
+          <div class="register-scroll">
+            <table class="register-table">
+              <thead>
+                <tr>
+                  <th>Thumb</th>
+                  <th>Promo ID</th>
+                  <th>Timestamp</th>
+                  <th>Vehicle</th>
+                  <th>APR</th>
+                  <th>Expiry</th>
+                  <th>Approver</th>
+                  <th>Compliance Hash</th>
+                </tr>
+              </thead>
+              <tbody id="registerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // STATE & PRESETS
+      // =========================================================================
+      const STORAGE_KEY = 'fg24_1_finprom_audit_register_v1';
+      const COMPULSORY_ADMIN_FEE = 99.00;
+
+      const BRANCH_PRESETS = {
+        edinburgh: {
+          legalEntity: 'Eastern Western Motor Group Limited',
+          tradingName: 'Edinburgh West Retail Centre',
+          frn: '310505',
+          postalAddress: '14 Sighthill Industrial Estate, Edinburgh, EH11 4EN'
+        },
+        stirling: {
+          legalEntity: 'Eastern Western Motor Group Limited',
+          tradingName: 'Stirling Retail Centre',
+          frn: '310505',
+          postalAddress: '28 Kerse Road, Stirling, FK7 7SY'
+        },
+        dundee: {
+          legalEntity: 'Eastern Western Motor Group Limited',
+          tradingName: 'Dundee Retail Centre',
+          frn: '310505',
+          postalAddress: '92 Kingsway West, Dundee, DD3 8QN'
+        },
+        perth: {
+          legalEntity: 'Eastern Western Motor Group Limited',
+          tradingName: 'Perth Retail Centre',
+          frn: '310505',
+          postalAddress: '45 Dunkeld Road, Perth, PH1 5RP'
+        }
+      };
+
+      const state = {
+        mode: 'single', // 'single' | 'carousel'
+        carouselSlide: 1, // 1 | 2
+        showGuides: false,
+        uploadedImg: null,
+        zoom: 100,
+        panX: 0,
+        panY: 0,
+        isDragging: false,
+        dragStartX: 0,
+        dragStartY: 0,
+        dragStartPanX: 0,
+        dragStartPanY: 0,
+        parsed: {},
+        sanitisedNotes: [],
+        gatePassed: false,
+        blockReasons: []
+      };
+
+      // =========================================================================
+      // DOM REFERENCES
+      // =========================================================================
+      const el = {
+        dropzone: document.getElementById('dropzone'),
+        photoInput: document.getElementById('photoInput'),
+        resetPhotoBtn: document.getElementById('resetPhotoBtn'),
+        fitFullCarBtn: document.getElementById('fitFullCarBtn'),
+        fillFrameBtn: document.getElementById('fillFrameBtn'),
+        centerPanBtn: document.getElementById('centerPanBtn'),
+        zoomSlider: document.getElementById('zoomSlider'),
+        panXSlider: document.getElementById('panXSlider'),
+        panYSlider: document.getElementById('panYSlider'),
+        zoomVal: document.getElementById('zoomVal'),
+        panXVal: document.getElementById('panXVal'),
+        panYVal: document.getElementById('panYVal'),
+
+        financePaste: document.getElementById('financePaste'),
+        reparseBtn: document.getElementById('reparseBtn'),
+        adminFeeBanner: document.getElementById('adminFeeBanner'),
+        sanitiseBanner: document.getElementById('sanitiseBanner'),
+
+        aprStructure: document.getElementById('aprStructure'),
+        vehicleHeadline: document.getElementById('vehicleHeadline'),
+        exactMileage: document.getElementById('exactMileage'),
+        annualMileage: document.getElementById('annualMileage'),
+        excessMileage: document.getElementById('excessMileage'),
+        purchaseFee: document.getElementById('purchaseFee'),
+        lenderName: document.getElementById('lenderName'),
+        expiryDate: document.getElementById('expiryDate'),
+        includeWarranty: document.getElementById('includeWarranty'),
+        warrantyText: document.getElementById('warrantyText'),
+
+        branchPreset: document.getElementById('branchPreset'),
+        legalEntity: document.getElementById('legalEntity'),
+        tradingName: document.getElementById('tradingName'),
+        frnNumber: document.getElementById('frnNumber'),
+        postalAddress: document.getElementById('postalAddress'),
+
+        gateList: document.getElementById('gateList'),
+        overallGateBadge: document.getElementById('overallGateBadge'),
+        aprAttestation: document.getElementById('aprAttestation'),
+        aprAttestationText: document.getElementById('aprAttestationText'),
+        approverName: document.getElementById('approverName'),
+
+        modeTabs: document.querySelectorAll('.mode-tab'),
+        showGuides: document.getElementById('showGuides'),
+        carouselBar: document.getElementById('carouselBar'),
+        slidePills: document.querySelectorAll('.slide-pill'),
+        canvas: document.getElementById('previewCanvas'),
+
+        exportSingleWrap: document.getElementById('exportSingleWrap'),
+        exportCarouselWrap: document.getElementById('exportCarouselWrap'),
+        exportSingleBtn: document.getElementById('exportSingleBtn'),
+        exportSlide1Btn: document.getElementById('exportSlide1Btn'),
+        exportSlide2Btn: document.getElementById('exportSlide2Btn'),
+        exportBlockedBanner: document.getElementById('exportBlockedBanner'),
+
+        captionOutput: document.getElementById('captionOutput'),
+        captionCharBadge: document.getElementById('captionCharBadge'),
+        copyCaptionBtn: document.getElementById('copyCaptionBtn'),
+        foldPreview: document.getElementById('foldPreview'),
+
+        registerBody: document.getElementById('registerBody'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        clearLogBtn: document.getElementById('clearLogBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      const ctx = el.canvas.getContext('2d');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 3200);
+      }
+
+      function parseNum(str) {
+        if (typeof str === 'number') return str;
+        if (!str) return NaN;
+        const cleaned = String(str).replace(/[£,%p\s]/gi, '').replace(/,/g, '');
+        if (!cleaned || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+        return parseFloat(cleaned);
+      }
+
+      function formatGBP(num, decimals) {
+        if (isNaN(num)) return '£0.00';
+        const d = typeof decimals === 'number' ? decimals : 2;
+        return '£' + Number(num).toLocaleString('en-GB', {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+
+      function formatAprLabel(aprVal) {
+        const numStr = isNaN(aprVal) ? '0.0' : Number(aprVal).toFixed(1);
+        return el.aprStructure.value === 'flat'
+          ? numStr + '% APR'
+          : numStr + '% APR representative';
+      }
+
+      function formatDateUK(isoDateStr) {
+        if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return 'Not set';
+        const parts = isoDateStr.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function setDefaultExpiryDate() {
+        if (el.expiryDate.value) return;
+        const d = new Date();
+        d.setDate(d.getDate() + 14);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        el.expiryDate.value = yyyy + '-' + mm + '-' + dd;
+      }
+
+      function updateAttestationCopy() {
+        if (el.aprStructure.value === 'flat') {
+          el.aprAttestationText.innerHTML =
+            '<strong>Mandatory Compliance Sign-Off (CONC 3.5.9R(3) &amp; FG24/1):</strong> I confirm that all accepted applicants resulting from this promotion receive the stated promoted APR (51% representative test inapplicable), all figures reconcile, and this promotion meets FG24/1 and Consumer Duty standards.';
+        } else {
+          el.aprAttestationText.innerHTML =
+            '<strong>Mandatory Compliance Sign-Off (CONC 3.5.6G &amp; FG24/1):</strong> I confirm that at least 51% of consumers responding to this promotion are reasonably expected to receive the stated Representative APR or lower, all figures reconcile, and this promotion meets FG24/1 and Consumer Duty standards.';
+        }
+      }
+
+      // =========================================================================
+      // SMART DETERMINISTIC PARSER
+      // =========================================================================
+      function parseFinanceText() {
+        const raw = el.financePaste.value || '';
+        const notes = [];
+
+        if (/illustrative\s+finance\s+example/i.test(raw)) {
+          notes.push('Replaced non-compliant heading "Illustrative Finance Example" with mandatory "Representative Example" (CONC 3.5.5R(5)(a)).');
+        }
+        if (/\b(just|only)\b/i.test(raw)) {
+          notes.push('Stripped minimising framing words ("just" / "only") per CONC 3.3.1R(1A)(b) & Consumer Duty (PRIN 2A.5).');
+        }
+        if (/\bnominal\b/i.test(raw)) {
+          notes.push('Converted unexplained jargon "nominal" to plain-English "p.a." (PRIN 2A.5).');
+        }
+        if (/representative\s*apr\s*:/i.test(raw)) {
+          notes.push(
+            el.aprStructure.value === 'flat'
+              ? 'Formatted APR as "' + formatAprLabel(parseNum((raw.match(/apr[^:\n]*:\s*([\d.]+)/i) || [])[1])) + '" under single flat APR rule (CONC 3.5.9R(3)).'
+              : 'Reformatted "Representative APR: X%" to mandatory "X% APR representative" format (CONC 3.5.9R).'
+          );
+        }
+
+        function extractNum(regex) {
+          const m = raw.match(regex);
+          return m ? parseNum(m[1]) : NaN;
+        }
+
+        const duration = extractNum(/duration[^:\n]*:\s*(\d+)/i);
+        let monthlyCount = NaN;
+        let monthlyPayment = NaN;
+        const monthlyMatch = raw.match(/(\d+)\s*monthly\s*payments?[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        if (monthlyMatch) {
+          monthlyCount = parseInt(monthlyMatch[1], 10);
+          monthlyPayment = parseNum(monthlyMatch[2]);
+        } else {
+          monthlyPayment = extractNum(/monthly\s*payments?[^:\n]*:\s*£?\s*([\d,.]+)/i);
+          if (!isNaN(duration) && duration > 1) monthlyCount = duration - 1;
+        }
+
+        const deposit = extractNum(/(?:customer\s*)?deposit[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        const cashPrice = extractNum(/(?:retail\s*)?cash\s*price[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        const finalPayment = extractNum(/(?:optional\s*)?final\s*payment[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        const totalPayable = extractNum(/total\s*amount\s*payable[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        const totalCredit = extractNum(/total\s*amount\s*of\s*credit[^:\n]*:\s*£?\s*([\d,.]+)/i);
+        let apr = extractNum(/(?:representative\s*)?apr[^:\n]*:\s*([\d,.]+)/i);
+        if (isNaN(apr)) {
+          apr = extractNum(/([\d,.]+)\s*%\s*apr/i);
+        }
+        const fixedRate = extractNum(/(?:rate\s*of\s*interest|fixed\s*rate)[^:\n]*:\s*([\d,.]+)/i);
+
+        const adjustedCashPrice = isNaN(cashPrice) ? NaN : cashPrice + COMPULSORY_ADMIN_FEE;
+        const adjustedDeposit = isNaN(deposit) ? NaN : deposit + COMPULSORY_ADMIN_FEE;
+        const adjustedTotalPayable = isNaN(totalPayable) ? NaN : totalPayable + COMPULSORY_ADMIN_FEE;
+
+        state.parsed = {
+          duration: duration,
+          monthlyCount: monthlyCount,
+          monthlyPayment: monthlyPayment,
+          rawDeposit: deposit,
+          rawCashPrice: cashPrice,
+          rawTotalPayable: totalPayable,
+          deposit: adjustedDeposit,
+          cashPrice: adjustedCashPrice,
+          finalPayment: finalPayment,
+          totalPayable: adjustedTotalPayable,
+          totalCredit: totalCredit,
+          apr: apr,
+          fixedRate: fixedRate
+        };
+        state.sanitisedNotes = notes;
+
+        if (!isNaN(cashPrice) && !isNaN(deposit) && !isNaN(totalPayable)) {
+          el.adminFeeBanner.innerHTML =
+            '<strong>Compulsory £99.00 Admin Fee Automatically Applied (Never Funded):</strong> ' +
+            'Cash Price <strong>' + formatGBP(cashPrice) + ' &rarr; ' + formatGBP(adjustedCashPrice) + '</strong> | ' +
+            'Deposit <strong>' + formatGBP(deposit) + ' &rarr; ' + formatGBP(adjustedDeposit) + '</strong> | ' +
+            'Total Payable <strong>' + formatGBP(totalPayable) + ' &rarr; ' + formatGBP(adjustedTotalPayable) + '</strong> ' +
+            '(cancels out in Total Credit: ' + formatGBP(totalCredit) + ').';
+        } else {
+          el.adminFeeBanner.innerHTML =
+            '<strong>Compulsory £99.00 Admin Fee Auto-Applied:</strong> £99.00 will be automatically added to Retail Cash Price, Customer Deposit, and Total Amount Payable once numeric figures are parsed.';
+        }
+
+        if (notes.length > 0) {
+          el.sanitiseBanner.innerHTML =
+            '<strong>Auto-Sanitised for CONC 3 &amp; PRIN 2A.5 Compliance:</strong><ul style="margin: 4px 0 0 18px;">' +
+            notes.map(function (n) { return '<li>' + escapeHtml(n) + '</li>'; }).join('') +
+            '</ul>';
+          el.sanitiseBanner.classList.remove('hidden');
+        } else {
+          el.sanitiseBanner.classList.add('hidden');
+          el.sanitiseBanner.innerHTML = '';
+        }
+      }
+
+      // =========================================================================
+      // DETERMINISTIC COMPLIANCE & ARITHMETIC GATE
+      // =========================================================================
+      function evaluateComplianceGate() {
+        const p = state.parsed;
+        const checks = [];
+
+        // 1. Mandatory Representative Example Figures
+        const missingFields = [];
+        if (isNaN(p.cashPrice) || p.cashPrice <= 0) missingFields.push('Retail Cash Price');
+        if (isNaN(p.deposit) || p.deposit < 0) missingFields.push('Customer Deposit');
+        if (isNaN(p.totalCredit) || p.totalCredit <= 0) missingFields.push('Total Amount of Credit');
+        if (isNaN(p.duration) || p.duration <= 0) missingFields.push('Duration');
+        if (isNaN(p.monthlyCount) || p.monthlyCount <= 0) missingFields.push('Number of Monthly Payments');
+        if (isNaN(p.monthlyPayment) || p.monthlyPayment <= 0) missingFields.push('Monthly Payment');
+        if (isNaN(p.finalPayment) || p.finalPayment < 0) missingFields.push('Optional Final Payment');
+        if (isNaN(p.totalPayable) || p.totalPayable <= 0) missingFields.push('Total Amount Payable');
+        if (isNaN(p.fixedRate) || p.fixedRate < 0) missingFields.push('Fixed Rate of Interest');
+        if (isNaN(p.apr) || p.apr < 0) missingFields.push('APR');
+
+        checks.push({
+          title: '1. Complete Representative Example Figures (CONC 3.5.5R)',
+          pass: missingFields.length === 0,
+          detail: missingFields.length === 0
+            ? 'All 10 mandatory PCP financial figures parsed cleanly.'
+            : 'Missing or invalid numeric figures: ' + missingFields.join(', ') + '.'
+        });
+
+        // 2. Credit & Total Payable Arithmetic Reconciliation
+        const purchaseFeeNum = parseNum(el.purchaseFee.value);
+        let mathPass = false;
+        let mathDetail = 'Awaiting complete numeric figures to verify arithmetic.';
+        if (missingFields.length === 0 && !isNaN(purchaseFeeNum) && purchaseFeeNum >= 0) {
+          const expectedCredit = p.cashPrice - p.deposit;
+          const expectedTotal = p.deposit + (p.monthlyCount * p.monthlyPayment) + p.finalPayment + purchaseFeeNum;
+          const creditDiff = Math.abs(expectedCredit - p.totalCredit);
+          const totalDiff = Math.abs(expectedTotal - p.totalPayable);
+
+          if (creditDiff <= 0.02 && totalDiff <= 0.02) {
+            mathPass = true;
+            mathDetail =
+              'Reconciled (inc. £99 admin fee): ' + formatGBP(p.cashPrice) + ' - ' + formatGBP(p.deposit) + ' = ' + formatGBP(p.totalCredit) +
+              ' credit; Total Payable = ' + formatGBP(p.totalPayable) + '.';
+          } else {
+            mathDetail =
+              'Arithmetic mismatch: Expected Credit ' + formatGBP(expectedCredit) + ' (got ' + formatGBP(p.totalCredit) +
+              '); Expected Total Payable ' + formatGBP(expectedTotal) + ' (got ' + formatGBP(p.totalPayable) + ').';
+          }
+        }
+        checks.push({
+          title: '2. Credit & Total Payable Reconciliation (CONC 3.3.1R)',
+          pass: mathPass,
+          detail: mathDetail
+        });
+
+        // 3. Mandatory PCP Mileage, Fee & Lender Inputs
+        const pcpMissing = [];
+        if (!el.vehicleHeadline.value.trim()) pcpMissing.push('Vehicle Headline');
+        if (!el.exactMileage.value.trim()) pcpMissing.push('Exact Mileage');
+        if (!el.annualMileage.value.trim()) pcpMissing.push('Annual Mileage Allowance');
+        if (!el.excessMileage.value.trim()) pcpMissing.push('Excess Mileage Charge');
+        if (isNaN(purchaseFeeNum) || purchaseFeeNum < 0) pcpMissing.push('Option to Purchase Fee');
+        if (!el.lenderName.value.trim()) pcpMissing.push('Lender / Panel Name');
+
+        checks.push({
+          title: '3. PCP Mileage, Fee & Lender Disclosures (CONC 3.5.5R(1)(b))',
+          pass: pcpMissing.length === 0,
+          detail: pcpMissing.length === 0
+            ? el.annualMileage.value.trim() + ' miles p.a., ' + el.excessMileage.value.trim() + 'p/mile excess, ' + formatGBP(purchaseFeeNum) + ' fee.'
+            : 'Missing required disclosures: ' + pcpMissing.join(', ') + '.'
+        });
+
+        // 4. Locked Standing Broker & Legal Entity Disclosures
+        const standingOk = Boolean(
+          el.legalEntity.value.trim() &&
+          el.frnNumber.value.trim() &&
+          el.postalAddress.value.trim()
+        );
+        checks.push({
+          title: '4. Standing Broker & Legal Disclosures (CONC 3.5.3R, 3.7.5R, 3.7.7R)',
+          pass: standingOk,
+          detail: standingOk
+            ? el.legalEntity.value.trim() + ' (FRN ' + el.frnNumber.value.trim() + ') + Credit Broker status locked.'
+            : 'Legal entity name, FRN, or postal address is missing.'
+        });
+
+        // 5. Offer Expiry & Approver Identity
+        const expiryVal = el.expiryDate.value;
+        const approverVal = el.approverName.value.trim();
+        const governanceOk = Boolean(expiryVal && approverVal);
+        checks.push({
+          title: '5. FG24/1 Approval & Offer Expiry Governance',
+          pass: governanceOk,
+          detail: governanceOk
+            ? 'Approved by ' + approverVal + '; valid until ' + formatDateUK(expiryVal) + '.'
+            : 'Set a valid offer expiry date and approver name.'
+        });
+
+        // 6. Mandatory Compliance Sign-Off Attestation
+        const attested = el.aprAttestation.checked;
+        checks.push({
+          title: el.aprStructure.value === 'flat'
+            ? '6. Single Flat APR & FG24/1 Sign-Off (CONC 3.5.9R(3))'
+            : '6. 51% Representative APR & FG24/1 Sign-Off (CONC 3.5.6G)',
+          pass: attested,
+          detail: attested
+            ? 'Compliance attestation confirmed.'
+            : 'Tick the mandatory compliance sign-off checkbox below to unlock export.'
+        });
+
+        // Render Gate List
+        el.gateList.innerHTML = checks.map(function (c) {
+          return (
+            '<div class="gate-item ' + (c.pass ? 'pass' : 'block') + '">' +
+              '<div>' +
+                '<div class="gate-title">' + escapeHtml(c.title) + '</div>' +
+                '<div class="gate-detail">' + escapeHtml(c.detail) + '</div>' +
+              '</div>' +
+              '<span class="rag-badge ' + (c.pass ? 'rag-pass' : 'rag-block') + '">' +
+                (c.pass ? 'PASS' : 'BLOCK') +
+              '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        const failed = checks.filter(function (c) { return !c.pass; });
+        state.gatePassed = failed.length === 0;
+        state.blockReasons = failed.map(function (c) { return c.title; });
+
+        if (state.gatePassed) {
+          el.overallGateBadge.textContent = 'READY TO EXPORT';
+          el.overallGateBadge.className = 'rag-badge rag-pass';
+          el.exportSingleBtn.disabled = false;
+          el.exportSlide1Btn.disabled = false;
+          el.exportSlide2Btn.disabled = false;
+          el.exportBlockedBanner.classList.add('hidden');
+        } else {
+          el.overallGateBadge.textContent = 'BLOCKED (' + failed.length + ')';
+          el.overallGateBadge.className = 'rag-badge rag-block';
+          el.exportSingleBtn.disabled = true;
+          el.exportSlide1Btn.disabled = true;
+          el.exportSlide2Btn.disabled = true;
+          el.exportBlockedBanner.innerHTML =
+            '<strong>Export Blocked:</strong> Resolve ' + failed.length + ' compliance gate check(s) in Section 5 before exporting.';
+          el.exportBlockedBanner.classList.remove('hidden');
+        }
+      }
+
+      // =========================================================================
+      // CANVAS RENDERING ENGINE (1080 x 1350)
+      // =========================================================================
+      function wrapCanvasLines(text, maxWidth, fontSpec) {
+        ctx.font = fontSpec;
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? current + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = words[i];
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function fitHeadlineWithAdminFee(withFeeStr, withoutFeeStr, maxWidth, fontSpec, maxLines) {
+        const linesWithFee = wrapCanvasLines(withFeeStr, maxWidth, fontSpec);
+        if (linesWithFee.length <= maxLines) {
+          return {
+            lines: linesWithFee,
+            placedInHeadline: true
+          };
+        }
+        return {
+          lines: wrapCanvasLines(withoutFeeStr, maxWidth, fontSpec).slice(0, maxLines),
+          placedInHeadline: false
+        };
+      }
+
+      function drawHeroVehicle(x, y, w, h) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        // Clean automotive studio backdrop visible when zoomed out below cover scale
+        const bgGrad = ctx.createLinearGradient(0, y, 0, y + h);
+        bgGrad.addColorStop(0, '#DCE3EC');
+        bgGrad.addColorStop(0.68, '#EEF2F6');
+        bgGrad.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(x, y, w, h);
+
+        // Subtle studio floor horizon line
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + h * 0.84);
+        ctx.lineTo(x + w, y + h * 0.84);
+        ctx.stroke();
+
+        const scaleFactor = state.zoom / 100;
+        const offsetX = (state.panX / 100) * (w * 0.45);
+        const offsetY = (state.panY / 100) * (h * 0.45);
+
+        if (state.uploadedImg) {
+          const img = state.uploadedImg;
+          const coverScale = Math.max(w / img.width, h / img.height);
+          const drawW = img.width * coverScale * scaleFactor;
+          const drawH = img.height * coverScale * scaleFactor;
+          const drawX = x + (w - drawW) / 2 + offsetX;
+          const drawY = y + (h - drawH) / 2 + offsetY;
+          ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        } else {
+          // High-contrast studio hybrid hatchback vector graphic
+          const cx = x + w / 2 + offsetX;
+          const cy = y + h * 0.56 + offsetY;
+          const s = (Math.min(w, h * 1.45) / 520) * scaleFactor;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(s, s);
+
+          // Ground shadow
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+          ctx.beginPath();
+          ctx.ellipse(0, 96, 260, 18, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Car body shell
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#143665';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(-245, 68);
+          ctx.lineTo(-225, 4);
+          ctx.bezierCurveTo(-205, -34, -155, -58, -92, -64);
+          ctx.lineTo(86, -68);
+          ctx.bezierCurveTo(152, -68, 202, -38, 236, 4);
+          ctx.lineTo(282, 20);
+          ctx.bezierCurveTo(298, 26, 304, 46, 298, 68);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Lower navy sill accent
+          ctx.fillStyle = '#143665';
+          ctx.fillRect(-240, 52, 534, 16);
+
+          // Cabin glass
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.moveTo(-98, -50);
+          ctx.lineTo(72, -52);
+          ctx.bezierCurveTo(122, -52, 160, -34, 186, -2);
+          ctx.lineTo(-136, 0);
+          ctx.bezierCurveTo(-124, -24, -112, -42, -98, -50);
+          ctx.closePath();
+          ctx.fill();
+
+          // B-pillar
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(14, -52);
+          ctx.lineTo(8, 0);
+          ctx.stroke();
+
+          // Headlight & tail light
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath();
+          ctx.moveTo(246, 16);
+          ctx.lineTo(288, 28);
+          ctx.lineTo(280, 44);
+          ctx.lineTo(238, 32);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.moveTo(-238, 18);
+          ctx.lineTo(-210, 12);
+          ctx.lineTo(-214, 34);
+          ctx.lineTo(-242, 36);
+          ctx.closePath();
+          ctx.fill();
+
+          // Wheels
+          [-134, 166].forEach(function (wx) {
+            ctx.fillStyle = '#0F172A';
+            ctx.beginPath();
+            ctx.arc(wx, 70, 38, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#64748B';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.beginPath();
+            ctx.arc(wx, 70, 18, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawGuideOverlay(x, y, w, h, label, color) {
+        if (!state.showGuides) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 6]);
+        ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
+        ctx.setLineDash([]);
+
+        ctx.font = 'bold 16px Arial, Helvetica, sans-serif';
+        const padX = 12;
+        const textW = ctx.measureText(label).width;
+        const boxW = Math.min(w - 16, textW + padX * 2);
+        ctx.fillStyle = color;
+        ctx.fillRect(x + 6, y + 6, boxW, 28);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(label, x + 6 + padX, y + 25);
+        ctx.restore();
+      }
+
+      function drawFittedRegulatoryFooter(opts) {
+        const footerTop = opts.footerTop;
+        const footerHeight = 1350 - footerTop;
+        const padX = opts.padX;
+        const maxWidth = 1080 - padX * 2;
+        const padY = 20;
+        const usableHeight = footerHeight - padY * 2;
+
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(0, footerTop, 1080, footerHeight);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, footerTop);
+        ctx.lineTo(1080, footerTop);
+        ctx.stroke();
+
+        let riskSize = opts.maxRiskSize;
+        let standSize = opts.maxStandSize;
+        const minSize = 16;
+
+        let riskLines = [];
+        let standingLines = [];
+        let riskLH = 0;
+        let standLH = 0;
+        let paraGap = 16;
+        let totalBlockH = 0;
+
+        while (riskSize >= minSize) {
+          riskLH = Math.round(riskSize * 1.35);
+          standLH = Math.round(standSize * 1.36);
+          paraGap = Math.max(12, Math.round(riskSize * 0.68));
+
+          riskLines = wrapCanvasLines(opts.riskCopy, maxWidth, riskSize + 'px Arial, Helvetica, sans-serif');
+          standingLines = wrapCanvasLines(opts.standingCopy, maxWidth, 'bold ' + standSize + 'px Arial, Helvetica, sans-serif');
+
+          totalBlockH = riskLines.length * riskLH + paraGap + standingLines.length * standLH;
+          if (totalBlockH <= usableHeight) {
+            break;
+          }
+          riskSize -= 0.5;
+          standSize -= 0.5;
+        }
+
+        const topOffset = Math.max(padY, Math.round((footerHeight - totalBlockH) / 2));
+        let curY = footerTop + topOffset + Math.round(riskSize * 0.85);
+
+        ctx.fillStyle = '#1E293B';
+        ctx.font = riskSize + 'px Arial, Helvetica, sans-serif';
+        riskLines.forEach(function (line) {
+          ctx.fillText(line, padX, curY);
+          curY += riskLH;
+        });
+
+        curY += paraGap;
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold ' + standSize + 'px Arial, Helvetica, sans-serif';
+        standingLines.forEach(function (line) {
+          ctx.fillText(line, padX, curY);
+          curY += standLH;
+        });
+      }
+
+      function renderSingleGraphic() {
+        const p = state.parsed;
+        const purchaseFeeNum = parseNum(el.purchaseFee.value);
+
+        // Background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // 1. Top Vehicle Hero Zone (y: 0..406)
+        drawHeroVehicle(0, 0, 1080, 406);
+
+        // Top-left reassurance pill (19.5px Bold)
+        drawRoundedRect(24, 20, 452, 42, 8);
+        ctx.fillStyle = 'rgba(20, 54, 101, 0.92)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 19.5px Arial, Helvetica, sans-serif';
+        ctx.fillText('145-Point Check  |  12m Roadside Cover', 42, 48);
+
+        // Bottom-right trading name badge (18.5px Bold)
+        const tName = el.tradingName.value.trim() || 'Retail Centre';
+        ctx.font = 'bold 18.5px Arial, Helvetica, sans-serif';
+        const tW = ctx.measureText(tName).width + 34;
+        drawRoundedRect(1080 - tW - 24, 348, tW, 38, 8);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(tName, 1080 - tW - 7, 373);
+
+        // 2. Headline Bar (y: 406..504, 24.5px Bold)
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(0, 406, 1080, 98);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 504);
+        ctx.lineTo(1080, 504);
+        ctx.stroke();
+
+        const baseVehiclePrefix =
+          (el.vehicleHeadline.value.trim() || 'Used Vehicle') + '  |  ' +
+          (el.exactMileage.value.trim() || '0') + ' miles  |  Cash Price ' + formatGBP(p.cashPrice);
+        const paymentSuffix =
+          '  |  PCP ' + formatGBP(p.monthlyPayment) + '/month  |  ' + formatGBP(p.deposit) + ' Deposit';
+
+        const headlineFit = fitHeadlineWithAdminFee(
+          baseVehiclePrefix + ' (inc. £99 admin fee)' + paymentSuffix,
+          baseVehiclePrefix + paymentSuffix,
+          1016,
+          'bold 24.5px Arial, Helvetica, sans-serif',
+          2
+        );
+        const headLines = headlineFit.lines;
+
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold 24.5px Arial, Helvetica, sans-serif';
+        const headStartY = headLines.length === 1 ? 464 : 445;
+        headLines.forEach(function (line, idx) {
+          ctx.fillText(line, 32, headStartY + idx * 34);
+        });
+
+        // 3. Representative Example Box (y: 516..945, tightened bottom padding under Fixed Rate)
+        drawRoundedRect(32, 516, 1016, 429, 12);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#143665';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold 27.5px Arial, Helvetica, sans-serif';
+        ctx.fillText(
+          'Representative Example (Personal Contract Purchase - ' + (p.duration || 49) + ' months)',
+          56,
+          558
+        );
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(56, 574);
+        ctx.lineTo(1024, 574);
+        ctx.stroke();
+
+        const leftRows = [
+          'Retail Cash Price: ' + formatGBP(p.cashPrice),
+          'Total Amount of Credit: ' + formatGBP(p.totalCredit),
+          (p.monthlyCount || 48) + ' Monthly Payments: ' + formatGBP(p.monthlyPayment),
+          'Option to Purchase Fee: ' + formatGBP(isNaN(purchaseFeeNum) ? 0 : purchaseFeeNum),
+          'Fixed Rate of Interest: ' + (isNaN(p.fixedRate) ? '0.0' : Number(p.fixedRate).toFixed(1)) + '% p.a.'
+        ];
+
+        const rightRows = [
+          'Customer Deposit: ' + formatGBP(p.deposit),
+          'Duration of Agreement: ' + (p.duration || 49) + ' months',
+          'Optional Final Payment: ' + formatGBP(p.finalPayment),
+          'Total Amount Payable: ' + formatGBP(p.totalPayable),
+          formatAprLabel(p.apr)
+        ];
+
+        ctx.font = 'bold 27.5px Arial, Helvetica, sans-serif';
+        leftRows.forEach(function (txt, idx) {
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(txt, 56, 618 + idx * 58);
+        });
+
+        rightRows.forEach(function (txt, idx) {
+          const isAprRow = idx === rightRows.length - 1;
+          ctx.fillStyle = isAprRow ? '#143665' : '#0F172A';
+          ctx.fillText(txt, 568, 618 + idx * 58);
+          if (isAprRow) {
+            const wApr = ctx.measureText(txt).width;
+            ctx.fillRect(568, 624 + idx * 58, wApr, 3.5);
+          }
+        });
+
+        // Mileage allowance strip neatly tucked below Fixed Rate of Interest
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(56, 882);
+        ctx.lineTo(1024, 882);
+        ctx.stroke();
+
+        const singleMileageText = headlineFit.placedInHeadline
+          ? 'Annual Mileage: ' + (el.annualMileage.value.trim() || '6,000') +
+            ' miles p.a.  |  Excess Mileage: ' + (el.excessMileage.value.trim() || '8') + 'p per mile (incl. VAT)'
+          : 'Inc. £99 admin fee  |  Annual Mileage: ' + (el.annualMileage.value.trim() || '6,000') +
+            ' miles p.a.  |  Excess: ' + (el.excessMileage.value.trim() || '8') + 'p/mile (incl. VAT)';
+
+        let singleMileageFont = 23.5;
+        while (singleMileageFont > 19.5) {
+          ctx.font = 'bold ' + singleMileageFont + 'px Arial, Helvetica, sans-serif';
+          if (ctx.measureText(singleMileageText).width <= 968) break;
+          singleMileageFont -= 0.5;
+        }
+
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold ' + singleMileageFont + 'px Arial, Helvetica, sans-serif';
+        ctx.fillText(singleMileageText, 56, 921);
+
+        // 4. Risk, Warranty & Standing Disclosures Footer (y: 960..1350, auto-fitted up to 23.5px/24px)
+        let riskCopy =
+          'Retail Cash Price includes compulsory £99.00 admin fee. You will not own the vehicle until all payments, including the ' + formatGBP(p.finalPayment) +
+          ' Optional Final Payment, are made. End-of-term options: (1) pay final payment to own, (2) return vehicle (excess mileage & fair wear and tear charges may apply), or (3) part exchange (subject to settlement). Finance via ' +
+          (el.lenderName.value.trim() || 'Authorised Lender Panel') + '. UK residents 18+, subject to status.';
+
+        if (el.includeWarranty.checked && el.warrantyText.value.trim()) {
+          riskCopy += ' ' + el.warrantyText.value.trim();
+        }
+
+        const standingCopy =
+          (el.legalEntity.value.trim() || 'Eastern Western Motor Group Limited') +
+          ' (t/a ' + (el.tradingName.value.trim() || 'Retail Centre') + '), ' +
+          (el.postalAddress.value.trim() || '') +
+          '. Authorised and regulated by the FCA (FRN: ' + (el.frnNumber.value.trim() || '310505') +
+          '). We are a credit broker and not a lender. Offer valid until ' + formatDateUK(el.expiryDate.value) + '.';
+
+        drawFittedRegulatoryFooter({
+          footerTop: 960,
+          padX: 32,
+          riskCopy: riskCopy,
+          standingCopy: standingCopy,
+          maxRiskSize: 23.5,
+          maxStandSize: 24
+        });
+
+        // Visual Typography & Prominence Guides
+        drawGuideOverlay(0, 0, 1080, 406, 'HERO VEHICLE FRAME (Zoom 25%-250% + Pan)', '#143665');
+        drawGuideOverlay(0, 406, 1080, 98, 'HEADLINE BAR: 24.5px Bold (Includes Payment & Deposit)', '#15803D');
+        drawGuideOverlay(32, 516, 1016, 429, 'CONC 3.5.5R(5) PASS: 27.5px Bold Rep Example > 24.5px Headline', '#15803D');
+        drawGuideOverlay(0, 960, 1080, 390, 'CONC 3.5.3R / 3.7.5R / 3.7.7R STANDING DISCLOSURES & RISKS', '#15803D');
+      }
+
+      function renderCarouselSlide1() {
+        const p = state.parsed;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Full Hero Photo Zone (y: 0..1020)
+        drawHeroVehicle(0, 0, 1080, 1020);
+
+        // Top-left badge
+        drawRoundedRect(28, 28, 430, 44, 8);
+        ctx.fillStyle = 'rgba(20, 54, 101, 0.92)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 19px Arial, Helvetica, sans-serif';
+        ctx.fillText('145-Point Check  |  12m Roadside Cover', 48, 56);
+
+        // Bottom-right swipe prompt pill
+        drawRoundedRect(640, 944, 412, 48, 24);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#143665';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold 20px Arial, Helvetica, sans-serif';
+        ctx.fillText('Swipe to Slide 2 for PCP Finance >', 666, 975);
+
+        // Navy Bottom Spec Banner (y: 1020..1350)
+        ctx.fillStyle = '#143665';
+        ctx.fillRect(0, 1020, 1080, 330);
+
+        const s1BaseCopy =
+          (el.vehicleHeadline.value.trim() || 'Used Vehicle') + '  |  ' +
+          (el.exactMileage.value.trim() || '0') + ' miles  |  Cash Price ' + formatGBP(p.cashPrice);
+
+        const s1TitleFit = fitHeadlineWithAdminFee(
+          s1BaseCopy + ' (inc. £99 admin fee)',
+          s1BaseCopy,
+          1008,
+          'bold 34px Arial, Helvetica, sans-serif',
+          2
+        );
+        const titleLines = s1TitleFit.lines;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 34px Arial, Helvetica, sans-serif';
+        titleLines.forEach(function (line, idx) {
+          ctx.fillText(line, 36, 1082 + idx * 44);
+        });
+
+        ctx.fillStyle = '#DBEAFE';
+        ctx.font = 'bold 22px Arial, Helvetica, sans-serif';
+        ctx.fillText(
+          s1TitleFit.placedInHeadline
+            ? 'One vehicle available at this price  |  Part exchange welcome'
+            : 'Inc. £99 compulsory admin fee  |  One vehicle available at this price',
+          36,
+          1192
+        );
+
+        ctx.fillStyle = '#93C5FD';
+        ctx.font = '19px Arial, Helvetica, sans-serif';
+        ctx.fillText(
+          (el.tradingName.value.trim() || 'Retail Centre') + '  •  ' + (el.postalAddress.value.trim() || ''),
+          36,
+          1246
+        );
+
+        drawGuideOverlay(0, 0, 1080, 1020, 'SLIDE 1 STANDALONE COMPLIANT: Cash Price & Spec Only (Zero Credit Hooks)', '#15803D');
+      }
+
+      function renderCarouselSlide2() {
+        const p = state.parsed;
+        const purchaseFeeNum = parseNum(el.purchaseFee.value);
+
+        // Background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Top Navy Headline Bar (y: 0..136, 26px Bold)
+        ctx.fillStyle = '#143665';
+        ctx.fillRect(0, 0, 1080, 136);
+
+        const s2Prefix =
+          (el.vehicleHeadline.value.trim() || 'Used Vehicle') + '  |  ' +
+          (el.exactMileage.value.trim() || '0') + ' miles  |  Cash Price ' + formatGBP(p.cashPrice);
+        const s2Suffix =
+          '  |  PCP ' + formatGBP(p.monthlyPayment) + '/month  |  ' + formatGBP(p.deposit) + ' Deposit';
+
+        const s2HeadFit = fitHeadlineWithAdminFee(
+          s2Prefix + ' (inc. £99 admin fee)' + s2Suffix,
+          s2Prefix + s2Suffix,
+          1008,
+          'bold 26px Arial, Helvetica, sans-serif',
+          2
+        );
+        const headLines = s2HeadFit.lines;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 26px Arial, Helvetica, sans-serif';
+        const headStartY = headLines.length === 1 ? 76 : 56;
+        headLines.forEach(function (line, idx) {
+          ctx.fillText(line, 36, headStartY + idx * 36);
+        });
+
+        // Spacious Representative Example Card (y: 160..900, auto-scaled up to 36px Bold > 26px Headline)
+        drawRoundedRect(36, 160, 1008, 740, 14);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#143665';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold 30.5px Arial, Helvetica, sans-serif';
+        ctx.fillText(
+          'Representative Example (Personal Contract Purchase - ' + (p.duration || 49) + ' months)',
+          58,
+          218
+        );
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(58, 240);
+        ctx.lineTo(1022, 240);
+        ctx.stroke();
+
+        const leftRows = [
+          'Cash Price: ' + formatGBP(p.cashPrice),
+          'Total Credit: ' + formatGBP(p.totalCredit),
+          (p.monthlyCount || 48) + ' Monthly: ' + formatGBP(p.monthlyPayment),
+          'Purchase Fee: ' + formatGBP(isNaN(purchaseFeeNum) ? 0 : purchaseFeeNum),
+          'Fixed Rate: ' + (isNaN(p.fixedRate) ? '0.0' : Number(p.fixedRate).toFixed(1)) + '% p.a.'
+        ];
+
+        const rightRows = [
+          'Deposit: ' + formatGBP(p.deposit),
+          'Duration: ' + (p.duration || 49) + ' months',
+          'Final Payment: ' + formatGBP(p.finalPayment),
+          'Total Payable: ' + formatGBP(p.totalPayable),
+          formatAprLabel(p.apr)
+        ];
+
+        // Auto-fit Representative Example figures up to 36px Bold so columns fill width without colliding
+        const leftX = 58;
+        const rightX = 544;
+        const maxLeftW = rightX - leftX - 18;
+        const maxRightW = 1022 - rightX;
+        let repFontSize = 36;
+
+        while (repFontSize > 30) {
+          ctx.font = 'bold ' + repFontSize + 'px Arial, Helvetica, sans-serif';
+          const leftFits = leftRows.every(function (txt) {
+            return ctx.measureText(txt).width <= maxLeftW;
+          });
+          const rightFits = rightRows.every(function (txt) {
+            return ctx.measureText(txt).width <= maxRightW;
+          });
+          if (leftFits && rightFits) break;
+          repFontSize -= 0.5;
+        }
+
+        ctx.font = 'bold ' + repFontSize + 'px Arial, Helvetica, sans-serif';
+        leftRows.forEach(function (txt, idx) {
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText(txt, leftX, 314 + idx * 102);
+        });
+
+        rightRows.forEach(function (txt, idx) {
+          const isAprRow = idx === rightRows.length - 1;
+          ctx.fillStyle = isAprRow ? '#143665' : '#0F172A';
+          ctx.fillText(txt, rightX, 314 + idx * 102);
+          if (isAprRow) {
+            const wApr = ctx.measureText(txt).width;
+            ctx.fillRect(rightX, 322 + idx * 102, wApr, 4.5);
+          }
+        });
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(58, 786);
+        ctx.lineTo(1022, 786);
+        ctx.stroke();
+
+        const mileageLine = s2HeadFit.placedInHeadline
+          ? 'Annual Mileage: ' + (el.annualMileage.value.trim() || '6,000') +
+            ' miles p.a.  |  Excess Mileage: ' + (el.excessMileage.value.trim() || '8') + 'p/mile (incl. VAT)'
+          : 'Inc. £99 admin fee  |  Annual Mileage: ' + (el.annualMileage.value.trim() || '6,000') +
+            ' miles p.a.  |  Excess: ' + (el.excessMileage.value.trim() || '8') + 'p/mile (incl. VAT)';
+        let mileageFontSize = 27.5;
+        while (mileageFontSize > 21) {
+          ctx.font = 'bold ' + mileageFontSize + 'px Arial, Helvetica, sans-serif';
+          if (ctx.measureText(mileageLine).width <= 964) break;
+          mileageFontSize -= 0.5;
+        }
+
+        ctx.fillStyle = '#143665';
+        ctx.font = 'bold ' + mileageFontSize + 'px Arial, Helvetica, sans-serif';
+        ctx.fillText(mileageLine, 58, 854);
+
+        // Spacious Footer (y: 924..1350, auto-fitted up to 24.5px/25px)
+        let riskCopy =
+          'Retail Cash Price includes compulsory £99.00 admin fee. You will not own the vehicle until all payments, including the ' + formatGBP(p.finalPayment) +
+          ' Optional Final Payment, are made. End-of-term options: (1) pay final payment to own, (2) return vehicle (excess mileage & fair wear and tear charges may apply), or (3) part exchange (subject to settlement). Finance via ' +
+          (el.lenderName.value.trim() || 'Authorised Lender Panel') + '. UK residents 18+, subject to status.';
+
+        if (el.includeWarranty.checked && el.warrantyText.value.trim()) {
+          riskCopy += ' ' + el.warrantyText.value.trim();
+        }
+
+        const standingCopy =
+          (el.legalEntity.value.trim() || 'Eastern Western Motor Group Limited') +
+          ' (t/a ' + (el.tradingName.value.trim() || 'Retail Centre') + '), ' +
+          (el.postalAddress.value.trim() || '') +
+          '. Authorised and regulated by the FCA (FRN: ' + (el.frnNumber.value.trim() || '310505') +
+          '). We are a credit broker and not a lender. Offer valid until ' + formatDateUK(el.expiryDate.value) + '.';
+
+        drawFittedRegulatoryFooter({
+          footerTop: 924,
+          padX: 36,
+          riskCopy: riskCopy,
+          standingCopy: standingCopy,
+          maxRiskSize: 24.5,
+          maxStandSize: 25
+        });
+
+        drawGuideOverlay(0, 0, 1080, 136, 'HEADLINE BAR: 26px Bold (Includes Payment & Deposit)', '#15803D');
+        drawGuideOverlay(36, 160, 1008, 740, 'CONC 3.5.5R(5) PASS: ' + repFontSize + 'px Bold Rep Example > 26px Headline', '#15803D');
+        drawGuideOverlay(0, 924, 1080, 426, 'CONC 3.5.3R / 3.7.5R / 3.7.7R STANDING DISCLOSURES & RISKS', '#15803D');
+      }
+
+      function renderActiveCanvas() {
+        if (state.mode === 'carousel') {
+          if (state.carouselSlide === 1) {
+            renderCarouselSlide1();
+          } else {
+            renderCarouselSlide2();
+          }
+        } else {
+          renderSingleGraphic();
+        }
+      }
+
+      // =========================================================================
+      // FINANCE-FREE CAPTION GENERATOR
+      // =========================================================================
+      function updateCaption() {
+        const p = state.parsed;
+        const headline = el.vehicleHeadline.value.trim() || 'Used Vehicle';
+        const mileage = el.exactMileage.value.trim() || '0';
+        const cashPriceStr = formatGBP(p.cashPrice);
+        const branch = el.tradingName.value.trim() || 'our retail centre';
+        const graphicRef = state.mode === 'carousel'
+          ? 'Swipe to Slide 2 of the graphic for the full PCP Representative Example and finance terms.'
+          : 'See the graphic above for the full PCP Representative Example and finance terms.';
+
+        let caption =
+          headline + ' | ' + mileage + ' miles | Cash Price ' + cashPriceStr + ' (inc. £99 admin fee).\n' +
+          'One vehicle available at this price. Subject to availability.\n\n' +
+          '145-point technical check & 12 months roadside assistance included. ';
+
+        if (el.includeWarranty.checked && el.warrantyText.value.trim()) {
+          caption += el.warrantyText.value.trim() + ' ';
+        }
+
+        caption +=
+          '\n\n' + graphicRef +
+          ' Part exchange welcome. Contact ' + branch + ' to arrange a test drive.';
+
+        el.captionOutput.value = caption;
+        el.captionCharBadge.textContent = caption.length + ' chars (0 credit hooks)';
+
+        const aboveFold = caption.replace(/\n+/g, ' ').slice(0, 130);
+        el.foldPreview.innerHTML =
+          '<strong>Mobile Feed Preview (~130 chars above "See more"):</strong> "' +
+          escapeHtml(aboveFold) + (caption.length > 130 ? '...' : '') + '"';
+      }
+
+      // =========================================================================
+      // FG24/1 OFF-PLATFORM AUDIT REGISTER
+      // =========================================================================
+      function deterministicHash(str) {
+        let h1 = 0xdeadbeef;
+        let h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        const combined = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).toUpperCase();
+        return combined.padStart(12, '0').slice(0, 12);
+      }
+
+      function loadRegister() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveRegister(entries) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch (e) {
+          showToast('LocalStorage quota reached: oldest entries may not persist.');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderRegisterTable() {
+        const entries = loadRegister();
+        if (entries.length === 0) {
+          el.registerBody.innerHTML =
+            '<tr><td colspan="8" style="text-align: center; padding: 18px; color: #64748b;">' +
+            'No promotions logged yet. Export a compliant 1080x1350 graphic to record an FG24/1 off-platform archive entry.' +
+            '</td></tr>';
+          return;
+        }
+
+        el.registerBody.innerHTML = entries.map(function (entry) {
+          return (
+            '<tr>' +
+              '<td><img src="' + escapeHtml(entry.thumbDataUrl) + '" alt="Thumbnail" class="reg-thumb" /></td>' +
+              '<td class="mono"><strong>' + escapeHtml(entry.promoId) + '</strong><br><span style="color: #64748b; font-size: 10px;">' + escapeHtml(entry.formatLabel || '') + '</span></td>' +
+              '<td>' + escapeHtml(entry.timestamp) + '</td>' +
+              '<td>' + escapeHtml(entry.vehicle) + '</td>' +
+              '<td><strong>' + escapeHtml(entry.apr) + '</strong></td>' +
+              '<td>' + escapeHtml(entry.expiry) + '</td>' +
+              '<td>' + escapeHtml(entry.approver) + '</td>' +
+              '<td class="mono">' + escapeHtml(entry.hash) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function logExportToRegister(formatLabel) {
+        const p = state.parsed;
+        const thumbCanvas = document.createElement('canvas');
+        thumbCanvas.width = 108;
+        thumbCanvas.height = 135;
+        const tCtx = thumbCanvas.getContext('2d');
+        tCtx.drawImage(el.canvas, 0, 0, 108, 135);
+        const thumbDataUrl = thumbCanvas.toDataURL('image/jpeg', 0.72);
+
+        const now = new Date();
+        const timestamp = now.toLocaleString('en-GB', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+
+        const payload = JSON.stringify({
+          formatLabel: formatLabel,
+          vehicle: el.vehicleHeadline.value.trim(),
+          mileage: el.exactMileage.value.trim(),
+          cashPrice: p.cashPrice,
+          deposit: p.deposit,
+          monthly: p.monthlyPayment,
+          finalPayment: p.finalPayment,
+          totalPayable: p.totalPayable,
+          apr: formatAprLabel(p.apr),
+          aprStructure: el.aprStructure.value,
+          legalEntity: el.legalEntity.value.trim(),
+          frn: el.frnNumber.value.trim(),
+          postalAddress: el.postalAddress.value.trim(),
+          expiry: el.expiryDate.value,
+          approver: el.approverName.value.trim()
+        });
+
+        const hash = deterministicHash(payload);
+        const promoId = 'FP-' + now.getFullYear() + '-' + hash.slice(0, 6).toUpperCase();
+
+        const entry = {
+          promoId: promoId,
+          formatLabel: formatLabel,
+          timestamp: timestamp,
+          vehicle: el.vehicleHeadline.value.trim() || 'Used Vehicle',
+          apr: formatAprLabel(p.apr),
+          expiry: formatDateUK(el.expiryDate.value),
+          approver: el.approverName.value.trim() || 'Compliance Sign-Off',
+          hash: hash,
+          thumbDataUrl: thumbDataUrl,
+          arithmeticVerified: true
+        };
+
+        const entries = loadRegister();
+        entries.unshift(entry);
+        saveRegister(entries);
+        renderRegisterTable();
+      }
+
+      function downloadCanvasPNG(filename) {
+        renderActiveCanvas();
+        const dataUrl = el.canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      function copyCaptionToClipboard(silent) {
+        el.captionOutput.select();
+        el.captionOutput.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          if (!silent) showToast('Finance-free caption copied to clipboard.');
+          return true;
+        } catch (e) {
+          if (!silent) showToast('Press Ctrl+C / Cmd+C to copy the selected caption.');
+          return false;
+        }
+      }
+
+      // =========================================================================
+      // MASTER UPDATE & EVENT WIRING
+      // =========================================================================
+      function updateAll() {
+        updateAttestationCopy();
+        parseFinanceText();
+        evaluateComplianceGate();
+        renderActiveCanvas();
+        updateCaption();
+      }
+
+      function setFramingControls(zoom, panX, panY) {
+        state.zoom = Math.max(25, Math.min(250, Math.round(zoom)));
+        state.panX = Math.max(-100, Math.min(100, Math.round(panX)));
+        state.panY = Math.max(-100, Math.min(100, Math.round(panY)));
+
+        el.zoomSlider.value = state.zoom;
+        el.panXSlider.value = state.panX;
+        el.panYSlider.value = state.panY;
+        el.zoomVal.textContent = state.zoom + '%';
+        el.panXVal.textContent = (state.panX > 0 ? '+' : '') + state.panX + '%';
+        el.panYVal.textContent = (state.panY > 0 ? '+' : '') + state.panY + '%';
+        renderActiveCanvas();
+      }
+
+      function computeFitFullCarZoom() {
+        const zoneW = 1080;
+        const zoneH = (state.mode === 'carousel' && state.carouselSlide === 1) ? 1020 : 406;
+        if (!state.uploadedImg) {
+          return 72;
+        }
+        const img = state.uploadedImg;
+        const coverScale = Math.max(zoneW / img.width, zoneH / img.height);
+        const containScale = Math.min(zoneW / img.width, zoneH / img.height);
+        const fitPct = Math.round((containScale / coverScale) * 100);
+        return Math.max(25, Math.min(250, fitPct));
+      }
+
+      function applyBranchPreset(key) {
+        const preset = BRANCH_PRESETS[key];
+        if (!preset) return;
+        el.legalEntity.value = preset.legalEntity;
+        el.tradingName.value = preset.tradingName;
+        el.frnNumber.value = preset.frn;
+        el.postalAddress.value = preset.postalAddress;
+        updateAll();
+      }
+
+      function handlePhotoFile(file) {
+        if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+          showToast('Please upload a JPG, PNG, or WebP image.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const img = new Image();
+          img.onload = function () {
+            state.uploadedImg = img;
+            renderActiveCanvas();
+            showToast('Vehicle photo loaded cleanly.');
+          };
+          img.src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Photo upload & drag/drop
+      el.dropzone.addEventListener('click', function () { el.photoInput.click(); });
+      el.dropzone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.photoInput.click();
+        }
+      });
+      el.photoInput.addEventListener('change', function () {
+        if (this.files && this.files[0]) handlePhotoFile(this.files[0]);
+      });
+      el.dropzone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        el.dropzone.classList.add('dragover');
+      });
+      el.dropzone.addEventListener('dragleave', function () {
+        el.dropzone.classList.remove('dragover');
+      });
+      el.dropzone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        el.dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handlePhotoFile(e.dataTransfer.files[0]);
+        }
+      });
+      el.resetPhotoBtn.addEventListener('click', function () {
+        state.uploadedImg = null;
+        el.photoInput.value = '';
+        setFramingControls(100, 0, 0);
+        showToast('Reset to studio hybrid vehicle.');
+      });
+
+      el.fitFullCarBtn.addEventListener('click', function () {
+        const fitZoom = computeFitFullCarZoom();
+        setFramingControls(fitZoom, 0, 0);
+        showToast('Zoomed to ' + fitZoom + '% so full vehicle fits inside hero frame.');
+      });
+
+      el.fillFrameBtn.addEventListener('click', function () {
+        setFramingControls(100, 0, 0);
+        showToast('Reset to 100% Fill Frame.');
+      });
+
+      el.centerPanBtn.addEventListener('click', function () {
+        setFramingControls(state.zoom, 0, 0);
+        showToast('Centered vehicle framing.');
+      });
+
+      // Direct mouse/touch drag-to-pan on the preview canvas
+      function getPointerPos(evt) {
+        if (evt.touches && evt.touches.length > 0) {
+          return { x: evt.touches[0].clientX, y: evt.touches[0].clientY };
+        }
+        return { x: evt.clientX, y: evt.clientY };
+      }
+
+      function onCanvasPointerDown(evt) {
+        if (state.mode === 'carousel' && state.carouselSlide === 2) return;
+        const pos = getPointerPos(evt);
+        state.isDragging = true;
+        state.dragStartX = pos.x;
+        state.dragStartY = pos.y;
+        state.dragStartPanX = state.panX;
+        state.dragStartPanY = state.panY;
+      }
+
+      function onCanvasPointerMove(evt) {
+        if (!state.isDragging) return;
+        evt.preventDefault();
+        const pos = getPointerPos(evt);
+        const rect = el.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const deltaX = ((pos.x - state.dragStartX) / rect.width) * 200;
+        const deltaY = ((pos.y - state.dragStartY) / rect.height) * 200;
+        setFramingControls(state.zoom, state.dragStartPanX + deltaX, state.dragStartPanY + deltaY);
+      }
+
+      function onCanvasPointerUp() {
+        state.isDragging = false;
+      }
+
+      el.canvas.addEventListener('mousedown', onCanvasPointerDown);
+      window.addEventListener('mousemove', onCanvasPointerMove);
+      window.addEventListener('mouseup', onCanvasPointerUp);
+      el.canvas.addEventListener('touchstart', onCanvasPointerDown, { passive: true });
+      window.addEventListener('touchmove', onCanvasPointerMove, { passive: false });
+      window.addEventListener('touchend', onCanvasPointerUp);
+
+      // Sliders
+      el.zoomSlider.addEventListener('input', function () {
+        state.zoom = parseInt(this.value, 10);
+        el.zoomVal.textContent = state.zoom + '%';
+        renderActiveCanvas();
+      });
+      el.panXSlider.addEventListener('input', function () {
+        state.panX = parseInt(this.value, 10);
+        el.panXVal.textContent = (state.panX > 0 ? '+' : '') + state.panX + '%';
+        renderActiveCanvas();
+      });
+      el.panYSlider.addEventListener('input', function () {
+        state.panY = parseInt(this.value, 10);
+        el.panYVal.textContent = (state.panY > 0 ? '+' : '') + state.panY + '%';
+        renderActiveCanvas();
+      });
+
+      // Parser & form inputs
+      el.financePaste.addEventListener('input', updateAll);
+      el.reparseBtn.addEventListener('click', function () {
+        updateAll();
+        showToast('Finance example re-parsed.');
+      });
+
+      [
+        el.aprStructure, el.vehicleHeadline, el.exactMileage, el.annualMileage, el.excessMileage,
+        el.purchaseFee, el.lenderName, el.expiryDate, el.includeWarranty,
+        el.warrantyText, el.aprAttestation, el.approverName
+      ].forEach(function (inputEl) {
+        inputEl.addEventListener('input', updateAll);
+        inputEl.addEventListener('change', updateAll);
+      });
+
+      el.branchPreset.addEventListener('change', function () {
+        applyBranchPreset(this.value);
+      });
+
+      // Mode switcher & carousel controls
+      el.modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.mode = this.getAttribute('data-mode');
+          el.modeTabs.forEach(function (t) { t.classList.remove('active'); });
+          this.classList.add('active');
+
+          const isCarousel = state.mode === 'carousel';
+          el.carouselBar.classList.toggle('hidden', !isCarousel);
+          el.exportSingleWrap.classList.toggle('hidden', isCarousel);
+          el.exportCarouselWrap.classList.toggle('hidden', !isCarousel);
+          renderActiveCanvas();
+          updateCaption();
+        });
+      });
+
+      el.slidePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          state.carouselSlide = parseInt(this.getAttribute('data-slide'), 10);
+          el.slidePills.forEach(function (p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          renderActiveCanvas();
+        });
+      });
+
+      el.showGuides.addEventListener('change', function () {
+        state.showGuides = this.checked;
+        renderActiveCanvas();
+      });
+
+      // Export actions
+      el.exportSingleBtn.addEventListener('click', function () {
+        if (!state.gatePassed) return;
+        downloadCanvasPNG('compliant-pcp-4x5-1080x1350.png');
+        logExportToRegister('Option B 4:5');
+        const copied = copyCaptionToClipboard(true);
+        showToast(copied
+          ? '1080x1350 PNG exported, caption copied & logged to Register.'
+          : '1080x1350 PNG exported & logged to Register.');
+      });
+
+      el.exportSlide1Btn.addEventListener('click', function () {
+        if (!state.gatePassed) return;
+        const prev = state.carouselSlide;
+        state.carouselSlide = 1;
+        downloadCanvasPNG('compliant-carousel-slide1-hero-1080x1350.png');
+        state.carouselSlide = prev;
+        renderActiveCanvas();
+        showToast('Slide 1 (Hero PNG) downloaded.');
+      });
+
+      el.exportSlide2Btn.addEventListener('click', function () {
+        if (!state.gatePassed) return;
+        const prev = state.carouselSlide;
+        state.carouselSlide = 2;
+        downloadCanvasPNG('compliant-carousel-slide2-finance-1080x1350.png');
+        logExportToRegister('Option C Slide 2');
+        const copied = copyCaptionToClipboard(true);
+        state.carouselSlide = prev;
+        renderActiveCanvas();
+        showToast(copied
+          ? 'Slide 2 PNG exported, caption copied & logged to Register.'
+          : 'Slide 2 PNG exported & logged to Register.');
+      });
+
+      // Copy Caption (iFrame-safe execCommand)
+      el.copyCaptionBtn.addEventListener('click', function () {
+        copyCaptionToClipboard(false);
+      });
+
+      // Register CSV / JSON Export & Clear
+      el.exportCsvBtn.addEventListener('click', function () {
+        const entries = loadRegister();
+        if (entries.length === 0) {
+          showToast('Audit Register is empty.');
+          return;
+        }
+        const headers = ['Promo ID', 'Timestamp', 'Vehicle', 'APR', 'Expiry', 'Approver', 'Compliance Hash'];
+        const rows = entries.map(function (e) {
+          return [e.promoId, e.timestamp, e.vehicle, e.apr, e.expiry, e.approver, e.hash]
+            .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; })
+            .join(',');
+        });
+        const csv = [headers.join(',')].concat(rows).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fg24-1-audit-register.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Audit Register exported as CSV.');
+      });
+
+      el.exportJsonBtn.addEventListener('click', function () {
+        const entries = loadRegister();
+        if (entries.length === 0) {
+          showToast('Audit Register is empty.');
+          return;
+        }
+        const clean = entries.map(function (e) {
+          return {
+            promoId: e.promoId,
+            timestamp: e.timestamp,
+            vehicle: e.vehicle,
+            apr: e.apr,
+            expiry: e.expiry,
+            approver: e.approver,
+            complianceHash: e.hash,
+            arithmeticVerified: e.arithmeticVerified
+          };
+        });
+        const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fg24-1-audit-register.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Audit Register exported as JSON.');
+      });
+
+      el.clearLogBtn.addEventListener('click', function () {
+        localStorage.removeItem(STORAGE_KEY);
+        renderRegisterTable();
+        showToast('Demo Audit Register cleared.');
+      });
+
+      // =========================================================================
+      // INITIALISE
+      // =========================================================================
+      setDefaultExpiryDate();
+      applyBranchPreset('edinburgh');
+      renderRegisterTable();
+    })();
+  </script>
+</body>
+</html>

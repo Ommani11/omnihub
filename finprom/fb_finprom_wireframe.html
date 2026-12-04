@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <title>Facebook Finance Post Wireframes: Compliance Comparison</title>
+  <style>
+    :root {
+      --navy: #143665;
+      --navy-dark: #0e274a;
+      --navy-light: #e8eef7;
+      --canvas: #f1f5f9;
+      --white: #ffffff;
+      --ink: #111827;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* STICKY HEADER & CONTROLS */
+    .sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .top-header {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: #dbeafe;
+      margin-top: 3px;
+    }
+
+    .control-bar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .control-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* VIEW SWITCHER TABS */
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #f8fafc;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* TOGGLE SWITCHES */
+    .toggles-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--white);
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--navy);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .toggle-state {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--navy-light);
+      color: var(--navy);
+    }
+
+    /* COMPACT RAG LEGEND */
+    .rag-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-red { background: var(--red); }
+    .dot-amber { background: var(--amber); }
+    .dot-green { background: var(--green); }
+
+    /* MAIN LAYOUT */
+    .main-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .options-grid.single-focus {
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
+    }
+
+    @media (max-width: 960px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* OPTION CONTAINER CARD */
+    .option-wrapper {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .option-wrapper.hidden {
+      display: none;
+    }
+
+    .option-banner {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .option-banner h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .rag-pill.red {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-border);
+    }
+
+    .rag-pill.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .rag-pill.green {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .option-stage {
+      padding: 16px;
+      background: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* REALISTIC FACEBOOK MOBILE SHELL */
+    .fb-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    }
+
+    .fb-header {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .fb-page-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .fb-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fb-page-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .fb-meta {
+      font-size: 11px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .fb-dots {
+      color: #64748b;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .fb-caption {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #1e293b;
+    }
+
+    .fb-see-more-btn {
+      background: none;
+      border: none;
+      color: #475569;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 0;
+      margin-left: 3px;
+    }
+
+    .fb-see-more-btn:hover {
+      text-decoration: underline;
+      color: var(--navy);
+    }
+
+    .fb-footer {
+      padding: 8px 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      background: var(--white);
+    }
+
+    /* COMPLIANCE GUIDES SYSTEM */
+    .guides-hidden .guide-el {
+      display: none !important;
+    }
+
+    .guides-hidden .hl-red,
+    .guides-hidden .hl-amber,
+    .guides-hidden .hl-green {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      color: inherit !important;
+    }
+
+    .guide-tag {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 5px 8px;
+      border-radius: 5px;
+      margin: 5px 0;
+      border-left: 3px solid transparent;
+    }
+
+    .guide-tag.red {
+      background: var(--red-bg);
+      color: var(--red);
+      border-left-color: var(--red);
+      border-top: 1px solid var(--red-border);
+      border-right: 1px solid var(--red-border);
+      border-bottom: 1px solid var(--red-border);
+    }
+
+    .guide-tag.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-left-color: var(--amber);
+      border-top: 1px solid var(--amber-border);
+      border-right: 1px solid var(--amber-border);
+      border-bottom: 1px solid var(--amber-border);
+    }
+
+    .guide-tag.green {
+      background: var(--green-bg);
+      color: var(--green);
+      border-left-color: var(--green);
+      border-top: 1px solid var(--green-border);
+      border-right: 1px solid var(--green-border);
+      border-bottom: 1px solid var(--green-border);
+    }
+
+    .hl-red {
+      background: var(--red-bg);
+      border-bottom: 2px solid var(--red);
+      color: #991b1b;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .hl-amber {
+      background: var(--amber-bg);
+      border-bottom: 2px solid var(--amber);
+      color: #92400e;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .hl-green {
+      background: var(--green-bg);
+      border-bottom: 2px solid var(--green);
+      color: #166534;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* TRUNCATION SCISSOR LINE */
+    .fold-line {
+      margin: 8px 0;
+      border-top: 2px dashed var(--red);
+      position: relative;
+      padding-top: 5px;
+    }
+
+    .fold-label {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* CHARACTER BUDGET METER (OPTION A) */
+    .char-meter {
+      width: 100%;
+      max-width: 390px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+    }
+
+    .char-meter-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+      font-size: 11.5px;
+    }
+
+    .meter-row {
+      margin-bottom: 6px;
+    }
+
+    .meter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    .meter-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* 4:5 PORTRAIT CANVAS */
+    .canvas-4-5 {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* OPTION B SPECIFICS */
+    .optb-hero {
+      height: 24%;
+      background: linear-gradient(135deg, #0e274a 0%, #143665 65%, #1e4b8a 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      overflow: hidden;
+    }
+
+    .optb-hero-badge {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .optb-headline {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #f8fafc;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.25;
+    }
+
+    .optb-rep-box {
+      margin: 6px 8px;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
+      background: var(--white);
+      padding: 7px 8px;
+    }
+
+    .optb-rep-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .optb-rep-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .optb-mileage-bar {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .optb-footer {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      padding: 6px 8px;
+      font-size: 8.8px;
+      line-height: 1.25;
+      color: #1e293b;
+    }
+
+    .optb-footer p + p {
+      margin-top: 3px;
+    }
+
+    /* OPTION C CAROUSEL */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: #0f172a;
+      color: var(--white);
+      gap: 6px;
+    }
+
+    .carousel-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .c-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .c-pill.active {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--white);
+    }
+
+    .c-arrows {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .c-arrow {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .c-arrow:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .c-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 0;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .c-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .c-dot.active {
+      background: var(--navy);
+    }
+
+    .optc-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .optc-slide.hidden {
+      display: none;
+    }
+
+    .optc-s2-headline {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--navy);
+      padding: 8px 10px;
+      line-height: 1.25;
+    }
+
+    .optc-s2-rep {
+      padding: 9px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .optc-s2-rep-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+
+    .optc-s2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .optc-s2-mileage {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .optc-s2-footer {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      padding: 7px 10px;
+      font-size: 9.5px;
+      line-height: 1.28;
+      color: #1e293b;
+    }
+
+    /* OPTION D PER-CARD ACTION BAR & AUDIT TALLY */
+    .optd-action-btn {
+      width: 100%;
+      max-width: 390px;
+      padding: 8px 12px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .optd-action-btn:hover {
+      background: var(--navy-dark);
+    }
+
+    .audit-tally {
+      width: 100%;
+      max-width: 390px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* COMPLIANCE SUMMARY PANEL UNDER EACH OPTION */
+    .summary-panel {
+      padding: 14px 16px;
+      background: var(--white);
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .summary-panel h3 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .summary-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* BOTTOM COMPARISON MATRIX */
+    .matrix-section {
+      margin-top: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .matrix-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 18px;
+    }
+
+    .matrix-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .matrix-header p {
+      font-size: 12px;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    table.matrix th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.matrix td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: #334155;
+    }
+
+    table.matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.matrix tr:hover td {
+      background: #f8fafc;
+    }
+
+    .td-criterion {
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 180px;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 18px 20px 30px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* FINPROM SUB-NAV BAR */
+    .finprom-nav {
+      background-color: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 20px;
+      font-size: 12px;
+    }
+
+    .finprom-nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+    }
+
+    .finprom-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .finprom-nav a:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .finprom-nav a.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .finprom-nav-sep {
+      color: rgba(255, 255, 255, 0.28);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER & INTERACTIVE CONTROLS -->
+  <div class="sticky-shell">
+    <!-- FINPROM NAVIGATION -->
+    <nav class="finprom-nav" aria-label="Financial Promotions navigation">
+      <div class="finprom-nav-inner">
+        <a href="/finprom">&larr; FinProm Index</a>
+        <span class="finprom-nav-sep" aria-hidden="true">|</span>
+        <a href="/finprom/compliant_social_generator">4:5 Graphic Generator</a>
+        <a href="/finprom/fb_finprom_wireframe" class="active" aria-current="page">Compliance Wireframes</a>
+      </div>
+    </nav>
+
+    <header class="top-header">
+      <div class="header-inner">
+        <div>
+          <h1 class="header-title">Facebook Finance Post Wireframes: Compliance Comparison</h1>
+          <p class="header-subtitle">
+            Assessed against FCA CONC 3, FG24/1 (Social Media Guidance), Consumer Duty (PRIN 2A.5), DMCCA 2024 &amp; Financial Promotions Policy (June 2026)
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section class="control-bar" aria-label="Wireframe Controls">
+      <div class="control-inner">
+        <div class="control-row">
+          <!-- View Switcher Tabs -->
+          <div class="tab-group" role="tablist">
+            <button type="button" class="tab-btn active" data-view="all">Compare All (A-D)</button>
+            <button type="button" class="tab-btn" data-view="opt-a">Option A (Current Template)</button>
+            <button type="button" class="tab-btn" data-view="opt-b">Option B (4:5 Graphic)</button>
+            <button type="button" class="tab-btn" data-view="opt-c">Option C (2-Slide Carousel)</button>
+            <button type="button" class="tab-btn" data-view="opt-d">Option D (Pre-Truncation)</button>
+          </div>
+
+          <!-- Global Toggles -->
+          <div class="toggles-wrap">
+            <label class="toggle-label" for="toggleGuides">
+              <span class="switch">
+                <input type="checkbox" id="toggleGuides" checked />
+                <span class="slider"></span>
+              </span>
+              <span>Compliance Visual Guides:</span>
+              <span id="guidesStateText" class="toggle-state">ON</span>
+            </label>
+
+            <label class="toggle-label" for="toggleFold">
+              <span class="switch">
+                <input type="checkbox" id="toggleFold" />
+                <span class="slider"></span>
+              </span>
+              <span>Facebook 'See more' Fold (~130 chars):</span>
+              <span id="foldStateText" class="toggle-state">COLLAPSED</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Compact RAG Legend -->
+        <div class="rag-legend">
+          <span class="legend-item"><span class="dot dot-red"></span>Red = Mandatory Breach (Do Not Publish)</span>
+          <span class="legend-item"><span class="dot dot-amber"></span>Amber = Consumer Duty / CAP / Governance Risk</span>
+          <span class="legend-item"><span class="dot dot-green"></span>Green = Compliant Element</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="wireframeRoot" class="main-wrap">
+
+    <div id="optionsGrid" class="options-grid">
+
+      <!-- =============================================================== -->
+      <!-- OPTION A: CURRENT STANDARD TEMPLATE (AUDITED - RED)             -->
+      <!-- =============================================================== -->
+      <article id="opt-a" class="option-wrapper" data-option="opt-a">
+        <div class="option-banner">
+          <h2>Option A: Current Standard Template (Audited)</h2>
+          <span class="rag-pill red">RED - DO NOT PUBLISH (9 FAILURES)</span>
+        </div>
+
+        <div class="option-stage">
+          <!-- Dedicated Per-Card Expand/Collapse Button -->
+          <button type="button" id="optAExpandBtn" class="optd-action-btn">
+            Expand Full Annotated Template
+          </button>
+
+          <div class="fb-card" data-card="opt-a">
+            <div class="fb-header">
+              <div class="fb-page-info">
+                <div class="fb-avatar">DT</div>
+                <div>
+                  <div class="fb-page-name">[Dealership Trading Name]</div>
+                  <div class="fb-meta">
+                    <span>Sponsored / Just now</span>
+                    <span>&middot;</span>
+                    <span aria-label="Public">&#127760;</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fb-dots">...</div>
+            </div>
+
+            <div class="fb-caption">
+              <!-- COLLAPSED FEED PREVIEW -->
+              <div class="card-collapsed">
+                <p>
+                  Drive this used hybrid for <span class="hl-red">just &pound;299/month!</span>
+                </p>
+                <div class="guide-tag red guide-el">
+                  RED BREACH: Minimising framing ('just') &amp; imbalanced benefit (CONC 3.3.1R(1A)(b), PRIN 2A.5); payment placed above fold while Rep Example is hidden below 'See more' (FG24/1, CONC 3.5.5R(5)).
+                </div>
+
+                <p style="margin-top: 4px;">
+                  <span class="hl-amber">Low mileage</span>, high spec, and packed with premium features.
+                </p>
+                <div class="guide-tag amber guide-el">
+                  AMBER: Unqualified mileage claim; state exact odometer reading (DMCCA 2024 / CAP Code).
+                </div>
+
+                <p style="margin-top: 4px;">
+                  <span class="hl-red">&#9989; Only &pound;299/month</span>...
+                  <button type="button" class="fb-see-more-btn" data-card-toggle="opt-a">See more</button>
+                </p>
+                <div class="guide-tag red guide-el">
+                  RED BREACH: Repeats minimising word ('Only') with zero upfront prominence for &pound;1,842.61 deposit, &pound;7,020 balloon, or 11.6% APR rep (CONC 3.5.5R(5), PRIN 2A.5).
+                </div>
+
+                <div class="fold-line guide-el">
+                  <span class="fold-label">&#9986; FACEBOOK MOBILE FOLD (~130 CHARS) - EVERYTHING BELOW IS HIDDEN BEHIND 'SEE MORE' (FG24/1 &amp; POLICY BREACH)</span>
+                </div>
+              </div>
+
+              <!-- EXPANDED FULL ANNOTATED TEMPLATE -->
+              <div class="card-expanded hidden" style="display: flex; flex-direction: column; gap: 6px;">
+                <div>
+                  Drive this used hybrid for <span class="hl-red">just &pound;299/month!</span>
+                  <div class="guide-tag red guide-el">
+                    RED BREACH: Minimising framing ('just') &amp; imbalanced benefit (CONC 3.3.1R(1A)(b), PRIN 2A.5); payment placed above fold while Rep Example is hidden below 'See more' (FG24/1, CONC 3.5.5R(5)).
+                  </div>
+                </div>
+
+                <div>
+                  <span class="hl-amber">Low mileage</span>, high spec, and packed with premium features.
+                  <div class="guide-tag amber guide-el">
+                    AMBER: Unqualified mileage claim; state exact odometer reading (DMCCA 2024 / CAP Code).
+                  </div>
+                </div>
+
+                <div>
+                  <span class="hl-red">&#9989; Only &pound;299/month</span>
+                  <div class="guide-tag red guide-el">
+                    RED BREACH: Repeats minimising word ('Only') with zero upfront prominence for &pound;1,842.61 deposit, &pound;7,020 balloon, or 11.6% APR rep (CONC 3.5.5R(5), PRIN 2A.5).
+                  </div>
+                </div>
+
+                <div class="fold-line guide-el">
+                  <span class="fold-label">&#9986; FACEBOOK MOBILE FOLD (~130 CHARS) - EVERYTHING BELOW IS HIDDEN BEHIND 'SEE MORE' (FG24/1 &amp; POLICY BREACH)</span>
+                </div>
+
+                <div>
+                  <span class="hl-amber">&#9989; Manufacturer warranty up to 10 years</span>
+                  <div class="guide-tag amber guide-el">
+                    AMBER: Missing material conditions (annual franchised servicing, age/mileage cap) &amp; check ICOBS 2.2.2R if regulated insurance.
+                  </div>
+                </div>
+
+                <div>
+                  &#9989; 145-point technical check<br />
+                  <span class="hl-amber">&#9989; 12 months full roadside assistance</span>
+                  <div class="guide-tag amber guide-el">
+                    AMBER: Check ICOBS 2.2.2R if 12-month roadside assistance constitutes a regulated contract of insurance.
+                  </div>
+                </div>
+
+                <div style="background: #f8fafc; padding: 6px 8px; border-radius: 5px; border: 1px solid #e2e8f0;">
+                  <strong>Spec Highlights:</strong><br />
+                  &bull; 1.8 hybrid electric | <span class="hl-amber">Low mileage</span><br />
+                  &bull; Heated Front Seats &amp; Dual Zone Climate Control<br />
+                  &bull; Keyless Entry &amp; Push Start<br />
+                  &bull; Intelligent Park Assist &amp; Rear Camera<br />
+                  &bull; Adaptive Cruise Control &amp; Pre-Collision Detection<br />
+                  &bull; Touchscreen Multimedia System<br />
+                  &bull; Machined Alloy Wheels
+                </div>
+
+                <div>
+                  <strong><span class="hl-red">Illustrative Finance Example</span> (PCP - 49 months):</strong>
+                  <div class="guide-tag red guide-el">
+                    RED BREACH: Mandatory heading must be 'Representative example' (CONC 3.5.5R(5)(a)).
+                  </div>
+
+                  <div style="padding-left: 8px; margin-top: 4px; line-height: 1.5;">
+                    &bull; Duration: 49 months<br />
+                    &bull; 48 Monthly Payments: &pound;299<br />
+                    &bull; <span class="hl-amber">Customer Deposit: &pound;1,842.61</span>
+                    <span class="guide-tag amber guide-el">AMBER: Odd-pence deposit (~10.3%) engineered to hit &pound;299 headline with no upfront prominence.</span>
+                    &bull; Retail Cash Price: &pound;17,890<br />
+                    &bull; Optional Final Payment: &pound;7,020<br />
+                    &bull; Total Amount Payable: &pound;23,214.61<br />
+                    &bull; Total Amount of Credit: &pound;16,047.39<br />
+                    &bull; <span class="hl-red">Representative APR: 11.6%</span>
+                    <span class="guide-tag red guide-el">RED BREACH: Must read '11.6% APR representative' (CONC 3.5.9R) + requires 51% governance evidence (CONC 3.5.6G).</span>
+                    &bull; Rate of Interest (fixed): 11.0% <span class="hl-amber">nominal</span>
+                    <span class="guide-tag amber guide-el">AMBER: Unexplained jargon 'nominal' (PRIN 2A.5).</span>
+                  </div>
+
+                  <div class="guide-tag green guide-el">
+                    GREEN PASS - ARITHMETIC RECONCILES: &pound;17,890 - &pound;1,842.61 = &pound;16,047.39 credit; (48 x &pound;299) + &pound;1,842.61 + &pound;7,020 = &pound;23,214.61 Total Payable; 11.0% fixed = 11.6% APR.
+                  </div>
+
+                  <div class="guide-tag red guide-el">
+                    RED BREACH - MISSING MANDATORY ITEMS: Omits Annual Mileage Allowance, Excess p/mile rate, and Option-to-Purchase / Arrangement Fee confirmation (CONC 3.5.5R(1)(b), CONC 3.3.1R, Internal Policy).
+                  </div>
+                </div>
+
+                <div>
+                  <span class="hl-amber">^</span><span class="hl-green">At the end of the agreement there are three options: i) pay the optional final payment and own the vehicle; ii) return the vehicle: subject to excess mileage and fair wear and tear, charges may apply; or iii) replace: part exchange the vehicle. Credit is available to UK residents aged 18 and over.</span> We are happy to take your car in as a part exchange and can offer PCP terms for higher annual mileages if required. <span class="hl-green">Subject to status. T&amp;Cs apply.</span>
+                  <div class="guide-tag amber guide-el">
+                    AMBER: Orphaned caret ('^') links to nothing; missing clear upfront 'you will not own the vehicle' statement (PRIN 2A.5, Internal Policy).
+                  </div>
+                  <div class="guide-tag green guide-el">
+                    GREEN PASS (CONTENT ONLY): Lists all 3 PCP options, UK 18+ &amp; subject to status (but buried ~900+ chars below fold).
+                  </div>
+                </div>
+
+                <div>
+                  &#128260; Part exchange welcome | Custom PCP terms available
+                </div>
+
+                <div>
+                  <span class="hl-red">Contact the retailer</span> for full details, to book a test drive or to reserve the vehicle.
+                  <button type="button" class="fb-see-more-btn" data-card-toggle="opt-a">See less</button>
+                  <div class="guide-tag red guide-el">
+                    RED BREACH - MISSING STANDING DISCLOSURES: No Legal Entity Name (CONC 3.7.5R), no 'Credit broker and not a lender' statement (CONC 3.7.7R), no Postal Address (CONC 3.5.3R(1)(b)), no Lender/Panel disclosure (CONC 3.7.3R / 3.3.2R), and no stock availability wording.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Standard Photo Placeholder -->
+            <div style="background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 14px; text-align: center; font-size: 11px; color: #64748b; font-weight: 700;">
+              [Standard Dealership Vehicle Photograph]
+            </div>
+
+            <div class="fb-footer">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Audit Tally Strip -->
+          <div class="audit-tally">
+            <span style="color: var(--red);">6 Red Mandatory Breaches</span>
+            <span style="color: #cbd5e1;">|</span>
+            <span style="color: var(--amber);">3 Amber Risks</span>
+            <span style="color: #cbd5e1;">|</span>
+            <span style="color: var(--green);">2 Green Passes (Math &amp; Core PCP Options)</span>
+          </div>
+        </div>
+
+        <div class="summary-panel">
+          <h3>Audit Verdict: Systemic Breach Across Every Finance Post</h3>
+          <ul class="summary-list">
+            <li>Publishing this template as a dealership standard creates a repeatable breach of <strong>CONC 3.5.3R, 3.5.5R, 3.5.9R, 3.7.5R, 3.7.7R</strong>, <strong>FG24/1</strong>, and your own June 2026 Financial Promotions Policy.</li>
+            <li>Must be withdrawn immediately and replaced with <strong>Option B</strong> (4:5 graphic) or <strong>Option C</strong> (2-slide carousel).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- =============================================================== -->
+      <!-- OPTION B: 4:5 PORTRAIT FINANCE GRAPHIC (GREEN - COMPLIANT)      -->
+      <!-- =============================================================== -->
+      <article id="opt-b" class="option-wrapper" data-option="opt-b">
+        <div class="option-banner">
+          <h2>Option B: 4:5 Portrait Finance Graphic</h2>
+          <span class="rag-pill green">GREEN - COMPLIANT</span>
+        </div>
+
+        <div class="option-stage">
+          <div class="fb-card" data-card="opt-b">
+            <div class="fb-header">
+              <div class="fb-page-info">
+                <div class="fb-avatar">DT</div>
+                <div>
+                  <div class="fb-page-name">[Dealership Trading Name]</div>
+                  <div class="fb-meta">
+                    <span>Sponsored / Just now</span>
+                    <span>&middot;</span>
+                    <span aria-label="Public">&#127760;</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fb-dots">...</div>
+            </div>
+
+            <div class="fb-caption">
+              <div class="guide-tag green guide-el">
+                PASS: Zero credit figures or incentives in caption (no truncation breach)
+              </div>
+
+              <div class="card-collapsed">
+                Used 1.8 Hybrid Hatchback | 18,450 miles | Cash Price &pound;17,890. One vehicle available at this price. High spec featuring...
+                <button type="button" class="fb-see-more-btn" data-card-toggle="opt-b">See more</button>
+              </div>
+
+              <div class="card-expanded hidden">
+                Used 1.8 Hybrid Hatchback | 18,450 miles | Cash Price &pound;17,890. One vehicle available at this price. High spec featuring Heated Front Seats, Dual Zone Climate Control, Adaptive Cruise Control, Park Assist &amp; Rear Camera. 145-point technical check &amp; 12 months roadside assistance included. Up to 10 years / 100,000 miles manufacturer warranty via annual franchised servicing (T&amp;Cs apply). See graphic for full PCP Representative Example and finance terms.
+                <button type="button" class="fb-see-more-btn" data-card-toggle="opt-b">See less</button>
+              </div>
+            </div>
+
+            <!-- 4:5 PORTRAIT GRAPHIC -->
+            <div class="canvas-4-5">
+              <!-- Top ~24% Vehicle Banner -->
+              <div class="optb-hero">
+                <span class="optb-hero-badge">145-Point Check | 12m Roadside</span>
+                <svg viewBox="0 0 360 100" style="width: 85%; height: 100%;" aria-label="Hybrid hatchback illustration">
+                  <ellipse cx="180" cy="84" rx="115" ry="6" fill="#000000" opacity="0.35" />
+                  <path d="M72 74 L80 52 C86 41 104 34 128 32 L205 30 C232 30 252 40 268 53 L286 59 C292 61 295 67 294 74 Z" fill="#f1f5f9" stroke="#ffffff" stroke-width="2" />
+                  <path d="M126 37 L198 36 C216 36 232 42 244 51 L112 52 C116 44 120 39 126 37 Z" fill="#0f172a" />
+                  <circle cx="118" cy="75" r="12" fill="#0f172a" stroke="#cbd5e1" stroke-width="2" />
+                  <circle cx="246" cy="75" r="12" fill="#0f172a" stroke="#cbd5e1" stroke-width="2" />
+                </svg>
+              </div>
+
+              <!-- Headline Bar (11.5px Bold) -->
+              <div class="optb-headline">
+                [Year / Make / Model] | [Exact Mileage] miles | Cash Price &pound;17,890 | PCP &pound;299/month | &pound;1,842.61 Deposit
+                <span class="guide-tag green guide-el" style="margin: 4px 0 0 0; font-size: 9.5px; padding: 2px 6px;">
+                  Headline: 11.5px Bold | Includes Payment &amp; Deposit
+                </span>
+              </div>
+
+              <!-- Representative Example Box (12px Bold >= 11.5px Headline) -->
+              <div class="optb-rep-box">
+                <div class="guide-tag green guide-el" style="margin: 0 0 4px 0; font-size: 9.5px; padding: 2px 6px;">
+                  PASS: 12px Bold &gt;= 11.5px Headline (CONC 3.5.5R(5) Equal/Greater Prominence)
+                </div>
+                <div class="optb-rep-title">Representative Example (Personal Contract Purchase - 49 months)</div>
+                <div class="optb-rep-grid">
+                  <div>Retail Cash Price: &pound;17,890.00</div>
+                  <div>Customer Deposit: &pound;1,842.61</div>
+                  <div>Total Amount of Credit: &pound;16,047.39</div>
+                  <div>Duration of Agreement: 49 months</div>
+                  <div>48 Monthly Payments: &pound;299.00</div>
+                  <div>Optional Final Payment: &pound;7,020.00</div>
+                  <div>Option to Purchase Fee: &pound;0.00</div>
+                  <div>Total Amount Payable: &pound;23,214.61</div>
+                  <div>Fixed Rate of Interest: 11.0% p.a.</div>
+                  <div style="color: var(--navy); text-decoration: underline;">11.6% APR representative</div>
+                </div>
+                <div class="optb-mileage-bar">
+                  Annual Mileage: [6,000] miles p.a. | Excess Mileage: [X]p per mile (incl. VAT)
+                </div>
+              </div>
+
+              <!-- Prominent Risk & Standing Disclosures Footer -->
+              <div class="optb-footer">
+                <p>
+                  You will not own the vehicle until all payments, including the &pound;7,020.00 Optional Final Payment, are made. End-of-term options: (1) pay final payment to own, (2) return vehicle (excess mileage &amp; fair wear and tear charges may apply), or (3) part exchange (subject to settlement). Finance via [Lender Name / Panel]. UK residents 18+, subject to status.
+                </p>
+                <p style="font-weight: 700; color: var(--ink);">
+                  [Exact Legal Entity Name] (t/a [Trading Name]), [Full Postal Address]. Authorised and regulated by the FCA (FRN: [XXXXXX]). We are a credit broker and not a lender.
+                </p>
+              </div>
+            </div>
+
+            <div class="fb-footer">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Share</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-panel">
+          <h3>Compliance Summary: Single-Image Standalone Pass</h3>
+          <ul class="summary-list">
+            <li><strong style="color: var(--green);">PASS:</strong> Caption contains zero monthly payment figures or credit hooks, preventing any 'See more' truncation breach.</li>
+            <li><strong style="color: var(--green);">PASS:</strong> Representative Example (12px Bold) matches/exceeds the headline (11.5px Bold) in size, weight, and contrast (<strong>CONC 3.5.5R(5)</strong>).</li>
+            <li><strong style="color: var(--green);">PASS:</strong> Legal Entity Name, Full Postal Address, Credit Broker status, mileage allowance, and non-ownership warning all sit visibly on the graphic.</li>
+            <li><strong style="color: var(--amber);">AMBER OPERATIONAL NOTE (FG24/1):</strong> Dense layout on a 4:5 single slide; test on a 375px phone screen to verify contrast and readability without zooming.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- =============================================================== -->
+      <!-- OPTION C: 2-SLIDE CAROUSEL (GREEN - COMPLIANT, OPTIMAL UX)      -->
+      <!-- =============================================================== -->
+      <article id="opt-c" class="option-wrapper" data-option="opt-c">
+        <div class="option-banner">
+          <h2>Option C: 2-Slide Carousel (Hero + Finance Card)</h2>
+          <span class="rag-pill green">GREEN - COMPLIANT</span>
+        </div>
+
+        <div class="option-stage">
+          <div class="fb-card" data-card="opt-c">
+            <div class="fb-header">
+              <div class="fb-page-info">
+                <div class="fb-avatar">DT</div>
+                <div>
+                  <div class="fb-page-name">[Dealership Trading Name]</div>
+                  <div class="fb-meta">
+                    <span>Sponsored / Just now</span>
+                    <span>&middot;</span>
+                    <span aria-label="Public">&#127760;</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fb-dots">...</div>
+            </div>
+
+            <div class="fb-caption">
+              <div class="guide-tag green guide-el">
+                PASS: Caption free of finance figures/hooks
+              </div>
+
+              <div class="card-collapsed">
+                Used 1.8 Hybrid Hatchback | 18,450 miles | Cash Price &pound;17,890. One vehicle available at this price. High spec featuring...
+                <button type="button" class="fb-see-more-btn" data-card-toggle="opt-c">See more</button>
+              </div>
+
+              <div class="card-expanded hidden">
+                Used 1.8 Hybrid Hatchback | 18,450 miles | Cash Price &pound;17,890. One vehicle available at this price. High spec featuring Heated Front Seats, Dual Zone Climate Control, Adaptive Cruise Control, Park Assist &amp; Rear Camera. 145-point technical check &amp; 12 months roadside assistance included. Up to 10 years / 100,000 miles manufacturer warranty via annual franchised servicing (T&amp;Cs apply). Swipe to Slide 2 for full PCP Representative Example and finance terms.
+                <button type="button" class="fb-see-more-btn" data-card-toggle="opt-c">See less</button>
+              </div>
+            </div>
+
+            <!-- Interactive Carousel Controls -->
+            <div class="carousel-controls">
+              <div class="carousel-pills">
+                <button type="button" class="c-pill active" data-slide-target="0">Slide 1: Vehicle Hero</button>
+                <button type="button" class="c-pill" data-slide-target="1">Slide 2: PCP Finance Card</button>
+              </div>
+              <div class="c-arrows">
+                <button type="button" class="c-arrow" id="cPrev" aria-label="Previous slide">&lt;</button>
+                <button type="button" class="c-arrow" id="cNext" aria-label="Next slide">&gt;</button>
+              </div>
+            </div>
+
+            <!-- 4:5 CAROUSEL STAGE -->
+            <div class="canvas-4-5">
+              <!-- SLIDE 1: VEHICLE HERO -->
+              <div id="cSlide0" class="optc-slide">
+                <div style="flex: 1; background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 55%, #cbd5e1 100%); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                  <div>
+                    <div class="guide-tag green guide-el" style="margin: 0 0 4px 0;">
+                      PASS: Slide 1 standalone compliant (cash price &amp; spec only; zero credit triggers)
+                    </div>
+                    <div class="guide-tag amber guide-el" style="margin: 0;">
+                      FG24/1 Note: Ensure swipe prompt stays factual with no rate/cost hook.
+                    </div>
+                  </div>
+
+                  <svg viewBox="0 0 360 155" style="width: 100%; max-height: 175px;" aria-label="Hero hybrid hatchback">
+                    <line x1="15" y1="130" x2="345" y2="130" stroke="#94a3b8" stroke-width="2.5" />
+                    <ellipse cx="180" cy="132" rx="130" ry="9" fill="#64748b" opacity="0.28" />
+                    <path d="M55 114 L66 84 C75 66 98 55 128 52 L216 50 C248 50 272 64 290 83 L312 91 C319 94 322 103 320 114 Z" fill="#ffffff" stroke="#143665" stroke-width="2.8" />
+                    <path d="M60 114 L317 114 L315 106 L63 106 Z" fill="#143665" />
+                    <path d="M126 59 L208 58 C230 58 248 67 262 81 L108 82 C113 70 119 62 126 59 Z" fill="#1e293b" opacity="0.88" />
+                    <line x1="182" y1="58" x2="179" y2="82" stroke="#ffffff" stroke-width="2.5" />
+                    <path d="M294 89 L314 95 L310 103 L290 97 Z" fill="#38bdf8" />
+                    <path d="M60 91 L73 88 L71 99 L58 100 Z" fill="#ef4444" />
+                    <circle cx="112" cy="115" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+                    <circle cx="112" cy="115" r="8.5" fill="#cbd5e1" />
+                    <circle cx="262" cy="115" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+                    <circle cx="262" cy="115" r="8.5" fill="#cbd5e1" />
+                  </svg>
+
+                  <div style="text-align: right;">
+                    <button type="button" id="cSwipeJump" style="background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;">
+                      Swipe for PCP Finance Example &gt;
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Overlay Text at Bottom -->
+                <div style="background: var(--navy); color: var(--white); padding: 11px 12px;">
+                  <div style="font-size: 13px; font-weight: 700; line-height: 1.25;">
+                    [Year / Make / Model] | [Exact Mileage] miles | Cash Price &pound;17,890
+                  </div>
+                  <div style="font-size: 11px; color: #dbeafe; margin-top: 4px; font-weight: 700;">
+                    1.8 Hybrid | Heated Seats | Adaptive Cruise
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 2: DEDICATED STANDALONE FINANCE CARD -->
+              <div id="cSlide1" class="optc-slide hidden">
+                <div class="optc-s2-headline">
+                  [Year / Make / Model] | [Exact Mileage] miles | Cash Price &pound;17,890 | PCP &pound;299/month | &pound;1,842.61 Deposit
+                </div>
+
+                <div class="optc-s2-rep">
+                  <div class="guide-tag green guide-el" style="margin: 0 0 6px 0; font-size: 9.5px; padding: 3px 6px;">
+                    PASS: 13.5px Bold &gt; 13px Headline (CONC 3.5.5R(5)) + High Mobile Legibility (FG24/1)
+                  </div>
+                  <div class="optc-s2-rep-title">Representative Example (Personal Contract Purchase - 49 months)</div>
+                  <div class="optc-s2-grid">
+                    <div>Cash Price: &pound;17,890.00</div>
+                    <div>Deposit: &pound;1,842.61</div>
+                    <div>Total Credit: &pound;16,047.39</div>
+                    <div>Duration: 49 months</div>
+                    <div>48 Monthly: &pound;299.00</div>
+                    <div>Final Payment: &pound;7,020.00</div>
+                    <div>Purchase Fee: &pound;0.00</div>
+                    <div>Total Payable: &pound;23,214.61</div>
+                    <div>Fixed Rate: 11.0% p.a.</div>
+                    <div style="color: var(--navy); text-decoration: underline;">11.6% APR rep.</div>
+                  </div>
+                  <div class="optc-s2-mileage">
+                    Annual Mileage: [6,000] miles p.a. | Excess Mileage: [X]p/mile (incl. VAT)
+                  </div>
+                </div>
+
+                <div class="optc-s2-footer">
+                  <p>
+                    You will not own the vehicle until all payments, including the &pound;7,020.00 Optional Final Payment, are made. End-of-term options: (1) pay final payment to own, (2) return vehicle (excess mileage &amp; fair wear and tear charges may apply), or (3) part exchange (subject to settlement). Finance via [Lender Name / Panel]. UK residents 18+, subject to status.
+                  </p>
+                  <p style="font-weight: 700; color: var(--ink); margin-top: 4px;">
+                    [Exact Legal Entity Name] (t/a [Trading Name]), [Full Postal Address]. Authorised and regulated by the FCA (FRN: [XXXXXX]). We are a credit broker and not a lender.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dot Indicator -->
+            <div class="c-dots">
+              <button type="button" class="c-dot active" data-slide-target="0" aria-label="Slide 1"></button>
+              <button type="button" class="c-dot" data-slide-target="1" aria-label="Slide 2"></button>
+            </div>
+
+            <div class="fb-footer">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Share</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-panel">
+          <h3>Compliance Summary: Optimal Readability &amp; Marketing Balance</h3>
+          <ul class="summary-list">
+            <li><strong style="color: var(--green);">PASS:</strong> Slide 1 delivers a clean, high-impact vehicle showcase with cash price only and zero credit triggers.</li>
+            <li><strong style="color: var(--green);">PASS:</strong> Slide 2 dedicates the full 4:5 canvas to the finance card, allowing <strong>13.5px Bold</strong> Representative Example figures above a <strong>13px Bold</strong> headline.</li>
+            <li><strong style="color: var(--green);">PASS:</strong> Superior mobile readability under <strong>FG24/1</strong> and <strong>PRIN 2A.5</strong> compared to cramming photo + disclosures onto one slide.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- =============================================================== -->
+      <!-- OPTION D: PRE-TRUNCATION CAPTION ATTEMPT (RED - NON-COMPLIANT)  -->
+      <!-- =============================================================== -->
+      <article id="opt-d" class="option-wrapper" data-option="opt-d">
+        <div class="option-banner">
+          <h2>Option D: Pre-Truncation Caption Attempt</h2>
+          <span class="rag-pill red">RED - NON-COMPLIANT</span>
+        </div>
+
+        <div class="option-stage">
+          <!-- Character Budget Meter -->
+          <div class="char-meter guide-el">
+            <div class="char-meter-title">Facebook Mobile Caption Character Budget vs Legal Minimum</div>
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Facebook Mobile Fold Limit</span>
+                <strong>~130 chars</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: 20%; background: var(--navy);"></div>
+              </div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Bare-Minimum Rep Example Shorthand (Exceeds by 85+ chars)</span>
+                <strong style="color: var(--amber);">~215 chars</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: 34%; background: var(--amber);"></div>
+              </div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Full Required Disclosures (Legal Name, Broker, Address, Mileage, Risks)</span>
+                <strong style="color: var(--red);">~640+ chars</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: 100%; background: var(--red);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Facebook Card -->
+          <div class="fb-card" data-card="opt-d">
+            <div class="fb-header">
+              <div class="fb-page-info">
+                <div class="fb-avatar">DT</div>
+                <div>
+                  <div class="fb-page-name">[Dealership Trading Name]</div>
+                  <div class="fb-meta">
+                    <span>Sponsored / Just now</span>
+                    <span>&middot;</span>
+                    <span aria-label="Public">&#127760;</span>
+                  </div>
+                </div>
+              </div>
+              <div class="fb-dots">...</div>
+            </div>
+
+            <div class="fb-caption">
+              <!-- Collapsed View (~130 chars) -->
+              <div class="card-collapsed">
+                <span>
+                  Used Hybrid | 18,450 mi | &pound;17,890 | PCP Rep Example (<span class="hl-amber">49m</span>): <span class="hl-amber">Dep</span> &pound;1,842.61 | Credit &pound;16,047.39 | 48x &pound;299 |...
+                </span>
+                <button type="button" class="fb-see-more-btn" data-card-toggle="opt-d">See more</button>
+
+                <div class="fold-line guide-el">
+                  <span class="fold-label">&#9986; FACEBOOK TRUNCATION CUT (~130 CHARS) - SLICES REPRESENTATIVE EXAMPLE IN HALF</span>
+                </div>
+              </div>
+
+              <!-- Expanded View -->
+              <div class="card-expanded hidden">
+                <div>
+                  Used Hybrid | 18,450 mi | &pound;17,890 | PCP Rep Example (<span class="hl-amber">49m</span>): <span class="hl-amber">Dep</span> &pound;1,842.61 | Credit &pound;16,047.39 | 48x &pound;299 |
+                </div>
+
+                <div class="fold-line guide-el">
+                  <span class="fold-label">&#9986; FACEBOOK TRUNCATION CUT (~130 CHARS) - EVERYTHING BELOW IS HIDDEN ON MOBILE FEED</span>
+                </div>
+
+                <div style="margin-top: 6px;">
+                  <span class="hl-red">Final &pound;7,020 | Total &pound;23,214.61 | 11.0% fixed | 11.6% APR <span class="hl-amber">rep</span> | &pound;0 fee</span> |
+                  <span class="hl-red">6,000 mi/yr, 9p/mi excess. Not owned until final payment made. Return/own/<span class="hl-amber">PX</span> options. UK 18+, <span class="hl-amber">status</span>. [Legal Entity Name], [Full Postal Address], FRN [XXXXXX]. Credit broker, not a lender.</span>
+                  <button type="button" class="fb-see-more-btn" data-card-toggle="opt-d">See less</button>
+                </div>
+
+                <div class="guide-tag red guide-el">
+                  RED BREACH (CONC 3.5.5R(5) &amp; FG24/1): Final &pound;7,020, Total &pound;23,214.61 &amp; 11.6% APR rep are hidden behind 'See more'.
+                </div>
+                <div class="guide-tag amber guide-el">
+                  AMBER RISK (CONC 3.3.1R &amp; PRIN 2A.5): Cramped shorthand ('Dep', '49m', 'rep', 'PX', 'status') impairs retail consumer understanding.
+                </div>
+                <div class="guide-tag red guide-el">
+                  RED BREACH (CONC 3.5.3R, 3.7.5R, 3.7.7R &amp; Policy): Mileage limits, non-ownership warning, Legal Name, Postal Address &amp; Broker status are buried below the fold.
+                </div>
+              </div>
+            </div>
+
+            <!-- Clean Vehicle Photo Placeholder (No Finance Text on Image) -->
+            <div style="background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 60%, #cbd5e1 100%); border-top: 1px solid #e2e8f0; padding: 18px 14px; text-align: center; position: relative;">
+              <span style="position: absolute; top: 8px; left: 10px; background: rgba(20,54,101,0.9); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;">
+                Used 1.8 Hybrid (Clean Photo Frame)
+              </span>
+              <svg viewBox="0 0 360 140" style="width: 100%; max-height: 150px; margin-top: 14px;" aria-label="Modern hybrid hatchback silhouette">
+                <line x1="20" y1="115" x2="340" y2="115" stroke="#94a3b8" stroke-width="2" />
+                <ellipse cx="180" cy="117" rx="125" ry="8" fill="#64748b" opacity="0.25" />
+                <path d="M62 102 L72 74 C80 58 102 48 130 45 L214 43 C244 43 268 56 284 74 L305 81 C312 84 315 92 313 102 Z" fill="#ffffff" stroke="#143665" stroke-width="2.5" />
+                <path d="M66 102 L310 102 L308 94 L68 94 Z" fill="#143665" />
+                <path d="M128 51 L206 50 C228 50 246 58 258 72 L110 73 C115 62 121 54 128 51 Z" fill="#1e293b" opacity="0.88" />
+                <line x1="180" y1="50" x2="177" y2="73" stroke="#ffffff" stroke-width="2.2" />
+                <path d="M288 79 L307 85 L304 92 L284 86 Z" fill="#38bdf8" />
+                <path d="M66 81 L78 78 L76 88 L64 89 Z" fill="#ef4444" />
+                <circle cx="114" cy="103" r="17" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="114" cy="103" r="8" fill="#cbd5e1" />
+                <circle cx="258" cy="103" r="17" fill="#0f172a" stroke="#64748b" stroke-width="2.5" />
+                <circle cx="258" cy="103" r="8" fill="#cbd5e1" />
+              </svg>
+            </div>
+
+            <div class="fb-footer">
+              <span>Like</span>
+              <span>Comment</span>
+              <span>Share</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-panel">
+          <h3>Compliance Verdict: Mathematically &amp; Legally Impossible</h3>
+          <ul class="summary-list">
+            <li>Even stripped to unreadable shorthand (~215 chars), a PCP Representative Example exceeds Facebook's ~130-character mobile fold by 85+ characters.</li>
+            <li>Slicing the Representative Example in half hides the &pound;7,020 balloon, &pound;23,214.61 total payable, and 11.6% APR representative behind 'See more', breaching <strong>CONC 3.5.5R(5)</strong> and <strong>FG24/1</strong>.</li>
+            <li>Mandatory standing disclosures (Legal Entity Name, Postal Address, Credit Broker status) and PCP risks cannot appear above the fold.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BOTTOM SUMMARY COMPARISON MATRIX                                    -->
+    <!-- =================================================================== -->
+    <section class="matrix-section" aria-label="Compliance Comparison Matrix">
+      <div class="matrix-header">
+        <h2>Executive Compliance Comparison Matrix (Options A to D)</h2>
+        <p>Side-by-side regulatory and UX assessment for Marketing, Digital &amp; Compliance Sign-Off</p>
+      </div>
+      <div class="matrix-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Assessment Criterion</th>
+              <th>Option A: Current Template</th>
+              <th>Option B: 4:5 Finance Graphic</th>
+              <th>Option C: 2-Slide Carousel</th>
+              <th>Option D: Pre-Truncation Caption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-criterion">1. Pre-Truncation Survival (FG24/1)</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />'Just &pound;299/month' sits above fold; finance table buried ~650+ chars down.</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />Caption has zero credit hooks; full disclosure is always visible on graphic.</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />Caption &amp; Slide 1 are cash-only; Slide 2 is standalone compliant.</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />~130-char mobile fold slices the Representative Example in half.</td>
+            </tr>
+            <tr>
+              <td class="td-criterion">2. CONC 3.5.5R(5) Prominence (Rep Example &gt;= Headline)</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />Repeats 'Only &pound;299/month' at top; wrong heading ('Illustrative') &amp; APR format.</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />12px Bold Rep Example matches/exceeds 11.5px Bold headline.</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />13.5px Bold Rep Example exceeds 13px Bold headline on Slide 2.</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />Key cost figures (balloon, total payable, APR) hidden behind 'See more'.</td>
+            </tr>
+            <tr>
+              <td class="td-criterion">3. Standing Disclosures (Legal Name, Broker Status, Postal Address)</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />Completely absent (closes only with 'Contact the retailer').</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />All mandatory disclosures sit visibly on the 4:5 graphic footer.</td>
+              <td><span class="rag-pill green">PASS</span><br /><br />All mandatory disclosures sit cleanly on Slide 2 with clear legibility.</td>
+              <td><span class="rag-pill red">FAIL</span><br /><br />Present in text but buried ~500+ chars below the mobile fold.</td>
+            </tr>
+            <tr>
+              <td class="td-criterion">4. Mobile Legibility &amp; UX (PRIN 2A.5)</td>
+              <td><span class="rag-pill red">POOR</span><br /><br />Imbalanced framing, orphaned '^' caret, unexplained 'nominal' jargon.</td>
+              <td><span class="rag-pill amber">TIGHT</span><br /><br />Compliant but text-dense; requires 375px phone screen QA check.</td>
+              <td><span class="rag-pill green">OPTIMAL</span><br /><br />Clean hero car on Slide 1 + spacious, easy-to-read finance card on Slide 2.</td>
+              <td><span class="rag-pill red">POOR</span><br /><br />Cramped shorthand ('Dep', '49m', 'PX', 'status') impairs understanding.</td>
+            </tr>
+            <tr>
+              <td class="td-criterion">5. Overall Compliance Verdict</td>
+              <td><span class="rag-pill red">RED - DO NOT PUBLISH</span></td>
+              <td><span class="rag-pill green">GREEN - COMPLIANT</span></td>
+              <td><span class="rag-pill green">GREEN - RECOMMENDED</span></td>
+              <td><span class="rag-pill red">RED - IMPOSSIBLE</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    Internal Compliance &amp; Marketing Review Tool | UK Automotive Financial Promotions (CONC 3, FG24/1, PRIN 2A.5, DMCCA 2024)
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.getElementById('wireframeRoot');
+      const optionsGrid = document.getElementById('optionsGrid');
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const optionWrappers = document.querySelectorAll('.option-wrapper');
+
+      const toggleGuides = document.getElementById('toggleGuides');
+      const guidesStateText = document.getElementById('guidesStateText');
+      const toggleFold = document.getElementById('toggleFold');
+      const foldStateText = document.getElementById('foldStateText');
+      const optAExpandBtn = document.getElementById('optAExpandBtn');
+
+      // Track individual card expansion state
+      const cardExpandedState = {
+        'opt-a': false,
+        'opt-b': false,
+        'opt-c': false,
+        'opt-d': false
+      };
+
+      function renderCardFold(cardId) {
+        const card = document.querySelector('.fb-card[data-card="' + cardId + '"]');
+        if (!card) return;
+        const collapsedEl = card.querySelector('.card-collapsed');
+        const expandedEl = card.querySelector('.card-expanded');
+        const isExpanded = cardExpandedState[cardId];
+
+        if (collapsedEl) collapsedEl.classList.toggle('hidden', isExpanded);
+        if (expandedEl) expandedEl.classList.toggle('hidden', !isExpanded);
+
+        if (cardId === 'opt-a' && optAExpandBtn) {
+          optAExpandBtn.textContent = isExpanded
+            ? 'View Collapsed Feed Preview'
+            : 'Expand Full Annotated Template';
+        }
+      }
+
+      // 1. View Switcher Tabs
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetView = this.getAttribute('data-view');
+
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          this.classList.add('active');
+
+          if (targetView === 'all') {
+            optionsGrid.classList.remove('single-focus');
+            optionWrappers.forEach(function (w) { w.classList.remove('hidden'); });
+          } else {
+            optionsGrid.classList.add('single-focus');
+            optionWrappers.forEach(function (w) {
+              const isMatch = w.getAttribute('data-option') === targetView;
+              w.classList.toggle('hidden', !isMatch);
+            });
+          }
+        });
+      });
+
+      // 2. Global Compliance Visual Guides Toggle
+      toggleGuides.addEventListener('change', function () {
+        const isOn = this.checked;
+        root.classList.toggle('guides-hidden', !isOn);
+        guidesStateText.textContent = isOn ? 'ON' : 'OFF';
+      });
+
+      // 3. Global Facebook 'See more' Fold Toggle
+      toggleFold.addEventListener('change', function () {
+        const isExpanded = this.checked;
+        foldStateText.textContent = isExpanded ? 'EXPANDED' : 'COLLAPSED';
+        Object.keys(cardExpandedState).forEach(function (id) {
+          cardExpandedState[id] = isExpanded;
+          renderCardFold(id);
+        });
+      });
+
+      // 4. Individual Per-Card 'See more / See less' Buttons
+      document.querySelectorAll('[data-card-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = this.getAttribute('data-card-toggle');
+          cardExpandedState[id] = !cardExpandedState[id];
+          renderCardFold(id);
+        });
+      });
+
+      // Option A Dedicated Expand/Collapse Button
+      if (optAExpandBtn) {
+        optAExpandBtn.addEventListener('click', function () {
+          cardExpandedState['opt-a'] = !cardExpandedState['opt-a'];
+          renderCardFold('opt-a');
+        });
+      }
+
+      // 5. Option C Interactive 2-Slide Carousel
+      let cSlideIndex = 0;
+      const cSlide0 = document.getElementById('cSlide0');
+      const cSlide1 = document.getElementById('cSlide1');
+      const cPills = document.querySelectorAll('.c-pill');
+      const cDots = document.querySelectorAll('.c-dot');
+
+      function setCarouselSlide(idx) {
+        cSlideIndex = (idx + 2) % 2;
+        cSlide0.classList.toggle('hidden', cSlideIndex !== 0);
+        cSlide1.classList.toggle('hidden', cSlideIndex !== 1);
+
+        cPills.forEach(function (p) {
+          const target = parseInt(p.getAttribute('data-slide-target'), 10);
+          p.classList.toggle('active', target === cSlideIndex);
+        });
+
+        cDots.forEach(function (d) {
+          const target = parseInt(d.getAttribute('data-slide-target'), 10);
+          d.classList.toggle('active', target === cSlideIndex);
+        });
+      }
+
+      document.getElementById('cPrev').addEventListener('click', function () {
+        setCarouselSlide(cSlideIndex - 1);
+      });
+      document.getElementById('cNext').addEventListener('click', function () {
+        setCarouselSlide(cSlideIndex + 1);
+      });
+      document.getElementById('cSwipeJump').addEventListener('click', function () {
+        setCarouselSlide(1);
+      });
+      cPills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          setCarouselSlide(parseInt(this.getAttribute('data-slide-target'), 10));
+        });
+      });
+      cDots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          setCarouselSlide(parseInt(this.getAttribute('data-slide-target'), 10));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

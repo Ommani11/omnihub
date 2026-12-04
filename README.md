@@ -30,3 +30,8 @@ Automotive Finance Foundation is an external compliance training site.
 ## Personal pages
 
 The `/personal` directory is a private stub for occasional personal pages. It is deliberately not linked from the umbrella landing page. All paths, including `/personal`, are disallowed in `robots.txt` and carry `X-Robots-Tag: noindex, nofollow, noai, noimageai` headers.
+
+## Unlinked / Staging Tools
+
+- **Financial Promotions ([`/finprom`](./finprom/))**: FCA-compliant 4:5 social finance graphic generator (`/finprom/compliant_social_generator`) and Facebook finance post compliance wireframes (`/finprom/fb_finprom_wireframe`). Not yet linked from the umbrella landing page.
+

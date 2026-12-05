@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Audi Financial Services",
+    "service": "Finance",
+    "address": "Brunswick Court, Yeomans Drive, Blakelands, Milton Keynes, MK14 5LR",
+    "phone": "0370 010 2007",
+    "config": { "brand": "Audi", "customFields": {} }
+  },
+  {
+    "name": "Honda Finance",
+    "service": "Finance",
+    "address": "Cain Road, Bracknell, Berkshire, RG12 1HL",
+    "phone": "0345 128 8908",
+    "config": { "brand": "Honda", "customFields": {} }
+  },
+  {
+    "name": "BMW Financial Services",
+    "service": "Finance",
+    "address": "Summit ONE, Summit Avenue, Farnborough, Hampshire, GU14 0FB",
+    "phone": "0370 5050 150",
+    "config": { "brand": "BMW", "customFields": {} }
+  },
+  {
+    "name": "Alphera Financial Services",
+    "service": "Finance",
+    "address": "Summit ONE, Summit Avenue, Farnborough, Hampshire, GU14 0FB",
+    "phone": "0370 5050 125",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Mobilize Financial Services",
+    "service": "Finance",
+    "address": "Rivers Office Park, Denham Way, Maple Cross, Rickmansworth, WD3 9YS",
+    "phone": "0333 009 0233",
+    "config": { "brand": "Nissan", "customFields": {} }
+  },
+  {
+    "name": "Mazda Financial Services",
+    "service": "Finance",
+    "address": "Great Burgh, Burgh Heath, Epsom, Surrey, KT18 5UZ",
+    "phone": "020 8649 8626",
+    "config": { "brand": "Mazda", "customFields": {} }
+  },
+  {
+    "name": "Toyota Financial Services",
+    "service": "Finance",
+    "address": "Great Burgh, Burgh Heath, Epsom, Surrey, KT18 5UZ",
+    "phone": "0370 850 5533",
+    "config": { "brand": "Toyota", "customFields": {} }
+  },
+  {
+    "name": "Lexus Financial Services",
+    "service": "Finance",
+    "address": "Great Burgh, Burgh Heath, Epsom, Surrey, KT18 5UZ",
+    "phone": "0370 850 7788",
+    "config": { "brand": "Lexus", "customFields": {} }
+  },
+  {
+    "name": "Mercedes-Benz Financial Services",
+    "service": "Finance",
+    "address": "Delaware Drive, Tongwell, Milton Keynes, MK15 8BA",
+    "phone": "0370 847 0700",
+    "config": { "brand": "Mercedes-Benz", "customFields": {} }
+  },
+  {
+    "name": "Northridge Finance",
+    "service": "Finance",
+    "address": "1 Donegall Square South, Belfast, BT1 5LR",
+    "phone": "0800 917 0931",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Evolution Funding",
+    "service": "Finance",
+    "address": "Thompson Close, Whittington Moor, Chesterfield, Derbyshire, S41 9AZ",
+    "phone": "01246 458 800",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Black Horse Financial Services",
+    "service": "Finance",
+    "address": "St William House, Tresillian Terrace, Cardiff, CF10 5BH",
+    "phone": "0344 824 8888",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Novuna",
+    "service": "Finance",
+    "address": "Novuna House, Thorpe Road, Staines-upon-Thames, Surrey, TW18 3HP",
+    "phone": "0344 375 5500",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Alphabet",
+    "service": "Finance",
+    "address": "Alphabet House, Summit Avenue, Farnborough, Hampshire, GU14 0FB",
+    "phone": "0370 0120 342",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "BNP Paribas Personal Finance",
+    "service": "Finance",
+    "address": "6th Floor, Chadwick House, Blenheim Court, Solihull, B91 2AA",
+    "phone": "0333 032 4300",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Toyota Insurance Services",
+    "service": "Insurance",
+    "address": "Great Burgh, Burgh Heath, Epsom, Surrey, KT18 5UX",
+    "phone": "0344 856 2270",
+    "config": { "brand": "Toyota", "customFields": {} }
+  },
+  {
+    "name": "AutoProtect Group",
+    "service": "Insurance",
+    "address": "Warwick House, Roydon Road, Harlow, Essex, CM19 5DY",
+    "phone": "01279 456 500",
+    "config": { "brand": "Multi-brand", "customFields": {} }
+  },
+  {
+    "name": "Volkswagen Financial Services",
+    "service": "Finance",
+    "address": "Brunswick Court, Yeomans Drive, Blakelands, Milton Keynes, MK14 5LR",
+    "phone": "0370 010 2022",
+    "config": { "brand": "Volkswagen", "customFields": {} }
+  },
+  {
+    "name": "Skoda Financial Services",
+    "service": "Finance",
+    "address": "Brunswick Court, Yeomans Drive, Blakelands, Milton Keynes, MK14 5LR",
+    "phone": "0370 333 4449",
+    "config": { "brand": "Škoda", "customFields": {} }
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "name": "Eastern Western Motor Group Limited",
+    "address": "8 Westerton Road, Broxburn, EH52 5AU",
+    "phone": "01506 600 000",
+    "config": { "brand": "EWMG", "locationCode": "EWMG-HQ", "customFields": {} }
+  },
+  {
+    "name": "Audi Edinburgh",
+    "address": "4 Bankhead Dr, South Gyle, Edinburgh EH11 4EJ",
+    "phone": "0131 669 8844",
+    "config": { "brand": "Audi", "locationCode": "AUD-EDI", "customFields": {} }
+  },
+  {
+    "name": "Audi Stirling",
+    "address": "Broadleys Business Park Stirling FK7 7LQ",
+    "phone": "01786 406 250",
+    "config": { "brand": "Audi", "locationCode": "AUD-STI", "customFields": {} }
+  },
+  {
+    "name": "Car Deal Warehouse",
+    "address": "9 Lonehead Drive, Newbridge, EH28 8TG",
+    "phone": "0131 622 6444",
+    "config": { "brand": "Car Deal Warehouse", "locationCode": "CDW-NWB", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Chery Dundee",
+    "address": "Riverside Drve, Dundee, DD2 1UG",
+    "phone": "01382 647 825",
+    "config": { "brand": "Chery", "locationCode": "CHE-DUN", "customFields": {} }
+  },
+  {
+    "name": "Western Chery Newbridge",
+    "address": "9 Lonehead Drive, Newbridge, EH28 8TG",
+    "phone": "0131 348 3120",
+    "config": { "brand": "Chery", "locationCode": "CHE-NWB", "customFields": {} }
+  },
+  {
+    "name": "Western Chery Straiton",
+    "address": "Swinton Place, Straiton, Midlothian, EH20 9FB",
+    "phone": "0131 440 5340",
+    "config": { "brand": "Chery", "locationCode": "CHE-STR", "customFields": {} }
+  },
+  {
+    "name": "Western Chery Stirling",
+    "address": "14 Craig Leith Road Broadleys Business Park, Stirling FK7 7LQ",
+    "phone": "01786 234 534",
+    "config": { "brand": "Chery", "locationCode": "CHE-STI", "customFields": {} }
+  },
+  {
+    "name": "Western Chery Dunfermline",
+    "address": "Crossgates Road, Dunfermline, KY11 7EG",
+    "phone": "01383 668 534",
+    "config": { "brand": "Chery", "locationCode": "CHE-DUNF", "customFields": {} }
+  },
+  {
+    "name": "CRM Team",
+    "address": "9 Simpson Road, Broxburn, EH52 8NP",
+    "phone": "01506 600 000",
+    "config": { "brand": "EWMG", "locationCode": "CRM-BRX", "customFields": {} }
+  },
+  {
+    "name": "Eastern BMW",
+    "address": "1 Lonehead Drive, Newbridge, EH28 8TG",
+    "phone": "0131 467 6000",
+    "config": { "brand": "BMW", "locationCode": "BMW-EDI", "customFields": {} }
+  },
+  {
+    "name": "Eastern Mini",
+    "address": "1 Lonehead Drive, Newbridge, EH28 8TG",
+    "phone": "0131 467 6000",
+    "config": { "brand": "MINI", "locationCode": "MINI-EDI", "customFields": {} }
+  },
+  {
+    "name": "Grassicks BMW",
+    "address": "The Triangle, Inveralmond, Perth, PH1 3GA",
+    "phone": "01738 630 001",
+    "config": { "brand": "BMW", "locationCode": "BMW-PER", "customFields": {} }
+  },
+  {
+    "name": "Grassicks Mini",
+    "address": "The Triangle, Inveralmond, Perth, PH1 3GA",
+    "phone": "01738 630 001",
+    "config": { "brand": "MINI", "locationCode": "MINI-PER", "customFields": {} }
+  },
+  {
+    "name": "Lexus Edinburgh",
+    "address": "11 Edinburgh Road, Newbridge, EH28 8SP",
+    "phone": "0131 335 6543",
+    "config": { "brand": "Lexus", "locationCode": "LEX-EDI", "customFields": {} }
+  },
+  {
+    "name": "Lexus Glasgow",
+    "address": "100 West Street, Glasgow, G5 8AW",
+    "phone": "0141 559 5130",
+    "config": { "brand": "Lexus", "locationCode": "LEX-GLA", "customFields": {} }
+  },
+  {
+    "name": "Lexus Dundee",
+    "address": "31 Dunsinane Avenue, Dunsinane Industrial Estate, Dundee DD2 3QF",
+    "phone": "01382 213 980",
+    "config": { "brand": "Lexus", "locationCode": "LEX-DUN", "customFields": {} }
+  },
+  {
+    "name": "Mercedes-Benz of Edinburgh West",
+    "address": "12 Edinburgh Road, Newbridge, EH28 8QW",
+    "phone": "0131 466 8000",
+    "config": { "brand": "Mercedes-Benz", "locationCode": "MB-EW", "customFields": {} }
+  },
+  {
+    "name": "Mercedes-Benz of Edinburgh East",
+    "address": "7 Whitehill Road, Fort Kinnaird, Edinburgh, EH15 3HR",
+    "phone": "0131 620 7047",
+    "config": { "brand": "Mercedes-Benz", "locationCode": "MB-EE", "customFields": {} }
+  },
+  {
+    "name": "Mercedes-Benz of Coldstream",
+    "address": "1 Guards Road, Coldstream, TD12 4AL",
+    "phone": "01890 883 272",
+    "config": { "brand": "Mercedes-Benz", "locationCode": "MB-COLD", "customFields": {} }
+  },
+  {
+    "name": "Mercedes-Benz of Dunfermline",
+    "address": "Crossgates Road, Halbeath, KY11 7EG",
+    "phone": "01383 666 300",
+    "config": { "brand": "Mercedes-Benz", "locationCode": "MB-DUNF", "customFields": {} }
+  },
+  {
+    "name": "Western Skoda",
+    "address": "9 Whitehill Road, Fort Kinnaird, Edinburgh, EH15 3HR",
+    "phone": "0131 468 8708",
+    "config": { "brand": "Škoda", "locationCode": "SKO-EDI", "customFields": {} }
+  },
+  {
+    "name": "Smart of Edinburgh",
+    "address": "12 Edinburgh Road, Newbridge, EH28 8QW",
+    "phone": "0131 466 5580",
+    "config": { "brand": "smart", "locationCode": "SMART-EDI", "customFields": {} }
+  },
+  {
+    "name": "Van Delivery",
+    "address": "10A Cliftonhall Yards, Newbridge, Edinburgh, EH28 8QN",
+    "phone": "0131 333 3505",
+    "config": { "brand": "Mercedes-Benz Vans", "locationCode": "VAN-DEL", "customFields": {} }
+  },
+  {
+    "name": "Western Commercial Broxburn",
+    "address": "8 Simpson Road, East Mains Industrial Estate, Broxburn, EH52 5NP",
+    "phone": "01506 208 090",
+    "config": { "brand": "Mercedes-Benz Vans", "locationCode": "WC-BRX", "customFields": {} }
+  },
+  {
+    "name": "Western Commercial Glasgow",
+    "address": "260 Broomloan Road, Govan, Glasgow, G51 2JQ",
+    "phone": "0141 272 5000",
+    "config": { "brand": "Mercedes-Benz Vans", "locationCode": "WC-GLA", "customFields": {} }
+  },
+  {
+    "name": "Western Commercial Bellshill",
+    "address": "Melford Road, Righead Industrial Estate, Bellshill, ML4 3LR",
+    "phone": "01698 498 999",
+    "config": { "brand": "Mercedes-Benz Vans", "locationCode": "WC-BEL", "customFields": {} }
+  },
+  {
+    "name": "Western Commercial Dundee",
+    "address": "Unit 2, Ainslie Street, West Pitkerro Industrial Estate, Dundee, DD5 3RR",
+    "phone": "01382 665 313",
+    "config": { "brand": "Mercedes-Benz Vans", "locationCode": "WC-DUN", "customFields": {} }
+  },
+  {
+    "name": "Western Honda Edinburgh",
+    "address": "9 Whitehill Road, Fort Kinnaird, Edinburgh, EH15 3HR",
+    "phone": "0131 657 3000",
+    "config": { "brand": "Honda", "locationCode": "HON-EDI", "customFields": {} }
+  },
+  {
+    "name": "Western Honda Dunfermline",
+    "address": "Crossgates Road, Halbeath, KY11 7EG",
+    "phone": "01383 627 630",
+    "config": { "brand": "Honda", "locationCode": "HON-DUNF", "customFields": {} }
+  },
+  {
+    "name": "Western Honda Stirling",
+    "address": "14 Craig Leith Road Broadleys Business Park, Stirling FK7 7LQ",
+    "phone": "01786 234 200",
+    "config": { "brand": "Honda", "locationCode": "HON-STI", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Honda Dundee",
+    "address": "Riverside Drive, Dundee, DD2 1UG",
+    "phone": "01382 477 256",
+    "config": { "brand": "Honda", "locationCode": "HON-DUN", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Honda Perth",
+    "address": "The Triangle, Inveralmond, Perth, PH1 3GA",
+    "phone": "01738 440066",
+    "config": { "brand": "Honda", "locationCode": "HON-PER", "customFields": {} }
+  },
+  {
+    "name": "Western Mazda",
+    "address": "1 Skene Place, Newbridge, EH28 8TJ",
+    "phone": "0131 313 0500",
+    "config": { "brand": "Mazda", "locationCode": "MAZ-EDI", "customFields": {} }
+  },
+  {
+    "name": "Western Nissan Edinburgh",
+    "address": "1 Skene Place, Newbridge, EH28 8TJ",
+    "phone": "0131 313 0011",
+    "config": { "brand": "Nissan", "locationCode": "NIS-EDI", "customFields": {} }
+  },
+  {
+    "name": "Western Nissan Stirling",
+    "address": "12 Craig Leith Road, Broadleys Business Park, Stirling, FK7 7LQ",
+    "phone": "01786 637 001",
+    "config": { "brand": "Nissan", "locationCode": "NIS-STI", "customFields": {} }
+  },
+  {
+    "name": "Western Nissan Dunfermline",
+    "address": "Crossgates Road, Halbeath, Fife, KY11 7EG",
+    "phone": "01383 321 000",
+    "config": { "brand": "Nissan", "locationCode": "NIS-DUNF", "customFields": {} }
+  },
+  {
+    "name": "Western Nissan Straiton",
+    "address": "Swinton Place, Straiton, Midlothian, EH20 9FB",
+    "phone": "0131 440 5353",
+    "config": { "brand": "Nissan", "locationCode": "NIS-STR", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Nissan Dundee",
+    "address": "Riverside Drive, Dundee, DD2 1UG",
+    "phone": "01382 647 810",
+    "config": { "brand": "Nissan", "locationCode": "NIS-DUN", "customFields": {} }
+  },
+  {
+    "name": "Western Toyota Edinburgh West",
+    "address": "2 Lonehead Drive, Newbridge, EH28 8TG",
+    "phone": "0131 333 1333",
+    "config": { "brand": "Toyota", "locationCode": "TOY-EW", "customFields": {} }
+  },
+  {
+    "name": "Western Toyota Edinburgh East",
+    "address": "7 Whitehill Road, Fort Kinnaird, Edinburgh, EH15 3HR",
+    "phone": "0131 621 8234",
+    "config": { "brand": "Toyota", "locationCode": "TOY-EE", "customFields": {} }
+  },
+  {
+    "name": "Western Toyota Fife",
+    "address": "Crossgates Road, Halbeath, KY11 7EG",
+    "phone": "01383 623 366",
+    "config": { "brand": "Toyota", "locationCode": "TOY-FIF", "customFields": {} }
+  },
+  {
+    "name": "Western Toyota Stirling",
+    "address": "14 Craig Leith Road Broadleys Business Park, Stirling FK7 7LQ",
+    "phone": "01786 235 544",
+    "config": { "brand": "Toyota", "locationCode": "TOY-STI", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Toyota Dundee",
+    "address": "31 Dunsinane Avenue, Dunsinane Industrial Estate, Dundee DD2 3QF",
+    "phone": "01382 213 970",
+    "config": { "brand": "Toyota", "locationCode": "TOY-DUN", "customFields": {} }
+  },
+  {
+    "name": "Barnetts Toyota Perth",
+    "address": "172 Dunkeld Road, Perth, PH1 3AA",
+    "phone": "01738 508 700",
+    "config": { "brand": "Toyota", "locationCode": "TOY-PER", "customFields": {} }
+  },
+  {
+    "name": "Western Volkswagen Edinburgh East",
+    "address": "Whitehill Road, Fort Kinnaird, Edinburgh, EH15 3HR",
+    "phone": "0131 657 1234",
+    "config": { "brand": "Volkswagen", "locationCode": "VW-EE", "customFields": {} }
+  },
+  {
+    "name": "Western Volkswagen Edinburgh West",
+    "address": "1 Hallbarns Crescent, Newbridge, EH28 8TH",
+    "phone": "0131 346 1661",
+    "config": { "brand": "Volkswagen", "locationCode": "VW-EW", "customFields": {} }
+  },
+  {
+    "name": "Western Volkswagen Commercial Aftersales",
+    "address": "2A Drovers Road, East Mains Industrial Estate, Broxburn, EH52 5ND",
+    "phone": "0131 440 5333",
+    "config": { "brand": "Volkswagen", "locationCode": "VW-COM", "customFields": {} }
+  },
+  {
+    "name": "Western Volkswagen Kirkcaldy",
+    "address": "Caxton Place, Kirkcaldy, KY1 3LT",
+    "phone": "01592 220 000",
+    "config": { "brand": "Volkswagen", "locationCode": "VW-KIR", "customFields": {} }
+  },
+  {
+    "name": "Western Volkswagen Dunfermline",
+    "address": "Crossgates Road, Dunfermline, KY11 7EG",
+    "phone": "01383 669 900",
+    "config": { "brand": "Volkswagen", "locationCode": "VW-DUNF", "customFields": {} }
+  }
+]

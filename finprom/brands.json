@@ -1,0 +1,273 @@
+{
+  "EWMG": {
+    "displayName": "Eastern Western Motor Group",
+    "primaryColour": "#143665",
+    "secondaryColour": "#6B7280",
+    "accentColour": "#E5E7EB",
+    "textColour": "#1F2937",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.easternwestern.co.uk",
+    "manufacturer": "Eastern Western Motor Group",
+    "emailSignature": {
+      "companyName": "Eastern Western Motor Group"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Audi": {
+    "displayName": "Audi",
+    "primaryColour": "#000000",
+    "secondaryColour": "#BB0A30",
+    "accentColour": "#F5F5F5",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.audi.co.uk",
+    "manufacturer": "Audi AG",
+    "emailSignature": {
+      "companyName": "Audi"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "BMW": {
+    "displayName": "BMW",
+    "primaryColour": "#0066B1",
+    "secondaryColour": "#262626",
+    "accentColour": "#EDEDED",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.bmw.co.uk",
+    "manufacturer": "BMW Group",
+    "emailSignature": {
+      "companyName": "BMW"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "MINI": {
+    "displayName": "MINI",
+    "primaryColour": "#000000",
+    "secondaryColour": "#A1A1AA",
+    "accentColour": "#F3F4F6",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.mini.co.uk",
+    "manufacturer": "BMW Group",
+    "emailSignature": {
+      "companyName": "MINI"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Mercedes-Benz": {
+    "displayName": "Mercedes-Benz",
+    "primaryColour": "#000000",
+    "secondaryColour": "#757575",
+    "accentColour": "#F4F4F4",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.mercedes-benz.co.uk",
+    "manufacturer": "Mercedes-Benz",
+    "emailSignature": {
+      "companyName": "Mercedes-Benz"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Mercedes-Benz Vans": {
+    "displayName": "Mercedes-Benz Vans",
+    "primaryColour": "#000000",
+    "secondaryColour": "#757575",
+    "accentColour": "#F4F4F4",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.mercedes-benz.co.uk/vans",
+    "manufacturer": "Mercedes-Benz",
+    "emailSignature": {
+      "companyName": "Mercedes-Benz Vans"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "smart": {
+    "displayName": "smart",
+    "primaryColour": "#FF6A00",
+    "secondaryColour": "#000000",
+    "accentColour": "#FDF2E9",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://uk.smart.com",
+    "manufacturer": "smart",
+    "emailSignature": {
+      "companyName": "smart"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Volkswagen": {
+    "displayName": "Volkswagen",
+    "primaryColour": "#001E50",
+    "secondaryColour": "#4A5568",
+    "accentColour": "#F0F4F8",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.volkswagen.co.uk",
+    "manufacturer": "Volkswagen",
+    "emailSignature": {
+      "companyName": "Volkswagen"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Honda": {
+    "displayName": "Honda",
+    "primaryColour": "#CC0000",
+    "secondaryColour": "#1F2937",
+    "accentColour": "#FEF2F2",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.honda.co.uk",
+    "manufacturer": "Honda",
+    "emailSignature": {
+      "companyName": "Honda"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Toyota": {
+    "displayName": "Toyota",
+    "primaryColour": "#EB0A1E",
+    "secondaryColour": "#000000",
+    "accentColour": "#FEF2F2",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.toyota.co.uk",
+    "manufacturer": "Toyota",
+    "emailSignature": {
+      "companyName": "Toyota"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Lexus": {
+    "displayName": "Lexus",
+    "primaryColour": "#000000",
+    "secondaryColour": "#4B5563",
+    "accentColour": "#F9FAFB",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.lexus.co.uk",
+    "manufacturer": "Lexus",
+    "emailSignature": {
+      "companyName": "Lexus"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Nissan": {
+    "displayName": "Nissan",
+    "primaryColour": "#C3002F",
+    "secondaryColour": "#000000",
+    "accentColour": "#FEF2F2",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.nissan.co.uk",
+    "manufacturer": "Nissan",
+    "emailSignature": {
+      "companyName": "Nissan"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Mazda": {
+    "displayName": "Mazda",
+    "primaryColour": "#101820",
+    "secondaryColour": "#8C8C8C",
+    "accentColour": "#F5F5F5",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.mazda.co.uk",
+    "manufacturer": "Mazda",
+    "emailSignature": {
+      "companyName": "Mazda"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Škoda": {
+    "displayName": "Škoda",
+    "primaryColour": "#00843D",
+    "secondaryColour": "#1F2937",
+    "accentColour": "#F0FDF4",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.skoda.co.uk",
+    "manufacturer": "Škoda",
+    "emailSignature": {
+      "companyName": "Škoda"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Chery": {
+    "displayName": "Chery",
+    "primaryColour": "#D71920",
+    "secondaryColour": "#333333",
+    "accentColour": "#FEF2F2",
+    "textColour": "#1A1A1A",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.cheryinternational.com",
+    "manufacturer": "Chery",
+    "emailSignature": {
+      "companyName": "Chery"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  },
+
+  "Car Deal Warehouse": {
+    "displayName": "Car Deal Warehouse",
+    "primaryColour": "#143665",
+    "secondaryColour": "#6B7280",
+    "accentColour": "#E5E7EB",
+    "textColour": "#1F2937",
+    "logoUrl": "",
+    "headerImageUrl": "",
+    "websiteUrl": "https://www.cardealwarehouse.co.uk",
+    "manufacturer": "Car Deal Warehouse",
+    "emailSignature": {
+      "companyName": "Car Deal Warehouse"
+    },
+    "socialLinks": {},
+    "customFields": {}
+  }
+}

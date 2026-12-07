@@ -19,6 +19,34 @@
     'Ben McIntosh\tCD - Finance \tCustomer has stated they do not want the option of a GMFV. Chosen funding method selected is PCP. Chosen method is actually HP\tRKE\tCustomer demands and needs must be consistent with choices\tFunding Method Selection Mismatch'
   ].join('\n');
 
+  const OPENING_QUESTIONS = [
+    {
+      id: 'OQ1',
+      question: "When you're walking a customer through a typical deal from initial qualification to handover, which parts of the compliance process feel straightforward, and where does it start to feel clunky or time-consuming?",
+      purpose: 'Establishes psychological safety by validating what already works well before inviting honest feedback on friction points in the workflow.'
+    },
+    {
+      id: 'OQ2',
+      question: 'Looking at how we use iStoreDocs and our daily handover checks right now, is there anything in the system, templates, or lender handoffs that gets in the way of getting files right first time?',
+      purpose: 'Surfaces practical system, admin, or third-party bottlenecks (such as password-locked lender PDFs, supplementary invoice delays, or scanner access) without putting the individual on the defensive.'
+    },
+    {
+      id: 'OQ3',
+      question: 'When a deal changes mid-flow, like a switch in funding method, delivery date, or ancillary choices, what usually makes it hardest to keep every document aligned?',
+      purpose: 'Pinpoints root causes behind cross-document discrepancies and helps identify whether the team needs clearer prompts, tighter Admin/Supervisor handoffs, or quick-reference guides.'
+    },
+    {
+      id: 'OQ4',
+      question: 'If you hit a grey area on a deal, such as third-party finance, a vulnerable customer barrier, or an eligibility check, how confident do you feel about what to do next and who to ask?',
+      purpose: 'Tests process clarity and encourages early escalation or file-note dialogue rather than guessing under time pressure.'
+    },
+    {
+      id: 'OQ5',
+      question: 'What is one change, tool, or bit of support from Supervision or Compliance that would make hitting our standards easier on a busy weekend?',
+      purpose: 'Shifts the conversation into active collaboration, giving the team member ownership over practical improvements and boosting buy-in for the corrective actions that follow.'
+    }
+  ];
+
   const STOP_WORDS = new Set([
     'the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'been', 'were',
     'was', 'are', 'but', 'not', 'must', 'should', 'all', 'any', 'into', 'onto',
@@ -51,6 +79,7 @@
       rawInput: '',
       findings: [],
       responses: {},
+      openingResponses: {},
       activeView: 'import',
       activePersonKey: null,
       hideAnswers: false,
@@ -78,6 +107,7 @@
           : def.supervisors,
         findings: Array.isArray(parsed.findings) ? parsed.findings : [],
         responses: parsed.responses && typeof parsed.responses === 'object' ? parsed.responses : {},
+        openingResponses: parsed.openingResponses && typeof parsed.openingResponses === 'object' ? parsed.openingResponses : {},
         kahoot: {
           showAnswers: parsed.kahoot?.showAnswers !== false,
           items: Array.isArray(parsed.kahoot?.items) ? parsed.kahoot.items : []
@@ -571,6 +601,21 @@
     saveState();
   }
 
+  function getOpeningResponse(personKey, oqId) {
+    return state.openingResponses?.[personKey]?.[oqId] || '';
+  }
+
+  function setOpeningResponse(personKey, oqId, text) {
+    if (!state.openingResponses) state.openingResponses = {};
+    if (!state.openingResponses[personKey]) state.openingResponses[personKey] = {};
+    state.openingResponses[personKey][oqId] = text;
+    saveState();
+  }
+
+  function countOpeningResponses(personKey) {
+    return OPENING_QUESTIONS.filter((oq) => getOpeningResponse(personKey, oq.id).trim().length > 0).length;
+  }
+
   function getPersonStats(person) {
     let correct = 0;
     let incorrect = 0;
@@ -877,6 +922,41 @@
       nextBtn.disabled = false;
     }
 
+    const openingEl = document.getElementById('debrief-opening-section');
+    const openingAnswered = countOpeningResponses(activePerson.key);
+    openingEl.innerHTML = `
+      <div class="card opening-card">
+        <details class="opening-details" open>
+          <summary>
+            <div class="opening-summary-left">
+              <h2>Opening Questions — Workflow &amp; Support Check-In</h2>
+              <span class="muted-sm">Free-form warm-up conversation with ${escHtml(activePerson.name)}. Click to collapse once complete.</span>
+            </div>
+            <div class="opening-summary-right">
+              <span class="branch-only-pill">Branch Summary only · Not on individual PDF</span>
+              <span class="stat-chip" id="opening-progress-chip">${openingAnswered}/${OPENING_QUESTIONS.length} recorded</span>
+            </div>
+          </summary>
+          <div class="opening-body">
+            ${OPENING_QUESTIONS.map((oq, idx) => `
+              <div class="opening-item">
+                <div class="opening-item-head">
+                  <span class="opening-num">Opening ${idx + 1}</span>
+                  <div class="opening-q-text">“${escHtml(oq.question)}”</div>
+                </div>
+                ${state.hideAnswers ? '' : `<div class="opening-purpose">${escHtml(oq.purpose)}</div>`}
+                <textarea class="opening-textarea"
+                  data-person-key="${escHtml(activePerson.key)}"
+                  data-oq-id="${escHtml(oq.id)}"
+                  rows="2"
+                  placeholder="Record ${escHtml(activePerson.name)}'s free-form response…">${escHtml(getOpeningResponse(activePerson.key, oq.id))}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </details>
+      </div>
+    `;
+
     const qListEl = document.getElementById('debrief-questions-list');
     qListEl.innerHTML = activePerson.questions.map((qItem, idx) => {
       const q = qItem.question;
@@ -1081,6 +1161,41 @@
         </tr>
       `;
     }).join('');
+
+    const allPeople = [...execs, ...sups];
+    let totalOpeningNotes = 0;
+    const openingGroupsHtml = OPENING_QUESTIONS.map((oq, idx) => {
+      const entries = allPeople
+        .map((p) => ({ person: p, text: getOpeningResponse(p.key, oq.id).trim() }))
+        .filter((e) => e.text.length > 0);
+      totalOpeningNotes += entries.length;
+
+      return `
+        <div class="summary-opening-group">
+          <div class="summary-opening-q">${idx + 1}. “${escHtml(oq.question)}”</div>
+          <div class="summary-opening-purpose">${escHtml(oq.purpose)}</div>
+          <div class="summary-opening-responses">
+            ${entries.length
+              ? entries.map((e) => `
+                <div class="summary-opening-resp">
+                  <div class="summary-opening-resp-head">
+                    <strong>${escHtml(e.person.name)}</strong>
+                    <span class="role-pill ${e.person.role === 'exec' ? 'role-exec' : 'role-sup'}" style="margin-bottom:0;">
+                      ${escHtml(e.person.role === 'exec' ? 'Sales Executive' : e.person.title)}
+                    </span>
+                  </div>
+                  <div class="summary-opening-resp-text">${escHtml(e.text)}</div>
+                </div>
+              `).join('')
+              : `<div class="muted-sm" style="font-style:italic;">No responses recorded yet for this opening question.</div>`}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('summary-opening-meta').textContent =
+      `${totalOpeningNotes} free-form response${totalOpeningNotes === 1 ? '' : 's'} recorded across ${allPeople.length} team member${allPeople.length === 1 ? '' : 's'} (excluded from individual PDFs)`;
+    document.getElementById('summary-opening-list').innerHTML = openingGroupsHtml;
   }
 
   // =========================================================================
@@ -1440,6 +1555,28 @@
           <tbody>${topicRows}</tbody>
         </table>
 
+        <h2 class="print-section-title">Opening Questions — Branch Feedback &amp; Themes</h2>
+        ${(() => {
+          const allPeople = [...execs, ...sups];
+          return OPENING_QUESTIONS.map((oq, idx) => {
+            const entries = allPeople
+              .map((p) => ({ person: p, text: getOpeningResponse(p.key, oq.id).trim() }))
+              .filter((e) => e.text.length > 0);
+            return `
+              <div class="print-opening-block">
+                <div class="print-opening-q">${idx + 1}. “${escHtml(oq.question)}”</div>
+                ${entries.length
+                  ? entries.map((e) => `
+                    <div class="print-opening-item">
+                      <strong>${escHtml(e.person.name)}</strong> (${escHtml(e.person.role === 'exec' ? 'Sales Executive' : e.person.title)}): ${escHtml(e.text)}
+                    </div>
+                  `).join('')
+                  : '<div class="print-opening-empty">No responses recorded.</div>'}
+              </div>
+            `;
+          }).join('');
+        })()}
+
         <div class="print-footer">
           <span>OmniHub Audit Support · Branch Debrief Summary</span>
           <span>Generated ${escHtml(formatDateDisplay(todayISO()))}</span>
@@ -1585,6 +1722,29 @@
       ]);
     });
 
+    const openingRows = [];
+    OPENING_QUESTIONS.forEach((oq, idx) => {
+      people.forEach((p) => {
+        const txt = getOpeningResponse(p.key, oq.id).trim();
+        if (txt) {
+          openingRows.push([
+            `Opening ${idx + 1}`,
+            oq.question,
+            p.role === 'exec' ? 'Sales Executive' : p.title,
+            p.name,
+            txt
+          ]);
+        }
+      });
+    });
+
+    if (openingRows.length) {
+      rows.push([]);
+      rows.push(['Opening Questions — Branch Feedback']);
+      rows.push(['Question #', 'Opening Question', 'Role', 'Team Member', 'Free-Form Response']);
+      openingRows.forEach((r) => rows.push(r));
+    }
+
     const csv = rows.map((r) => r.map(csvEsc).join(',')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1644,6 +1804,7 @@
     state.rawInput = rawText;
     state.findings = findings;
     state.responses = {};
+    state.openingResponses = {};
     state.activePersonKey = null;
     state.kahoot.items = [];
     syncKahootFromAudit(false);
@@ -1711,6 +1872,7 @@
     document.getElementById('paste-input').value = previewTsv;
     state.findings = findings;
     state.responses = {};
+    state.openingResponses = {};
     state.activePersonKey = null;
     state.kahoot.items = [];
     syncKahootFromAudit(false);
@@ -1784,6 +1946,7 @@
       const supId = row.dataset.supId;
       state.supervisors = state.supervisors.filter((s) => s.id !== supId);
       delete state.responses[`sup:${supId}`];
+      if (state.openingResponses) delete state.openingResponses[`sup:${supId}`];
       saveState();
       renderImportView();
       renderNavAndBadges();
@@ -1964,6 +2127,17 @@
         setResponse(pKey, qid, { verdict: curr === targetVerdict ? null : targetVerdict });
         renderDebriefsView();
         renderNavAndBadges();
+      }
+    });
+
+    document.getElementById('debrief-opening-section').addEventListener('input', (e) => {
+      if (!e.target.classList.contains('opening-textarea')) return;
+      const pKey = e.target.dataset.personKey;
+      const oqId = e.target.dataset.oqId;
+      setOpeningResponse(pKey, oqId, e.target.value);
+      const chip = document.getElementById('opening-progress-chip');
+      if (chip) {
+        chip.textContent = `${countOpeningResponses(pKey)}/${OPENING_QUESTIONS.length} recorded`;
       }
     });
 

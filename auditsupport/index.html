@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noai, noimageai" />
+  <title>Audit Support — OmniHub</title>
+  <meta name="theme-color" content="#143665" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="/auditsupport/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <a href="/" class="back-link" title="Back to OmniHub">← OmniHub</a>
+          <span class="header-divider" aria-hidden="true"></span>
+          <div class="brand-title-wrap">
+            <span class="brand-title">Audit Support</span>
+            <span class="brand-sub" id="bank-status">Loading question bank…</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="privacy-pill" title="All audit data and debrief answers are stored strictly in this browser's localStorage and never uploaded.">
+            <span class="dot" aria-hidden="true"></span>
+            Client-side only
+          </span>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="btn-export-session" title="Save session backup JSON locally">Backup JSON</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="btn-import-session" title="Restore a saved session JSON">Restore</button>
+          <input type="file" id="session-file-input" accept=".json,application/json" hidden />
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-audit">Reset Audit</button>
+        </div>
+      </div>
+
+      <nav class="step-nav" aria-label="Audit Support Sections">
+        <button type="button" class="nav-tab is-active" data-view="import" aria-current="page">
+          <span class="step-num">1</span>
+          <span class="step-label">Import &amp; Mapping</span>
+          <span class="nav-badge" id="badge-findings">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="debriefs">
+          <span class="step-num">2</span>
+          <span class="step-label">Verbal Debriefs</span>
+          <span class="nav-badge" id="badge-debriefs">0/0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="summary">
+          <span class="step-num">3</span>
+          <span class="step-label">Debrief Summary</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="kahoot">
+          <span class="step-num">4</span>
+          <span class="step-label">Branch Kahoot!</span>
+          <span class="nav-badge" id="badge-kahoot">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <div id="bank-fallback-banner" class="alert-banner" hidden>
+      <div>
+        <strong>Question bank could not be loaded automatically.</strong>
+        <span id="bank-fallback-reason">Load a local compliance question bank JSON file to continue.</span>
+      </div>
+      <div>
+        <input type="file" id="bank-file-input" accept=".json,application/json" hidden />
+        <button type="button" class="btn btn-primary btn-sm" id="btn-load-bank-manual">Load Question Bank JSON</button>
+      </div>
+    </div>
+
+    <main class="app-main">
+      <!-- ============================================================== -->
+      <!-- PAGE 1: IMPORT, AUDIT SETUP & QUESTION MAPPING                 -->
+      <!-- ============================================================== -->
+      <section id="view-import" class="view-section">
+        <div class="page-head">
+          <div>
+            <p class="kicker">Step 1 · Prepare On-Site Visit</p>
+            <h1>Import Audit Results &amp; Map Questions</h1>
+            <p class="page-lede">Paste your audit findings table from Excel or upload a CSV/XLSX file, configure branch details and supervisors, then confirm each mapped coaching question.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary" id="btn-load-sample">Load Sample Table</button>
+            <button type="button" class="btn btn-primary" id="btn-start-debriefs" disabled>Start Verbal Debriefs →</button>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Audit Metadata & Supervisors -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Audit Details &amp; Supervisors</h2>
+              <span class="helper-chip">Appears on PDFs &amp; Summary</span>
+            </div>
+            <div class="form-grid">
+              <label class="field">
+                <span>Branch / Dealership</span>
+                <input type="text" id="meta-branch" placeholder="e.g. Edinburgh Dealership" />
+              </label>
+              <label class="field">
+                <span>Audit Date</span>
+                <input type="date" id="meta-date" />
+              </label>
+              <label class="field field-full">
+                <span>Auditor Name</span>
+                <input type="text" id="meta-auditor" placeholder="e.g. Andrew Wright" />
+              </label>
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-block-head">
+                <div>
+                  <h3>Supervisors (Cumulative Debriefs)</h3>
+                  <p class="muted-sm">Each named supervisor receives their own scored debrief covering all cumulative branch findings and a personalised PDF print.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-add-supervisor">+ Add Supervisor</button>
+              </div>
+              <div id="supervisors-list" class="supervisors-list"></div>
+            </div>
+          </div>
+
+          <!-- Table Import Card -->
+          <div class="card">
+            <div class="card-head">
+              <h2>Import Audit Table</h2>
+              <div class="btn-row">
+                <input type="file" id="table-file-input" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden />
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-table">Upload CSV / XLSX</button>
+                <input type="file" id="bank-replace-input" accept=".json,application/json" hidden />
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-replace-bank" title="Replace the bundled 51-question JSON bank">Replace Bank JSON</button>
+              </div>
+            </div>
+
+            <div id="drop-zone" class="drop-zone">
+              <div class="drop-zone-top">
+                <span class="drop-hint">Paste directly from Excel (TSV) below, or drag &amp; drop a <strong>.xlsx</strong> / <strong>.csv</strong> file here.</span>
+              </div>
+              <textarea id="paste-input" rows="7" placeholder="Worksheet Name&#9;Audit Area&#9;Original Comment&#9;Code&#9;Correct action&#9;Unified Description&#10;Calvin Straiton&#9;CD - Dates&#9;CD must be signed before CDD&#9;OBS&#9;Demands &amp; Need must be established first.&#9;CD and CDD Signature Sequence"></textarea>
+            </div>
+
+            <div id="sheet-picker-row" class="sheet-picker" hidden>
+              <label>
+                <span>Workbook Sheet:</span>
+                <select id="sheet-select"></select>
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-parse-sheet">Parse Selected Sheet</button>
+            </div>
+
+            <div class="import-footer">
+              <span class="muted-sm" id="import-status-hint">Expected columns: Worksheet Name, Audit Area, Original Comment, Code, Correct action, Unified Description.</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-paste">Clear Input</button>
+                <button type="button" class="btn btn-primary" id="btn-parse-paste">Parse &amp; Auto-Map Table</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parsed & Mapped Table -->
+        <div class="card" id="mapping-card" hidden>
+          <div class="card-head mapping-head">
+            <div>
+              <h2>Finding-to-Question Mapping Review</h2>
+              <p class="muted-sm" id="mapping-summary-line"></p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-remap-all">Re-run Auto-Map</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-goto-debriefs-inline">Continue to Debriefs →</button>
+            </div>
+          </div>
+
+          <div class="stats-ribbon" id="mapping-stats-ribbon"></div>
+
+          <div class="table-wrap">
+            <table class="data-table mapping-table">
+              <thead>
+                <tr>
+                  <th style="width: 36px;">Use</th>
+                  <th style="width: 13%;">Executive</th>
+                  <th style="width: 14%;">Audit Area &amp; Code</th>
+                  <th style="width: 24%;">Original Comment</th>
+                  <th style="width: 16%;">Unified Description</th>
+                  <th style="width: 31%;">Mapped Question(s)</th>
+                </tr>
+              </thead>
+              <tbody id="mapping-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PAGE 2: VERBAL DEBRIEF QUESTIONNAIRES                          -->
+      <!-- ============================================================== -->
+      <section id="view-debriefs" class="view-section" hidden>
+        <div id="debriefs-empty" class="empty-state card" hidden>
+          <h2>No Audit Findings Loaded Yet</h2>
+          <p>Import your audit table on Step 1 to generate individual verbal debrief questionnaires for each sales executive and supervisor.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-jump="import">Go to Import &amp; Mapping</button>
+            <button type="button" class="btn btn-secondary" id="btn-empty-load-sample">Load Sample Table</button>
+          </div>
+        </div>
+
+        <div id="debriefs-layout" class="debriefs-layout" hidden>
+          <aside class="people-sidebar card">
+            <div class="sidebar-group">
+              <div class="sidebar-group-head">
+                <span>Sales Executives</span>
+                <span class="count-pill" id="sidebar-exec-count">0</span>
+              </div>
+              <div id="sidebar-exec-list" class="people-list"></div>
+            </div>
+
+            <div class="sidebar-group">
+              <div class="sidebar-group-head">
+                <span>Supervisors (Cumulative)</span>
+                <span class="count-pill" id="sidebar-sup-count">0</span>
+              </div>
+              <div id="sidebar-sup-list" class="people-list"></div>
+            </div>
+          </aside>
+
+          <div class="debrief-workspace">
+            <div class="card debrief-header-card" id="debrief-person-header"></div>
+
+            <div class="debrief-toolbar">
+              <label class="toggle-check">
+                <input type="checkbox" id="toggle-hide-answers" />
+                <span>Hide model answers on screen (screen-share mode)</span>
+              </label>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-print-person-pdf">Print / Save Personalised PDF</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-next-person">Next Person →</button>
+              </div>
+            </div>
+
+            <div id="debrief-questions-list" class="debrief-questions-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PAGE 3: DEBRIEF SUMMARY DASHBOARD                              -->
+      <!-- ============================================================== -->
+      <section id="view-summary" class="view-section" hidden>
+        <div class="page-head">
+          <div>
+            <p class="kicker">Step 3 · Management Overview</p>
+            <h1>Debrief Summary &amp; Results</h1>
+            <p class="page-lede" id="summary-subtitle">Overview of points reviewed per sales executive and supervisor, pass rates, and recurring coaching themes.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary" id="btn-export-summary-csv">Export CSV</button>
+            <button type="button" class="btn btn-primary" id="btn-print-summary-pdf">Print / Save Summary PDF</button>
+          </div>
+        </div>
+
+        <div id="summary-empty" class="empty-state card" hidden>
+          <h2>Nothing to Summarise Yet</h2>
+          <p>Import an audit table on Step 1 and record verbal debrief outcomes on Step 2 to view branch metrics here.</p>
+          <button type="button" class="btn btn-primary" data-jump="import">Go to Import &amp; Mapping</button>
+        </div>
+
+        <div id="summary-content" hidden>
+          <div class="kpi-grid" id="summary-kpis"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Sales Executives Debrief Breakdown</h2>
+              <span class="muted-sm" id="summary-exec-meta"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sales Executive</th>
+                    <th>Findings (OBS / RKE)</th>
+                    <th>Questions Reviewed</th>
+                    <th>Correct</th>
+                    <th>Incorrect</th>
+                    <th>Pending</th>
+                    <th>Score</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-exec-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Supervisors Cumulative Debrief Breakdown</h2>
+              <span class="muted-sm" id="summary-sup-meta"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Supervisor</th>
+                    <th>Branch Findings Covered</th>
+                    <th>Questions Reviewed</th>
+                    <th>Correct</th>
+                    <th>Incorrect</th>
+                    <th>Pending</th>
+                    <th>Score</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-sup-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Branch Coaching Topics Breakdown</h2>
+              <span class="muted-sm">Deduplicated questions highlighted by this audit</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Question</th>
+                    <th>Topic</th>
+                    <th>Findings</th>
+                    <th>Execs (Correct / Incorrect / Pending)</th>
+                    <th>Supervisors (Correct / Incorrect / Pending)</th>
+                  </tr>
+                </thead>
+                <tbody id="summary-topic-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- PAGE 4: PERSONALISED BRANCH KAHOOT! QUIZ                       -->
+      <!-- ============================================================== -->
+      <section id="view-kahoot" class="view-section" hidden>
+        <div class="page-head">
+          <div>
+            <p class="kicker">Step 4 · Team Reinforcement</p>
+            <h1>Personalised Branch Kahoot! Quiz</h1>
+            <p class="page-lede">Automatically assembled from every unique compliance issue highlighted in this audit. Toggle, reorder, fine-tune lengths for Kahoot!'s importer, or add bonus questions from the 51-question bank.</p>
+          </div>
+          <div class="page-head-actions">
+            <button type="button" class="btn btn-secondary" id="btn-copy-kahoot">Copy Quiz Text</button>
+            <button type="button" class="btn btn-secondary" id="btn-print-kahoot">Print Quiz Sheet</button>
+            <button type="button" class="btn btn-primary" id="btn-export-kahoot-xlsx">Export Kahoot! .xlsx</button>
+          </div>
+        </div>
+
+        <div id="kahoot-empty" class="empty-state card" hidden>
+          <h2>No Kahoot! Questions Generated Yet</h2>
+          <p>Import an audit table on Step 1 to generate a personalised branch Kahoot! quiz covering all highlighted issues.</p>
+          <button type="button" class="btn btn-primary" data-jump="import">Go to Import &amp; Mapping</button>
+        </div>
+
+        <div id="kahoot-content" hidden>
+          <div class="card kahoot-controls-card">
+            <div class="kahoot-controls-row">
+              <div class="kahoot-meta-pills" id="kahoot-meta-pills"></div>
+              <div class="btn-row">
+                <label class="toggle-check">
+                  <input type="checkbox" id="toggle-kahoot-answers" checked />
+                  <span>Show correct answers</span>
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-kahoot">Sync From Audit</button>
+              </div>
+            </div>
+
+            <div class="kahoot-add-row">
+              <label class="kahoot-add-label" for="kahoot-extra-select">Add bonus question from bank:</label>
+              <select id="kahoot-extra-select"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-kahoot-extra">+ Add to Quiz</button>
+            </div>
+
+            <div id="kahoot-limit-notice" class="limit-notice" hidden></div>
+          </div>
+
+          <div id="kahoot-list" class="kahoot-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dedicated Print Container (visible only in @media print) -->
+  <div id="print-root" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/auditsupport/app.js"></script>
+</body>
+</html>

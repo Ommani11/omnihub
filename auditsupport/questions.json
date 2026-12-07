@@ -1,0 +1,1699 @@
+{
+  "framework_version": "1.0.0",
+  "entity": "Eastern Western Motor Group",
+  "total_active_questions": 51,
+  "questions": [
+    {
+      "question_id": "Q01",
+      "topic": "Customer Declaration Sequence and Funding Accuracy",
+      "u5_mappings": [
+        "Customer Declaration Signed Out of Sequence",
+        "Funding Type Recorded Incorrectly or Inconsistent Across Documents",
+        "Funding Method Change Not Consistently Recorded"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When must the Customer Declaration be completed and signed, and what must happen if the customer later changes their funding method?",
+        "answer": "It must be completed and signed during initial customer qualification before any finance proposal or product presentation. If the funding method changes later, the Customer Declaration and all linked deal documents must be updated and re-signed.",
+        "why_it_matters": "Completing the declaration out of sequence or leaving outdated funding details undermines customer qualification and invalidates the audit trail.",
+        "correct_action": "Complete and sign the Customer Declaration at initial qualification, and update all documents immediately if the funding route changes."
+      },
+      "kahoot": {
+        "question": "When must the Customer Declaration be signed by the customer?",
+        "options": [
+          "At vehicle handover alongside the final invoice",
+          "During initial qualification before proposing finance or presenting products",
+          "After the finance proposal has been approved by the lender",
+          "Within 7 days of delivery when closing the file"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q02",
+      "topic": "Creating the Compliance File Within 24 Hours",
+      "u5_mappings": [
+        "File Created Outside 24-Hour Timeframe"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Within what timeframe must an iStoreDocs compliance file be created after taking a vehicle order?",
+        "answer": "Within 24 hours of the order being placed.",
+        "why_it_matters": "Delayed file creation disrupts chronological document timestamps and prevents timely supervision and pre-handover checks.",
+        "correct_action": "Open the iStoreDocs deal file within 24 hours of taking the order and upload initial qualification documents immediately."
+      },
+      "kahoot": {
+        "question": "What is the maximum timeframe for creating an iStoreDocs deal file after taking an order?",
+        "options": [
+          "Within 7 days of delivery",
+          "Within 48 hours of finance approval",
+          "Within 24 hours of the order",
+          "Before the end of the calendar month"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q03",
+      "topic": "Order Form Completion and Customer Signature",
+      "u5_mappings": [
+        "Order Form Not Signed Within Required Timeframe",
+        "Order Form Missing or Not Signed by Customer"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must a fully completed Order Form be signed by the customer within the required timeframe?",
+        "answer": "It establishes clear contractual agreement on vehicle specification, price, part-exchange, and funding terms before order progression.",
+        "why_it_matters": "An unsigned or late Order Form exposes the dealership to contractual disputes and fails core sales governance controls.",
+        "correct_action": "Ensure every Order Form is fully populated, signed by the customer on time, and uploaded to iStoreDocs."
+      },
+      "kahoot": {
+        "question": "Which statement is true regarding the Vehicle Order Form?",
+        "options": [
+          "It only needs to be signed if the customer pays by cash",
+          "It can be signed up to 7 days after vehicle delivery",
+          "It must be fully completed and signed by the customer within the required timeframe",
+          "A verbal agreement recorded in a file note replaces the customer signature"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q04",
+      "topic": "EWMG Commission Disclosure Completion and Identifiers",
+      "u5_mappings": [
+        "EWMG CDD Missing, Unsigned or Incomplete",
+        "Commission Disclosure Missing or Identifiers Incomplete"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must be verified on the EWMG Commission Disclosure (CDD) before it is signed?",
+        "answer": "All customer and vehicle identifiers, lender details, commission amount, and calculation method must be accurately completed and signed by both customer and staff.",
+        "why_it_matters": "Missing identifiers or incomplete fields invalidate informed customer consent to credit broking remuneration.",
+        "correct_action": "Check every identifier and commission field on the EWMG CDD and obtain both signatures prior to proposal."
+      },
+      "kahoot": {
+        "question": "What makes an EWMG Commission Disclosure (CDD) compliant?",
+        "options": [
+          "All identifiers, commission figures, and calculation methods are completed and signed by customer and staff",
+          "Only the customer signs it after the finance payout is received",
+          "Identifiers are left blank until a registration number is allocated",
+          "It is completed only when commission exceeds £500"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q05",
+      "topic": "Signing EWMG CDD Before Submitting Finance Proposal",
+      "u5_mappings": [
+        "Finance Proposed Before CDD Signed"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the EWMG Commission Disclosure be signed before submitting a finance proposal?",
+        "answer": "FCA CONC rules require commission existence and nature/amount disclosures to be acknowledged by the customer before credit broking submission.",
+        "why_it_matters": "Proposing finance before CDD signature breaches regulatory sequencing and creates an irremediable audit failure.",
+        "correct_action": "Verify the timestamped signed EWMG CDD on iStoreDocs before submitting any proposal to a lender."
+      },
+      "kahoot": {
+        "question": "When must the EWMG Commission Disclosure be signed relative to the finance proposal?",
+        "options": [
+          "At vehicle handover",
+          "Within 24 hours after proposal submission",
+          "Strictly before submitting the finance proposal",
+          "Only if the customer asks about commission"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q06",
+      "topic": "Lender Commission Disclosure Verification and Matching",
+      "u5_mappings": [
+        "Finance Provider CDD Missing or Not Verifiable",
+        "Commission Disclosure Mismatch Between Lender and EWMG"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "How must the Finance Provider CDD be checked against the EWMG CDD?",
+        "answer": "Both disclosures must be present on file and the commission figures and terms must match accurately.",
+        "why_it_matters": "A missing lender CDD or conflicting figures between lender and dealer disclosures creates customer confusion and regulatory breach.",
+        "correct_action": "Upload the verifiable Finance Provider CDD and cross-check all figures against the EWMG CDD before handover."
+      },
+      "kahoot": {
+        "question": "What should you do if the commission figure on the Finance Provider CDD differs from the EWMG CDD?",
+        "options": [
+          "Ignore the difference if it is under £50",
+          "Delete the Finance Provider CDD from iStoreDocs",
+          "Investigate and resolve the discrepancy so both disclosures match accurately",
+          "Close the file and leave a note for the auditor"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q07",
+      "topic": "Funding Method Consistency Across All Documents",
+      "u5_mappings": [
+        "Funding Type Recorded Incorrectly or Inconsistent Across Documents",
+        "Funding Method Change Not Consistently Recorded"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must happen across the deal file if a customer switches from cash to finance, or from HP to PCP?",
+        "answer": "Every document in the file, including Customer Declaration, Order Form, Proposal, Adequate Explanations, and Invoice, must be updated to reflect the exact same funding type.",
+        "why_it_matters": "Conflicting funding types across documents obscure what the customer actually agreed to buy and finance.",
+        "correct_action": "Audit all file documents after any funding change and regenerate any form showing the old funding method."
+      },
+      "kahoot": {
+        "question": "A customer switches from Hire Purchase (HP) to PCP before handover. Which documents must reflect PCP?",
+        "options": [
+          "Only the final Finance Agreement",
+          "All deal and compliance documents across the iStoreDocs file",
+          "Only the Sales Invoice",
+          "None, as long as a file note mentions the change"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q08",
+      "topic": "Recording Accurate Annual Mileage",
+      "u5_mappings": [
+        "Annual Mileage Recorded Incorrectly or Missing",
+        "Mileage Differs Between Documents"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why is recording accurate annual mileage essential during finance qualification?",
+        "answer": "Annual mileage governs PCP Guaranteed Minimum Future Value (GMFV), monthly payments, excess mileage charges, and contract suitability.",
+        "why_it_matters": "Missing or underestimated mileage exposes the customer to unexpected excess mileage penalties at contract end.",
+        "correct_action": "Confirm expected annual mileage with the customer during qualification and record it accurately on all finance documents."
+      },
+      "kahoot": {
+        "question": "Why does annual mileage matter on a PCP finance agreement?",
+        "options": [
+          "It determines the dealership's VAT rate",
+          "It directly affects the GMFV, monthly payments, and potential excess mileage charges",
+          "It is only required for commercial vans",
+          "It has no financial impact on the customer"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q09",
+      "topic": "Resolving Mileage Mismatches Across Deal Documents",
+      "u5_mappings": [
+        "Mileage Differs Between Documents",
+        "Annual Mileage Recorded Incorrectly or Missing"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must you do if the annual mileage on the Customer Declaration differs from the Finance Agreement?",
+        "answer": "Confirm the true mileage figure with the customer and align all documents so the annual mileage matches across the entire file.",
+        "why_it_matters": "Conflicting mileage figures indicate inadequate review and create uncertainty around contract terms.",
+        "correct_action": "Cross-check annual mileage across the Customer Declaration, Adequate Explanations, and Finance Agreement before handover."
+      },
+      "kahoot": {
+        "question": "The Customer Declaration records 8,000 miles per year, but the Finance Agreement states 10,000 miles. What is required?",
+        "options": [
+          "Leave both as signed since 10,000 is higher",
+          "Confirm the customer's actual requirement and ensure all documents match",
+          "Cross out the figure on the Finance Agreement with a pen",
+          "Only update it if the customer complains"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q10",
+      "topic": "Matching Customer Ownership Intent to PCP or HP",
+      "u5_mappings": [
+        "Ownership/GMFV Answer Incorrect for PCP/HP Finance"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "How must the customer's ownership preference and GMFV understanding align with selecting PCP versus HP?",
+        "answer": "The Customer Declaration answers regarding vehicle ownership intent and optional final payment (GMFV) must logically support the chosen PCP or HP product.",
+        "why_it_matters": "Recommending PCP to a customer who states they want guaranteed automatic ownership without a balloon payment demonstrates poor product suitability.",
+        "correct_action": "Verify that ownership and GMFV answers match the selected finance product and explain end-of-term options clearly."
+      },
+      "kahoot": {
+        "question": "What does an inconsistency between a customer's ownership/GMFV answer and their chosen finance product indicate?",
+        "options": [
+          "A potential product suitability failure between PCP and HP",
+          "That the customer qualifies for 0% APR automatically",
+          "That the Order Form does not need to be signed",
+          "A standard administrative shortcut"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q11",
+      "topic": "Assessing and Recording Ancillary Insurance Eligibility",
+      "u5_mappings": [
+        "Insurance Eligibility Assessed or Recorded Incorrectly",
+        "Ineligible Insurance Sold (LTD/Business Customer)"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When must insurance eligibility be assessed and recorded for ancillary products?",
+        "answer": "Before presenting or recommending any insurance policy, recording accurate answers for residency, driving licence, vehicle use, and customer status.",
+        "why_it_matters": "Selling an insurance policy where eligibility criteria are not met or wrongly recorded creates a non-compliant sale and invalid cover.",
+        "correct_action": "Complete eligibility screening accurately during Demands and Needs before offering any ancillary insurance product."
+      },
+      "kahoot": {
+        "question": "When must a customer's eligibility for an ancillary insurance product be checked and recorded?",
+        "options": [
+          "After the policy has been registered on the portal",
+          "Before recommending or selling the insurance product",
+          "Only if the customer makes a claim",
+          "During the 7-day post-delivery file review"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q12",
+      "topic": "Preventing Ineligible Insurance Sales to Limited Companies",
+      "u5_mappings": [
+        "Ineligible Insurance Sold (LTD/Business Customer)",
+        "Insurance Eligibility Assessed or Recorded Incorrectly"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must you verify whether a customer is a private individual or a Limited Company / business entity before offering insurance?",
+        "answer": "Many retail ancillary insurance policies exclude Limited Companies or commercial use; selling them to ineligible business buyers results in void cover and mandatory remediation.",
+        "why_it_matters": "Selling ineligible policies to LTD or business customers causes direct customer detriment and breaches FCA PROD and ICOBS rules.",
+        "correct_action": "Confirm customer legal status and vehicle use first, and never offer retail-only insurance products to ineligible LTD or business customers."
+      },
+      "kahoot": {
+        "question": "A Limited Company is purchasing a vehicle. What must you check before offering ancillary insurance?",
+        "options": [
+          "Whether the company director likes the policy brochure",
+          "Whether the specific policy covers Limited Companies and commercial entities",
+          "Nothing, because all EWMG policies cover LTD companies automatically",
+          "Only whether the company has a VAT number"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q13",
+      "topic": "Timing Ancillary Insurance Registration to Customer Decision",
+      "u5_mappings": [
+        "Insurance Policy Registered Late or Early vs Customer Decision"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "How must the registration date of an ancillary insurance policy align with the customer's confirmed decision?",
+        "answer": "A policy must never be registered before the customer has confirmed their decision after the applicable moratorium period, nor delayed past handover.",
+        "why_it_matters": "Registering early breaches opt-in and deferral rules, while registering late leaves the customer unprotected after taking delivery.",
+        "correct_action": "Register the policy only after documented customer confirmation at the permitted time and in line with delivery."
+      },
+      "kahoot": {
+        "question": "When should an ancillary insurance policy be registered on the provider portal?",
+        "options": [
+          "Before the customer has made a decision, to save time",
+          "In line with the customer's confirmed decision after any required moratorium period and for handover",
+          "Two weeks after the vehicle has been delivered",
+          "At the same time as the initial finance proposal"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q14",
+      "topic": "Evidencing Customer Contact for Deferred Insurance Decisions",
+      "u5_mappings": [
+        "Customer Contact Evidence Missing",
+        "Customer Insurance Decision Not Clearly Evidenced"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "When following up with a customer after the GAP moratorium period, what evidence must be recorded on the file?",
+        "answer": "Clear, dated evidence of the customer contact and their explicit confirmation to proceed or decline must be recorded on iStoreDocs.",
+        "why_it_matters": "Without documented contact evidence, the dealership cannot prove the customer actively opted in after the deferral period.",
+        "correct_action": "Log dated contact evidence (such as email, signed confirmation, or timestamped CRM note) showing the customer's decision."
+      },
+      "kahoot": {
+        "question": "Following a GAP insurance deferral period, what must be retained on iStoreDocs if the customer decides to buy?",
+        "options": [
+          "Nothing, as long as the policy certificate is uploaded",
+          "Dated evidence of customer contact and their explicit confirmation to proceed",
+          "A verbal mention to Sales Admin",
+          "Only the original pre-deferral quote"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q15",
+      "topic": "Clearly Evidencing Customer Insurance Decisions",
+      "u5_mappings": [
+        "Customer Insurance Decision Not Clearly Evidenced"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "How should a customer's acceptance or refusal of each ancillary insurance product be recorded?",
+        "answer": "Each offered product must have a clear, unambiguous accept or decline decision recorded in Demands and Needs and confirmed by the customer.",
+        "why_it_matters": "Ambiguous or blank decision fields make it impossible to verify whether products were properly presented or declined.",
+        "correct_action": "Record an explicit accept or decline outcome for every eligible insurance product on Demands and Needs."
+      },
+      "kahoot": {
+        "question": "If a customer declines an ancillary insurance product, how must this be shown on the file?",
+        "options": [
+          "Leave the product section blank",
+          "Record a clear decline decision on Demands and Needs",
+          "Delete the Demands and Needs form",
+          "Mark the product as 'Pending'"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q16",
+      "topic": "Preventing Policy Registration When Customer Declines",
+      "u5_mappings": [
+        "Insurance Policy Registered Despite Customer Declining"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What risk arises if an ancillary insurance policy is registered on a portal after the customer declined it?",
+        "answer": "It constitutes an unauthorised sale/registration, triggering immediate cancellation, refund obligations, and serious regulatory breach.",
+        "why_it_matters": "Registering declined policies undermines customer trust and breaches core FCA Consumer Duty and ICOBS standards.",
+        "correct_action": "Verify signed customer acceptance on Demands and Needs before registering any insurance policy on a provider portal."
+      },
+      "kahoot": {
+        "question": "What must you verify before registering any ancillary insurance policy on a provider portal?",
+        "options": [
+          "That the customer has positively accepted and signed for that specific policy",
+          "That the dealership has a monthly bonus target to hit",
+          "That the customer did not explicitly say 'no' twice",
+          "That the vehicle is in stock"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q17",
+      "topic": "Aligning Demands and Needs Answers With Customer Choices",
+      "u5_mappings": [
+        "Insurance Answers Inconsistent with Customer Choices",
+        "Customer Insurance Decision Not Clearly Evidenced"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the qualifying answers in Demands and Needs match the customer's final insurance selections?",
+        "answer": "Demands and Needs answers justify why a product is suitable or unsuitable; contradictory answers invalidate the recommendation.",
+        "why_it_matters": "If answers state the customer has no need for a product yet the product is sold, or vice versa, the file fails suitability audit.",
+        "correct_action": "Review all Demands and Needs answers against the final products selected before obtaining the customer's signature."
+      },
+      "kahoot": {
+        "question": "What should happen if Demands and Needs answers contradict the insurance product the customer wants to buy?",
+        "options": [
+          "Proceed with the sale and ignore the contradiction",
+          "Re-verify the customer's actual needs and ensure the recorded answers accurately reflect their choice",
+          "Change the customer's answers without telling them",
+          "Skip the customer signature on Demands and Needs"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q18",
+      "topic": "Checking Cross-Document Insurance Consistency",
+      "u5_mappings": [
+        "Insurance Answers Inconsistent with Customer Choices"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Which documents must agree regarding which ancillary insurance products the customer purchased?",
+        "answer": "Demands and Needs 1 and 2, the Order Form, the Sales Invoice/Supplementary Invoice, and the registered policy certificates must all match.",
+        "why_it_matters": "Discrepancies between order forms, invoices, and policy certificates cause billing errors and audit failures.",
+        "correct_action": "Reconcile all insurance products across Demands and Needs, invoices, and policy schedules prior to handover."
+      },
+      "kahoot": {
+        "question": "Which records must match regarding purchased ancillary insurance products?",
+        "options": [
+          "Only the policy certificate and the customer's bank statement",
+          "Demands and Needs, Order Form, Sales/Supplementary Invoice, and registered policy certificates",
+          "Only the Sales Executive's diary",
+          "Only the Finance Agreement"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q19",
+      "topic": "Invoicing Ancillary Insurance Policies Accurately",
+      "u5_mappings": [
+        "Insurance Policy Not on Supplementary Invoice or Wrongly Invoiced"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "How must ancillary insurance policies be billed on the vehicle or supplementary invoice?",
+        "answer": "Every registered insurance policy must be accurately itemised with the exact premium and IPT on the Sales Invoice or Supplementary Invoice.",
+        "why_it_matters": "Omitting a policy from the invoice or invoicing the wrong amount creates accounting discrepancies and inaccurate customer receipts.",
+        "correct_action": "Check that every registered insurance policy appears accurately on the Sales Invoice or Supplementary Invoice."
+      },
+      "kahoot": {
+        "question": "A customer purchases Paint Protection and Tyre & Alloy insurance. How must they appear on the invoice?",
+        "options": [
+          "Bundled together as 'Admin Fee'",
+          "Accurately itemised with exact figures on the Sales or Supplementary Invoice",
+          "Left off the invoice if paid by card",
+          "Added only after the file is closed"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q20",
+      "topic": "Uploading Complete and Uncorrupted Policy Documents",
+      "u5_mappings": [
+        "Insurance Policy Documents Missing or Corrupt"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "Which insurance documents must be uploaded and checked on iStoreDocs for every sold policy?",
+        "answer": "The Policy Schedule/Certificate and supporting policy documentation must be uploaded in full and verified as readable and uncorrupted.",
+        "why_it_matters": "Missing or corrupted policy schedules leave the dealership unable to prove policy inception and coverage details.",
+        "correct_action": "Download the full policy certificate from the provider portal, upload it to iStoreDocs, and open it to verify readability."
+      },
+      "kahoot": {
+        "question": "After registering an insurance policy on the provider portal, what must be uploaded to iStoreDocs?",
+        "options": [
+          "Only a screenshot of the login screen",
+          "The complete, readable Policy Certificate/Schedule",
+          "Nothing, as the insurer emails the auditor directly",
+          "Only the blank proposal form"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q21",
+      "topic": "Registering Insurance Policies Under the Correct Site Code",
+      "u5_mappings": [
+        "Insurance Policy Registered Under Incorrect Site Code"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "Why must ancillary insurance policies be registered under the exact dealership site code?",
+        "answer": "Accurate site codes ensure proper branch accounting, FCA regulatory reporting, commission reconciliation, and audit traceability.",
+        "why_it_matters": "Registering under another branch's site code distorts branch MI, billing, and compliance oversight.",
+        "correct_action": "Confirm you are logged into the correct dealership site code before registering any ancillary insurance policy."
+      },
+      "kahoot": {
+        "question": "What happens if an insurance policy is registered under the wrong dealership site code?",
+        "options": [
+          "It automatically transfers to the right branch overnight",
+          "It distorts branch accounting, MI reporting, and triggers an audit finding",
+          "The policy becomes free for the customer",
+          "It has no impact on compliance"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q22",
+      "topic": "Distance Sale Marking and IPID Provision",
+      "u5_mappings": [
+        "Distance Sale Marking or IPID Issue"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What is required when a transaction is a distance sale and when offering insurance products?",
+        "answer": "The file must be accurately marked as a Distance Sale with statutory cancellation notices provided, and the Insurance Product Information Document (IPID) must be supplied before policy purchase.",
+        "why_it_matters": "Failing to identify a distance sale or provide an IPID breaches Consumer Contracts Regulations and FCA ICOBS rules.",
+        "correct_action": "Mark distance sales accurately on iStoreDocs and provide the relevant IPID to every customer before insurance purchase."
+      },
+      "kahoot": {
+        "question": "When must an Insurance Product Information Document (IPID) be provided to a customer?",
+        "options": [
+          "Only if the customer requests it in writing after delivery",
+          "Before the customer decides to purchase the insurance policy",
+          "Within 30 days of policy cancellation",
+          "Only on cash purchases"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q23",
+      "topic": "Preventing Premature Signing of Handover Documents",
+      "u5_mappings": [
+        "Document Signed Before Vehicle Handover"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must handover-specific documents never be signed days before the vehicle is actually handed over?",
+        "answer": "Handover declarations confirm the customer has inspected and taken physical delivery of the vehicle on that date.",
+        "why_it_matters": "Pre-signing handover documents falsifies the delivery timeline and undermines consumer rights and audit integrity.",
+        "correct_action": "Have handover documents signed only at the actual point of vehicle handover."
+      },
+      "kahoot": {
+        "question": "When should vehicle handover documents be signed by the customer?",
+        "options": [
+          "When the deposit is paid",
+          "At the actual point of vehicle handover",
+          "Three days before delivery to speed up the collection appointment",
+          "After the file is closed"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q24",
+      "topic": "Updating Accurate Delivery Dates in iStoreDocs",
+      "u5_mappings": [
+        "Delivery Date Incorrect or Not Updated in iSD"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "What must happen in iStoreDocs if a customer's planned vehicle delivery date changes?",
+        "answer": "The delivery date field in iStoreDocs must be updated immediately to reflect the actual handover date.",
+        "why_it_matters": "An inaccurate delivery date distorts the 7-day file closure clock and creates mismatches with handover signatures and insurance start dates.",
+        "correct_action": "Verify and update the exact actual delivery date in iStoreDocs on the day of handover."
+      },
+      "kahoot": {
+        "question": "A customer's handover is delayed by 4 days. What must be updated in iStoreDocs?",
+        "options": [
+          "Nothing, keep the original estimated date",
+          "Update the delivery date in iStoreDocs to match the actual handover date",
+          "Delete the deal file and start again",
+          "Change the Order Form date to match the new delivery date"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q25",
+      "topic": "Matching Delivery Date to Demands & Needs 2 Signature",
+      "u5_mappings": [
+        "Delivery Date Does Not Match DN2 Customer Signature"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "How must the delivery date recorded in iStoreDocs relate to the customer's signature date on Demands and Needs 2 (DN2)?",
+        "answer": "The delivery date in iStoreDocs and the customer's DN2 handover signature date must match.",
+        "why_it_matters": "A mismatch between the recorded delivery date and DN2 signature date indicates either a wrong iSD date entry or out-of-sequence signing.",
+        "correct_action": "Check that the DN2 customer signature date matches the exact delivery date entered in iStoreDocs."
+      },
+      "kahoot": {
+        "question": "The customer signed Demands and Needs 2 on 14 October, but iStoreDocs shows a delivery date of 12 October. What is wrong?",
+        "options": [
+          "Nothing, two days' difference is standard",
+          "The delivery date in iStoreDocs does not match the DN2 customer signature date",
+          "DN2 should never be signed by the customer",
+          "The Customer Declaration needs to be re-signed"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q26",
+      "topic": "Reconciling Handover Dates Across All Deal Records",
+      "u5_mappings": [
+        "Delivery Date Incorrect or Not Updated in iSD",
+        "Delivery Date Does Not Match DN2 Customer Signature"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "During pre-closure file checks, which dates must be cross-checked against the actual handover date?",
+        "answer": "The iStoreDocs delivery date, DMS invoice/delivery date, DN2 signature date, and ancillary insurance start dates.",
+        "why_it_matters": "Consistent dates across DMS, iStoreDocs, and policy schedules prove the handover took place cleanly and within policy cover.",
+        "correct_action": "Cross-check all handover and policy inception dates before marking the file ready for closure."
+      },
+      "kahoot": {
+        "question": "Which dates must align at vehicle handover?",
+        "options": [
+          "iStoreDocs delivery date, DN2 signature date, DMS delivery record, and policy start dates",
+          "Only the customer's date of birth and order date",
+          "Only the initial enquiry date and proposal date",
+          "Dates do not need to align as long as all documents are uploaded"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q27",
+      "topic": "Demands & Needs 2 (DN2) Signature Timing at Handover",
+      "u5_mappings": [
+        "D&N2 Signature Timing Incorrect",
+        "Document Signed Before Vehicle Handover"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When must Demands and Needs 2 (DN2) be completed and signed?",
+        "answer": "At vehicle handover, confirming final insurance choices and delivery details prior to the customer driving away.",
+        "why_it_matters": "Completing DN2 prematurely or days after delivery breaks the handover governance checkpoint.",
+        "correct_action": "Complete and sign DN2 with the customer during the physical handover appointment."
+      },
+      "kahoot": {
+        "question": "When must Demands and Needs 2 (DN2) be signed?",
+        "options": [
+          "Before the vehicle arrives at the dealership",
+          "At the vehicle handover appointment",
+          "7 days after delivery",
+          "Only if the customer buys GAP insurance"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q28",
+      "topic": "Ensuring Staff and Customer Signature Dates Match",
+      "u5_mappings": [
+        "Staff and Customer Signature Dates Differ"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the Sales Executive's signature date match the customer's signature date on compliance documents?",
+        "answer": "Both signatures attest to the same joint review or handover event taking place on that specific date.",
+        "why_it_matters": "Differing staff and customer signature dates suggest documents were pre-signed or counter-signed retrospectively without proper review.",
+        "correct_action": "Sign and date every document on the exact same day the customer signs it."
+      },
+      "kahoot": {
+        "question": "A customer signs a compliance form on Tuesday, and the Sales Executive counter-signs it on Thursday. Why is this an audit issue?",
+        "options": [
+          "Staff and customer signature dates differ, undermining the record of a joint review",
+          "Sales Executives are not allowed to sign on Thursdays",
+          "Only the Sales Manager is permitted to counter-sign",
+          "It is not an issue as long as both signatures are legible"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q29",
+      "topic": "Checking for Missing Customer or Staff Signatures",
+      "u5_mappings": [
+        "Customer or Staff Signature Missing"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What check must be performed on every signature box before uploading or closing a file?",
+        "answer": "Verify that both the customer signature and the required staff signature are present and properly dated.",
+        "why_it_matters": "An unsigned document carries no evidential weight of disclosure, consent, or review.",
+        "correct_action": "Inspect every page for both customer and staff signatures before uploading to iStoreDocs."
+      },
+      "kahoot": {
+        "question": "What happens if a required customer or staff signature is missing on an uploaded compliance document?",
+        "options": [
+          "The auditor assumes the customer agreed verbally",
+          "It fails audit because consent or review cannot be evidenced",
+          "Sales Admin can type the customer's name in the box",
+          "It is acceptable on used car deals"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q30",
+      "topic": "Preventing Supplementary Invoice Delays From Overdue Files",
+      "u5_mappings": [
+        "Supplementary Invoice Handling Causing Overdue File"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "How should supplementary invoices be handled so they do not push a deal file past the 7-day closure deadline?",
+        "answer": "Raise, process, and upload supplementary invoices promptly at or immediately after handover rather than leaving them unresolved.",
+        "why_it_matters": "Delayed supplementary invoices stall file completion and cause avoidable overdue file breaches.",
+        "correct_action": "Action supplementary invoice requests immediately upon handover so the file closes within 7 days."
+      },
+      "kahoot": {
+        "question": "How should supplementary invoices be managed to prevent overdue compliance files?",
+        "options": [
+          "Wait until the auditor flags the missing invoice",
+          "Process and upload them promptly at or immediately after handover within the 7-day window",
+          "Close the file without the supplementary invoice",
+          "Hold the file open indefinitely until month-end"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q31",
+      "topic": "Verifying Supplementary Invoice Accuracy for Ancillaries",
+      "u5_mappings": [
+        "Insurance Policy Not on Supplementary Invoice or Wrongly Invoiced"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must Sales Admin and Supervisors check when reviewing a Supplementary Invoice?",
+        "answer": "Confirm that any post-order ancillary products or policies are accurately listed with matching premiums and VAT/IPT treatment.",
+        "why_it_matters": "Incorrectly invoiced policies create discrepancies between customer payments, DMS ledgers, and policy certificates.",
+        "correct_action": "Reconcile the Supplementary Invoice line-by-line against registered policies and customer receipts."
+      },
+      "kahoot": {
+        "question": "When reviewing a Supplementary Invoice, what must be verified?",
+        "options": [
+          "That every added ancillary policy is listed accurately with the correct premium",
+          "Only that the customer's postcode is shown",
+          "That insurance premiums are hidden inside the vehicle price",
+          "Nothing, supplementary invoices are not audited"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q32",
+      "topic": "Recording Warranty Coverage Accurately (Never Marked N/A)",
+      "u5_mappings": [
+        "Warranty Marked Not Applicable"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the warranty section never be marked 'Not Applicable' on a retail vehicle sale?",
+        "answer": "Every retail vehicle carries either manufacturer warranty, approved used/dealership warranty, or an explicit warranty discussion/outcome that must be accurately recorded.",
+        "why_it_matters": "Marking warranty as N/A obscures the customer's warranty entitlement and creates an inaccurate handover record.",
+        "correct_action": "Record the exact warranty type and duration applicable to the vehicle rather than marking it N/A."
+      },
+      "kahoot": {
+        "question": "How should the warranty section be completed on a retail vehicle deal file?",
+        "options": [
+          "Mark it 'Not Applicable' on all used cars",
+          "Record the exact applicable manufacturer or dealership warranty details",
+          "Leave it blank unless the customer buys an extended warranty",
+          "Mark it N/A if the vehicle is over 3 years old"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q33",
+      "topic": "Evidencing Documents Marked Manually Signed",
+      "u5_mappings": [
+        "Document Marked Manually Signed or N/A Without Evidence"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must be uploaded whenever a document slot on iStoreDocs is marked as 'Manually Signed'?",
+        "answer": "A clear, complete scan of the physically signed document must be uploaded to that exact slot.",
+        "why_it_matters": "Marking a document 'Manually Signed' without uploading the wet-signed scan leaves zero proof on the electronic file.",
+        "correct_action": "Scan and upload the wet-signed document immediately whenever 'Manually Signed' is selected."
+      },
+      "kahoot": {
+        "question": "If you select 'Manually Signed' for a document in iStoreDocs, what else is mandatory?",
+        "options": [
+          "Nothing, ticking the box is sufficient",
+          "Uploading a clear scan of the physically signed document",
+          "Posting the original to Head Office without scanning it",
+          "Marking all other documents N/A"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q34",
+      "topic": "Justifying Documents Marked N/A With Supporting Evidence",
+      "u5_mappings": [
+        "Document Marked Manually Signed or N/A Without Evidence"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When is it acceptable to mark a document slot as 'N/A' on iStoreDocs?",
+        "answer": "Only when the transaction genuinely does not require that document and the file evidence clearly supports why it is not applicable.",
+        "why_it_matters": "Using 'N/A' to bypass missing documents hides compliance gaps and triggers immediate audit failure.",
+        "correct_action": "Only mark a slot N/A when genuinely inapplicable and verify the rest of the file evidences the reason."
+      },
+      "kahoot": {
+        "question": "When can a document placeholder in iStoreDocs be marked 'N/A'?",
+        "options": [
+          "Whenever the customer is in a rush to leave",
+          "Only when genuinely not applicable to that transaction type and supported by file evidence",
+          "Whenever the scanner is offline",
+          "For any document you forgot to get signed"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q35",
+      "topic": "Ancillary Policy Registration and the 14-Day Moratorium",
+      "u5_mappings": [
+        "Insurance Policy Registered Late or Early vs Customer Decision"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What are the strict timing rules for registering GAP insurance versus other ancillary policies?",
+        "answer": "GAP insurance cannot be concluded until the statutory deferral period has passed and the customer confirms they wish to proceed, whereas other policies must be registered accurately for handover.",
+        "why_it_matters": "Breaching the GAP deferral rule violates FCA rules, while delaying non-deferred policies leaves the customer unprotected.",
+        "correct_action": "Respect the mandatory GAP deferral window before concluding GAP, and register other accepted policies cleanly for handover."
+      },
+      "kahoot": {
+        "question": "Which rule applies to registering GAP insurance compared to other ancillary products?",
+        "options": [
+          "GAP must be registered before the vehicle is ordered",
+          "GAP can only be concluded after the mandatory deferral period and confirmed customer opt-in",
+          "GAP has no deferral period if paid by cash",
+          "All insurance policies must wait 14 days after delivery"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q36",
+      "topic": "Preventing Blank, Wrong-Party, or Overwritten CDD Uploads",
+      "u5_mappings": [
+        "Finance Proposed Before CDD Signed",
+        "EWMG CDD Uploaded Incorrectly (Blank, Wrong Party or Overwritten)"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What upload errors must be prevented on the EWMG Commission Disclosure slot in iStoreDocs?",
+        "answer": "Never upload a blank template, a disclosure for the wrong customer/party, or overwrite a signed CDD with an unsigned version.",
+        "why_it_matters": "An overwritten, blank, or wrong-party CDD destroys proof of pre-proposal commission disclosure and breaches UK GDPR if another customer's data is uploaded.",
+        "correct_action": "Open the uploaded EWMG CDD in iStoreDocs to confirm it belongs to the right customer and shows both signatures."
+      },
+      "kahoot": {
+        "question": "What must you verify immediately after uploading the EWMG CDD to iStoreDocs?",
+        "options": [
+          "That it is not blank, belongs to the exact customer, and has not overwritten a signed copy",
+          "Only that the file name ends in .pdf",
+          "That it is password-protected",
+          "Nothing, iStoreDocs checks the contents automatically"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q37",
+      "topic": "Adequate Explanations: Contract Type and Annual Mileage",
+      "u5_mappings": [
+        "Funding Type Recorded Incorrectly or Inconsistent Across Documents",
+        "Annual Mileage Recorded Incorrectly or Missing",
+        "Mileage Differs Between Documents"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Which key features must be clearly explained and verified on Adequate Explanations before the customer signs the finance agreement?",
+        "answer": "The specific contract type (such as PCP vs HP), key obligations, total repayable, and expected annual mileage restrictions.",
+        "why_it_matters": "Adequate Explanations ensure the customer understands the financial commitment and suitability before being bound.",
+        "correct_action": "Walk through the Adequate Explanations covering contract type and annual mileage, ensuring full consistency with the Finance Agreement."
+      },
+      "kahoot": {
+        "question": "Why are Adequate Explanations provided before a customer signs a finance agreement?",
+        "options": [
+          "To replace the need for a Finance Agreement",
+          "So the customer understands key contract features, obligations, and annual mileage terms before committing",
+          "Only to market ancillary insurance products",
+          "To allow the customer to skip reading the Order Form"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q38",
+      "topic": "Logging Vulnerable Customer Observable Barriers and Adjustments",
+      "u5_mappings": [
+        "Vulnerable Customer Flag Not Logged or Recorded in Error"
+      ],
+      "risk_codes": [
+        "RB",
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When and how should the Vulnerable Customer flag be logged on iStoreDocs?",
+        "answer": "Log the flag only when an observable barrier or support need is identified, recording the specific reasonable adjustments provided, and never log it in error or record unverified medical diagnoses.",
+        "why_it_matters": "Accurate logging ensures customers receive fair support under Consumer Duty (FG21/1) while protecting data accuracy and UK GDPR compliance.",
+        "correct_action": "Identify observable barriers, apply appropriate reasonable adjustments, and log the Vulnerable Customer flag accurately on iStoreDocs."
+      },
+      "kahoot": {
+        "question": "How should the Vulnerable Customer flag be used on iStoreDocs?",
+        "options": [
+          "Ticked on every customer file just in case",
+          "Never used unless the customer brings a doctor's letter",
+          "Logged accurately when observable barriers require support, recording the reasonable adjustments provided",
+          "Used only for customers over age 75"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q39",
+      "topic": "Uploading Valid Finance Proof of Proposal",
+      "u5_mappings": [
+        "Finance Proof of Proposal Missing, Lacks Date/Time or Wrong Format"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "What details must be visible on the Finance Proof of Proposal uploaded to iStoreDocs?",
+        "answer": "It must be in an accepted format showing the customer's details, lender submission, and a clear date and timestamp.",
+        "why_it_matters": "Without a visible date and timestamp, auditors cannot verify that the proposal was submitted after the EWMG CDD was signed.",
+        "correct_action": "Upload the full Proof of Proposal showing a clear submission date and timestamp."
+      },
+      "kahoot": {
+        "question": "What essential information must be visible on the Finance Proof of Proposal?",
+        "options": [
+          "Only the customer's first name",
+          "The submission date and timestamp alongside the customer and proposal details",
+          "Only the monthly payment amount",
+          "The Sales Executive's commission target"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q40",
+      "topic": "Meeting the 7-Day Deal File Closure Deadline",
+      "u5_mappings": [
+        "Deal File Closed After 7-Day Deadline",
+        "Supplementary Invoice Handling Causing Overdue File"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Within how many days of vehicle delivery must the iStoreDocs deal file be fully completed and closed?",
+        "answer": "Within 7 calendar days of delivery.",
+        "why_it_matters": "Files left open past 7 days indicate unresolved compliance actions, missing documents, or weak branch supervision.",
+        "correct_action": "Monitor the iStoreDocs Handover Diary daily and resolve all outstanding items to close every file within 7 days of delivery."
+      },
+      "kahoot": {
+        "question": "What is the maximum deadline for closing an iStoreDocs deal file after vehicle delivery?",
+        "options": [
+          "7 days from delivery",
+          "14 days from delivery",
+          "30 days from order date",
+          "End of the financial quarter"
+        ],
+        "correct_index": 0,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q41",
+      "topic": "Completed and Customer-Signed Finance Proposal",
+      "u5_mappings": [
+        "Finance Proposal Incomplete or Not Signed by Customer"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must be checked on the Finance Proposal document retained on iStoreDocs?",
+        "answer": "All customer, employment, income/expenditure, and vehicle fields must be fully completed and signed by the customer.",
+        "why_it_matters": "An incomplete or unsigned proposal fails to evidence that the customer declared accurate information for credit underwriting.",
+        "correct_action": "Ensure every section of the Finance Proposal is completed accurately and signed by the customer."
+      },
+      "kahoot": {
+        "question": "Which requirement applies to the Finance Proposal retained in iStoreDocs?",
+        "options": [
+          "It can be unsigned if the lender approves the application online",
+          "It must be fully completed and signed by the customer",
+          "Income and expenditure fields can be left blank",
+          "It is only required for sub-prime lenders"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q42",
+      "topic": "Driving Licence Verification and Address Consistency",
+      "u5_mappings": [
+        "Driving Licence or Customer Address Mismatch or Incomplete",
+        "Driving Licence Missing, Illegible or Failed Verification"
+      ],
+      "risk_codes": [
+        "RB",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "What must be verified when checking and uploading a customer's Driving Licence?",
+        "answer": "The licence must be valid, legible, verified, and show an address matching the Customer Declaration, Order Form, and Finance Agreement (or supported by valid proof of address).",
+        "why_it_matters": "Unverified licences or unexplained address mismatches breach AML/KYC checks and lender identity rules.",
+        "correct_action": "Inspect and upload a clear copy of the valid Driving Licence and ensure the customer's address matches across all documents."
+      },
+      "kahoot": {
+        "question": "A customer's Driving Licence shows an old address that differs from the Finance Proposal. What must happen?",
+        "options": [
+          "Upload it anyway and ignore the address difference",
+          "Verify the current address with approved proof of address and ensure all deal documents match",
+          "Skip uploading the Driving Licence",
+          "Change the address on the Finance Proposal to match the old licence"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q43",
+      "topic": "Creating the iStoreDocs File Before Submitting a Finance Proposal",
+      "u5_mappings": [
+        "Finance Proposed Before iSD File Created"
+      ],
+      "risk_codes": [
+        "RB",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When a customer is purchasing a vehicle on finance, what must be created on iStoreDocs before you submit the finance proposal?",
+        "answer": "The iStoreDocs deal file must be created first so pre-proposal documents (Customer Declaration and EWMG CDD) are captured and time-stamped in sequence before approaching a lender.",
+        "why_it_matters": "Submitting a proposal before the iStoreDocs file exists breaks the chronological audit trail and indicates pre-proposal disclosures were bypassed.",
+        "correct_action": "Create the iStoreDocs file first, complete and upload the Customer Declaration and signed EWMG CDD, and only then submit the finance proposal."
+      },
+      "kahoot": {
+        "question": "Which step must happen before submitting a finance proposal to a lender?",
+        "options": [
+          "Printing the final handover invoice",
+          "Completing Demands and Needs 2",
+          "Creating the deal file on iStoreDocs and completing pre-proposal disclosures",
+          "Registering any ancillary insurance policies"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q44",
+      "topic": "Recording Zero Commission and Method of Calculation",
+      "u5_mappings": [
+        "Zero Commission Not Recorded as N/A"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When a customer takes out a finance agreement where the dealership receives zero commission (such as a 0% APR campaign), how must the commission amount and method of calculation be recorded on the EWMG Commission Disclosure?",
+        "answer": "The commission amount must be recorded as £0 and the method of calculation must be recorded as N/A.",
+        "why_it_matters": "Selecting Fixed Fee for a £0 commission can be misleading and create confusion with the customer.",
+        "correct_action": "Enter £0 as the commission amount and record the method of calculation as N/A whenever zero commission applies, then obtain both signatures before proposing finance."
+      },
+      "kahoot": {
+        "question": "On a zero-commission finance deal (such as 0% APR), how must the EWMG Commission Disclosure be completed?",
+        "options": [
+          "Select 'Fixed Fee' as the calculation method alongside £0",
+          "Record the commission amount as £0 and the method of calculation as N/A",
+          "Record the commission amount as N/A and enter a standard percentage calculation",
+          "Do not complete an EWMG Commission Disclosure for 0% APR deals"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q45",
+      "topic": "Finance Balance Consistency and Negative Equity File Notes",
+      "u5_mappings": [
+        "Finance Balance or Amount Mismatch Between Documents"
+      ],
+      "risk_codes": [
+        "TCF",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the finance balance and figures match across all deal and finance documents, and how must a negative equity loan be evidenced on the file?",
+        "answer": "The finance balance and figures must match across the Order Form, Sales Invoice, and Finance Agreement. Where negative equity is carried over from a part-exchange, it must be explicitly stated when a negative equity loan is used and supported by a clear note on the file.",
+        "why_it_matters": "Mismatched figures or undocumented negative equity loans prevent customers from understanding the true amount borrowed and stall funding.",
+        "correct_action": "Verify that all finance balances, deposits, and settlement figures match across all relevant documents, and add a clear file note stating when a negative equity loan is used."
+      },
+      "kahoot": {
+        "question": "What must you ensure regarding finance figures and negative equity across the deal file?",
+        "options": [
+          "Only that the monthly payment matches on the Sales Invoice",
+          "Negative equity can be merged into the vehicle price without recording it",
+          "Finance balances match across the deal and finance documents, with a clear file note when a negative equity loan is used",
+          "Finance balances only need to match after the file is closed"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q46",
+      "topic": "Business Use Answers Consistency Across Documents",
+      "u5_mappings": [
+        "Business Use Answers Incorrect or Conflicting"
+      ],
+      "risk_codes": [
+        "RB",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "Why must the business-use answers agree across every document in the compliance file?",
+        "answer": "Business use directly affects finance product suitability, lender underwriting rules, and eligibility for ancillary insurance products.",
+        "why_it_matters": "Conflicting personal vs business use answers can result in unsuitable finance or invalid insurance cover.",
+        "correct_action": "Establish actual intended vehicle use during qualification and ensure business-use answers agree across the Customer Declaration, Finance Proposal, and Demands and Needs."
+      },
+      "kahoot": {
+        "question": "The Customer Declaration states the vehicle is for personal use only, but the finance proposal records business use. What should happen?",
+        "options": [
+          "Leave both as they are since the customer has already signed",
+          "Check the customer's actual intended use and ensure the business-use answers agree across all documents",
+          "Delete the Customer Declaration from the file",
+          "Register ancillary insurance policies anyway as long as the vehicle is in a personal name"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q47",
+      "topic": "Actioning and Responding to iStoreDocs File Notes",
+      "u5_mappings": [
+        "File Notes Unsigned or Not Actioned"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When a Compliance or Supervision File Note is added to an iStoreDocs deal file, how should you respond so the file can be progressed and closed?",
+        "answer": "Read the file note, complete the requested action (or ask for assistance where required), and reply directly to the note confirming that the action is complete.",
+        "why_it_matters": "Leaving a file note unactioned or failing to reply leaves the issue unresolved on the audit trail and prevents sign-off.",
+        "correct_action": "Read every file note promptly, carry out the requested action (or ask for help), and post a reply confirming completion."
+      },
+      "kahoot": {
+        "question": "A Compliance File Note has been added to your deal file on iStoreDocs. What must you do?",
+        "options": [
+          "Ignore it and close the file once the vehicle is delivered",
+          "Delete the file note once you have read it",
+          "Leave it open for the auditor to check on the next branch visit",
+          "Read it, complete the action (or ask for help), and reply confirming it is complete"
+        ],
+        "correct_index": 3,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q48",
+      "topic": "Uploading Finance Documents Without Password Protection",
+      "u5_mappings": [
+        "Finance Documents Password Locked"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "When uploading lender documents or finance agreements to iStoreDocs, why must you never upload password-protected PDF files?",
+        "answer": "Password-locked files cannot be opened or reviewed by Sales Admin, Supervisors, or Compliance auditors, meaning the document cannot be verified.",
+        "why_it_matters": "Unreadable password-locked PDFs prevent compliance cross-checking and trigger an immediate audit finding.",
+        "correct_action": "Remove password protection (such as print-to-PDF) before uploading and verify the file opens cleanly inside iStoreDocs."
+      },
+      "kahoot": {
+        "question": "A lender emails a finance agreement that requires a password to open. What must you do before uploading it to iStoreDocs?",
+        "options": [
+          "Upload the password-locked file and write the password in a file note",
+          "Remove the password protection (such as printing to PDF) and verify it opens cleanly in iStoreDocs",
+          "Upload it locked and wait for the auditor to ask the customer for the password",
+          "Skip uploading the document and record it as Manually Signed"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q49",
+      "topic": "Uploading Finance Agreement and Lender CDD in Good Time",
+      "u5_mappings": [
+        "Required Finance Documents Missing from Provider"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When a customer funds a vehicle using dealership finance, why must the Finance Agreement and the Lender Commission Disclosure (CDD) be uploaded onto iStoreDocs in good time?",
+        "answer": "Prompt upload allows supervisors, administrators, and auditors to cross-check key figures, dates, and commission disclosures across the file before sign-off and closure.",
+        "why_it_matters": "Failing to upload the Finance Agreement or Lender CDD in good time prevents cross-checking against the EWMG CDD, Order Form, and Sales Invoice.",
+        "correct_action": "Upload both the Finance Agreement and Lender CDD onto iStoreDocs promptly as soon as generated or received."
+      },
+      "kahoot": {
+        "question": "Why must the Finance Agreement and Lender Commission Disclosure (CDD) be uploaded to iStoreDocs in good time?",
+        "options": [
+          "They are only needed if the customer makes a complaint later",
+          "It allows figures, dates, and commission disclosures to be cross-checked for effective supervision and audit",
+          "Lenders automatically upload all documents straight into iStoreDocs for you",
+          "They only need to be uploaded after the 7-day file closure deadline"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q50",
+      "topic": "Handling and Evidencing Third-Party Finance",
+      "u5_mappings": [
+        "Third-Party or Direct Finance Route Not Evidenced"
+      ],
+      "risk_codes": [
+        "RB",
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin",
+        "Supervisor"
+      ],
+      "verbal_coaching": {
+        "question": "When a customer funds a vehicle using third-party finance arranged directly with an external lender, how must the iStoreDocs file be set up and what specific documents must be completed and uploaded?",
+        "answer": "Third-party funding cannot be recorded on the Customer Declaration or Order Form; instead, the iStoreDocs file must be marked as a finance deal. You must obtain a copy of the third-party lender's CDD, complete an EWMG CDD with the customer for the third-party borrowing, and upload copies of the invoicing instructions to the finance documents line.",
+        "why_it_matters": "Treating third-party finance like cash or recording it incorrectly on the CD or Order Form bypasses mandatory commission disclosure and audit controls.",
+        "correct_action": "Mark the iSD file as a finance deal (do not record third-party funding on the CD or Order Form), obtain the 3rd-party CDD, complete and have the customer sign an EWMG CDD for the 3rd-party borrowing, and upload copies of the invoicing instructions to the finance documents line. IF A 3RD PARTY ASKS YOU TO SIGN AND RETURN A DEALER WARRANTY, INDEMNITY OR TERMS OF BUSINESS, STOP IMMEDIATELY!"
+      },
+      "kahoot": {
+        "question": "A customer is funding their vehicle using third-party finance. Which set of actions is required on iStoreDocs?",
+        "options": [
+          "Record it as cash on the Customer Declaration and upload no finance documents",
+          "Record third-party funding on the Order Form and skip the EWMG CDD",
+          "Mark the iSD file as a finance deal, obtain the 3rd-party CDD, complete an EWMG CDD with the customer, and upload the invoicing instructions to the finance documents line",
+          "Only upload the customer's bank statement showing the deposit"
+        ],
+        "correct_index": 2,
+        "time_limit_seconds": 30
+      }
+    },
+    {
+      "question_id": "Q51",
+      "topic": "Ensuring All Uploaded Documents Are Legible and Readable",
+      "u5_mappings": [
+        "Required Document Illegible or Corrupt"
+      ],
+      "risk_codes": [
+        "RKE"
+      ],
+      "applicable_roles": [
+        "Sales Executive",
+        "Sales Admin"
+      ],
+      "verbal_coaching": {
+        "question": "After scanning or uploading required documents onto iStoreDocs, what check must you perform before moving on, and why do illegible or corrupt files create an audit failure?",
+        "answer": "Open and visually inspect every uploaded document inside iStoreDocs to confirm it loads properly, is sharp and readable from edge to edge, and contains no cut-off text, dark shadows, or corruption.",
+        "why_it_matters": "An unreadable or corrupt scan is treated the same as a missing document on audit because consent, identity checks, or disclosures cannot be verified.",
+        "correct_action": "Open every uploaded file in iStoreDocs immediately after upload to verify clarity and completeness, and rescan or re-upload immediately if any page is blurry, cut off, or corrupt."
+      },
+      "kahoot": {
+        "question": "You have just uploaded a scanned document to iStoreDocs. What must you do before closing the file?",
+        "options": [
+          "Assume it uploaded fine as long as the file size is above zero",
+          "Open the file in iStoreDocs to verify every page is clear, complete, and readable",
+          "Leave it for Sales Admin to fix if the auditor flags it next month",
+          "Mark the document as 'Manually Signed' if the scan looks too dark"
+        ],
+        "correct_index": 1,
+        "time_limit_seconds": 30
+      }
+    }
+  ],
+  "parked_items": [
+    {
+      "topic": "Financial Promotions",
+      "status": "parked",
+      "reason": "Awaiting final sign-off of the redrafted Financial Promotions Policy"
+    },
+    {
+      "topic": "Status Disclosure Document",
+      "status": "parked",
+      "reason": "Awaiting process and template confirmation"
+    },
+    {
+      "topic": "Customer Completing the Finance Proposal Themselves",
+      "u5_mapping": "Customer Completed Finance Proposal Themselves",
+      "status": "parked",
+      "reason": "Deferred for future draft"
+    },
+    {
+      "topic": "Incorrect Demands & Needs Form Used",
+      "u5_mapping": "Incorrect Demands & Needs Form Used",
+      "status": "parked",
+      "reason": "Deferred for future draft"
+    }
+  ]
+}

@@ -1,6 +1,14 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "skipMiddlewareRequestBody": true,
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": [
+      "/((?!api/|robots\\.txt$|ai\\.txt$|favicon\\.ico$).*)"
+    ]
+  },
   "headers": [
     {
       "source": "/(.*)",

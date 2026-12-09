@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — OmniHub Access &amp; Lock Control</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="theme-color" content="#143665" />
+  <style>
+    :root {
+      --navy: #143665;
+      --navy-dark: #0e274a;
+      --navy-light: #e8eef7;
+      --canvas: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-nav {
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px;
+      font-size: 12.5px;
+    }
+
+    .top-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    .top-nav a, .nav-btn {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: transparent;
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .top-nav a:hover, .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .top-nav a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #dbeafe;
+      font-size: 12px;
+    }
+
+    .nav-sep { color: rgba(255, 255, 255, 0.28); }
+
+    .app-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .header-sub { font-size: 12.5px; color: #dbeafe; margin-top: 3px; }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .kpi-val { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .kpi-label { font-size: 13px; font-weight: 600; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { background: #f8fafc; color: var(--navy); border-color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 16px; }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(20, 54, 101, 0.14);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      background: #f8fafc;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .check-item input { margin-top: 2px; }
+    .check-path { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); display: block; }
+
+    .inline-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 4px;
+    }
+
+    .inline-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-secondary { background: #ffffff; color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--navy-light); border-color: var(--navy); }
+    .btn-danger { background: #ffffff; color: var(--red); border-color: var(--red-border); }
+    .btn-danger:hover:not(:disabled) { background: var(--red-bg); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 10px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #f8fafc; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+
+    .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+    .pill-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .pill-navy { background: var(--navy-light); color: var(--navy); border-color: #bfdbfe; }
+    .pill-muted { background: #f1f5f9; color: var(--muted); border-color: var(--border); }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 22px;
+      vertical-align: middle;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--navy); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .banner {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .banner.success { border-left-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .banner.error { border-left-color: var(--red); background: var(--red-bg); color: var(--red); }
+
+    .invite-result {
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .invite-url-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .invite-url-box input {
+      flex: 1;
+      min-width: 240px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .edit-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .muted-note { font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Admin navigation">
+    <div class="top-nav-inner">
+      <div class="nav-links">
+        <a href="/">&larr; OmniHub Home</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="/admin" class="active" aria-current="page">Admin Console</a>
+        <a href="/finprom">/finprom Report Pack</a>
+        <a href="/login">Account Status</a>
+      </div>
+      <div class="nav-user">
+        <span id="adminEmailDisplay">Verifying admin...</span>
+        <button type="button" id="signOutBtn" class="nav-btn">Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="header-title">OmniHub Access &amp; Lock Administration</h1>
+        <p class="header-sub">
+          Server-enforced stub &amp; page locking, one-time invitation links, and per-stub user access control.
+        </p>
+      </div>
+      <span class="header-badge">ADMIN ONLY · SUPABASE RLS</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="globalAlert" class="banner hidden"></div>
+
+    <section class="kpi-grid" aria-label="Access summary">
+      <div class="kpi">
+        <div id="kpiLocked" class="kpi-val">-</div>
+        <div class="kpi-label">Locked Paths</div>
+        <div class="kpi-sub">Require authorised sign-in</div>
+      </div>
+      <div class="kpi">
+        <div id="kpiTotalPaths" class="kpi-val">-</div>
+        <div class="kpi-label">Managed Pages &amp; Stubs</div>
+        <div class="kpi-sub">Plus system-locked /admin</div>
+      </div>
+      <div class="kpi">
+        <div id="kpiUsers" class="kpi-val">-</div>
+        <div class="kpi-label">Active Accounts</div>
+        <div class="kpi-sub">Authorised in OmniHub</div>
+      </div>
+      <div class="kpi">
+        <div id="kpiPendingInvites" class="kpi-val">-</div>
+        <div class="kpi-label">Pending Invites</div>
+        <div class="kpi-sub">Active one-time links</div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="locks">Page &amp; Stub Locks</button>
+      <button type="button" class="tab-btn" data-tab="invites">Invitations</button>
+      <button type="button" class="tab-btn" data-tab="users">Authorised Users</button>
+      <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm" style="margin-left:auto;">Refresh</button>
+    </div>
+
+    <!-- TAB 1: LOCKS -->
+    <section id="tab-locks" class="stack">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Pages &amp; Stubs Lock Controls</h2>
+          <span class="muted-note">Toggling a lock takes effect immediately across all routes and assets.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Page / Stub</th>
+                <th>Path Rule</th>
+                <th>Match Mode</th>
+                <th>Status</th>
+                <th>Locked</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="locksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Add Page or Sub-Path Rule</h2>
+          <span class="muted-note">Lock an individual page (e.g. /personal/mattress) or a new tool stub.</span>
+        </div>
+        <div class="panel-body">
+          <form id="addLockForm" class="form-grid">
+            <div class="field">
+              <label for="newPathInput">Path or Stub</label>
+              <input id="newPathInput" class="input mono" type="text" required placeholder="/personal/mattress" />
+            </div>
+            <div class="field">
+              <label for="newLabelInput">Display Label</label>
+              <input id="newLabelInput" class="input" type="text" required placeholder="Mattress Comparison Page" />
+            </div>
+            <div class="field">
+              <label for="newMatchSelect">Match Mode</label>
+              <select id="newMatchSelect" class="select">
+                <option value="prefix">Entire stub &amp; sub-pages (prefix)</option>
+                <option value="exact">Single page only (exact)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newCategorySelect">Type</label>
+              <select id="newCategorySelect" class="select">
+                <option value="page">Single Page</option>
+                <option value="stub">Tool Stub</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newStateSelect">Initial State</label>
+              <select id="newStateSelect" class="select">
+                <option value="true">Locked immediately</option>
+                <option value="false">Unlocked (public)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newNotesInput">Notes (optional)</label>
+              <input id="newNotesInput" class="input" type="text" placeholder="Optional description" />
+            </div>
+            <div class="field full" style="display:flex; flex-direction:row; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Add Path Rule</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INVITATIONS -->
+    <section id="tab-invites" class="stack hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Issue One-Time Account Invitation</h2>
+          <span class="muted-note">Invitees can join via Email &amp; Password (no SMTP needed) or Google Sign-In.</span>
+        </div>
+        <div class="panel-body stack">
+          <form id="createInviteForm" class="form-grid">
+            <div class="field">
+              <label for="invEmail">Recipient Email</label>
+              <input id="invEmail" class="input" type="email" required placeholder="colleague@company.co.uk" />
+            </div>
+            <div class="field">
+              <label for="invName">Recipient Name (optional)</label>
+              <input id="invName" class="input" type="text" placeholder="Jane Doe" />
+            </div>
+            <div class="field">
+              <label for="invRole">Role</label>
+              <select id="invRole" class="select">
+                <option value="member">Member (standard access)</option>
+                <option value="admin">Admin (full access + /admin)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="invExpiry">Link Expires In</label>
+              <select id="invExpiry" class="select">
+                <option value="1">24 hours</option>
+                <option value="7" selected>7 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Allowed Sign-In Methods</label>
+              <div class="inline-checks">
+                <label><input type="checkbox" id="invAllowPassword" checked /> Email &amp; Password</label>
+                <label><input type="checkbox" id="invAllowGoogle" checked /> Google Sign-In</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="invScope">Access Scope</label>
+              <select id="invScope" class="select">
+                <option value="specific" selected>Specific stubs / pages</option>
+                <option value="all">All locked stubs &amp; pages</option>
+              </select>
+            </div>
+            <div id="invPathsField" class="field full">
+              <label>Permitted Stubs &amp; Pages for this Invite</label>
+              <div id="invPathsGrid" class="check-grid"></div>
+            </div>
+            <div class="field full" style="display:flex; flex-direction:row; justify-content:flex-end;">
+              <button type="submit" id="createInviteBtn" class="btn btn-primary">Generate One-Time Invite Link</button>
+            </div>
+          </form>
+
+          <div id="inviteResultBox" class="invite-result hidden">
+            <strong style="color: var(--green);">One-time invitation link created — share directly with the recipient:</strong>
+            <div class="invite-url-box">
+              <input id="createdInviteUrl" type="text" readonly />
+              <button type="button" id="copyInviteUrlBtn" class="btn btn-primary btn-sm">Copy Link</button>
+              <button type="button" id="copyInviteMsgBtn" class="btn btn-secondary btn-sm">Copy Ready-to-Send Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Invitation Log</h2>
+          <span class="muted-note">Links are single-use and bound to the invited email address.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Recipient</th>
+                <th>Role &amp; Access</th>
+                <th>Methods</th>
+                <th>Status</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invitesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: USERS -->
+    <section id="tab-users" class="stack hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Authorised OmniHub Users</h2>
+          <span class="muted-note">Adjust per-stub access, switch role, or revoke access at any time.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Role</th>
+                <th>Access Scope</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <strong>Supabase Auth Reminder:</strong> Ensure <span class="mono">https://omnihub-rust.vercel.app/**</span> and <span class="mono">https://omnihub-rust.vercel.app/login</span> are listed under <em>Authentication &rarr; URL Configuration &rarr; Redirect URLs</em> in your Supabase project (<span class="mono">VRSNT</span>) so Google OAuth returns cleanly to OmniHub.
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        admin: null,
+        locks: [],
+        users: [],
+        invitations: [],
+        editingUserId: null,
+        lastInvite: null,
+      };
+
+      const el = {
+        adminEmailDisplay: document.getElementById('adminEmailDisplay'),
+        signOutBtn: document.getElementById('signOutBtn'),
+        globalAlert: document.getElementById('globalAlert'),
+        kpiLocked: document.getElementById('kpiLocked'),
+        kpiTotalPaths: document.getElementById('kpiTotalPaths'),
+        kpiUsers: document.getElementById('kpiUsers'),
+        kpiPendingInvites: document.getElementById('kpiPendingInvites'),
+        tabBtns: document.querySelectorAll('.tab-btn'),
+        tabLocks: document.getElementById('tab-locks'),
+        tabInvites: document.getElementById('tab-invites'),
+        tabUsers: document.getElementById('tab-users'),
+        refreshBtn: document.getElementById('refreshBtn'),
+        locksBody: document.getElementById('locksBody'),
+        addLockForm: document.getElementById('addLockForm'),
+        newPathInput: document.getElementById('newPathInput'),
+        newLabelInput: document.getElementById('newLabelInput'),
+        newMatchSelect: document.getElementById('newMatchSelect'),
+        newCategorySelect: document.getElementById('newCategorySelect'),
+        newStateSelect: document.getElementById('newStateSelect'),
+        newNotesInput: document.getElementById('newNotesInput'),
+        createInviteForm: document.getElementById('createInviteForm'),
+        invEmail: document.getElementById('invEmail'),
+        invName: document.getElementById('invName'),
+        invRole: document.getElementById('invRole'),
+        invExpiry: document.getElementById('invExpiry'),
+        invAllowPassword: document.getElementById('invAllowPassword'),
+        invAllowGoogle: document.getElementById('invAllowGoogle'),
+        invScope: document.getElementById('invScope'),
+        invPathsField: document.getElementById('invPathsField'),
+        invPathsGrid: document.getElementById('invPathsGrid'),
+        createInviteBtn: document.getElementById('createInviteBtn'),
+        inviteResultBox: document.getElementById('inviteResultBox'),
+        createdInviteUrl: document.getElementById('createdInviteUrl'),
+        copyInviteUrlBtn: document.getElementById('copyInviteUrlBtn'),
+        copyInviteMsgBtn: document.getElementById('copyInviteMsgBtn'),
+        invitesBody: document.getElementById('invitesBody'),
+        usersBody: document.getElementById('usersBody'),
+        toast: document.getElementById('toast'),
+      };
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('show');
+        }, 2800);
+      }
+
+      function showAlert(msg, type) {
+        if (!msg) {
+          el.globalAlert.className = 'banner hidden';
+          el.globalAlert.textContent = '';
+          return;
+        }
+        el.globalAlert.className = 'banner ' + (type || '');
+        el.globalAlert.textContent = msg;
+      }
+
+      function makePill(text, toneClass) {
+        const span = document.createElement('span');
+        span.className = 'pill ' + toneClass;
+        span.textContent = text;
+        return span;
+      }
+
+      function getInviteStatus(inv) {
+        if (inv.revoked_at) return 'revoked';
+        if (inv.accepted_at) return 'accepted';
+        if (new Date(inv.expires_at).getTime() <= Date.now()) return 'expired';
+        return 'pending';
+      }
+
+      async function adminPost(payload) {
+        const res = await fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(function () {
+          return { ok: false, error: 'Request failed.' };
+        });
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Action failed.');
+        }
+        return data;
+      }
+
+      function renderKpis() {
+        const lockedCount = state.locks.filter(function (l) { return l.is_locked; }).length;
+        const activeUsers = state.users.filter(function (u) { return u.status === 'active'; }).length;
+        const pendingInvites = state.invitations.filter(function (i) {
+          return getInviteStatus(i) === 'pending';
+        }).length;
+
+        el.kpiLocked.textContent = String(lockedCount);
+        el.kpiTotalPaths.textContent = String(state.locks.length);
+        el.kpiUsers.textContent = String(activeUsers);
+        el.kpiPendingInvites.textContent = String(pendingInvites);
+      }
+
+      function renderLocks() {
+        el.locksBody.innerHTML = '';
+
+        // System-locked /admin row (pinned)
+        const sysTr = document.createElement('tr');
+        sysTr.innerHTML =
+          '<td><strong>Admin Console</strong><div class="muted-note">Always restricted to active administrators</div></td>' +
+          '<td class="mono">/admin</td>' +
+          '<td>Prefix (system)</td>';
+        const sysStatusTd = document.createElement('td');
+        sysStatusTd.appendChild(makePill('SYSTEM LOCKED', 'pill-navy'));
+        const sysToggleTd = document.createElement('td');
+        sysToggleTd.innerHTML = '<span class="muted-note">Always ON</span>';
+        const sysActTd = document.createElement('td');
+        sysActTd.innerHTML = '<span class="muted-note">Protected</span>';
+        sysTr.appendChild(sysStatusTd);
+        sysTr.appendChild(sysToggleTd);
+        sysTr.appendChild(sysActTd);
+        el.locksBody.appendChild(sysTr);
+
+        state.locks.forEach(function (rule) {
+          const tr = document.createElement('tr');
+
+          const infoTd = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = rule.label;
+          infoTd.appendChild(strong);
+          if (rule.notes) {
+            const note = document.createElement('div');
+            note.className = 'muted-note';
+            note.textContent = rule.notes;
+            infoTd.appendChild(note);
+          }
+
+          const pathTd = document.createElement('td');
+          pathTd.className = 'mono';
+          const pathLink = document.createElement('a');
+          pathLink.href = rule.path_prefix;
+          pathLink.target = '_blank';
+          pathLink.rel = 'noopener noreferrer';
+          pathLink.style.color = 'var(--navy)';
+          pathLink.textContent = rule.path_prefix;
+          pathTd.appendChild(pathLink);
+
+          const modeTd = document.createElement('td');
+          modeTd.textContent = rule.match_type === 'exact' ? 'Single page (exact)' : 'Stub & sub-pages (prefix)';
+
+          const statusTd = document.createElement('td');
+          statusTd.appendChild(
+            makePill(rule.is_locked ? 'LOCKED' : 'PUBLIC', rule.is_locked ? 'pill-red' : 'pill-green'),
+          );
+
+          const toggleTd = document.createElement('td');
+          const switchLabel = document.createElement('label');
+          switchLabel.className = 'switch';
+          switchLabel.title = rule.is_locked ? 'Unlock path' : 'Lock path';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(rule.is_locked);
+          cb.addEventListener('change', async function () {
+            cb.disabled = true;
+            try {
+              await adminPost({ action: 'toggle_lock', id: rule.id, is_locked: cb.checked });
+              showToast(rule.path_prefix + (cb.checked ? ' is now LOCKED' : ' is now UNLOCKED'));
+              await loadAll();
+            } catch (err) {
+              cb.checked = !cb.checked;
+              showAlert(err.message, 'error');
+            } finally {
+              cb.disabled = false;
+            }
+          });
+          const slider = document.createElement('span');
+          slider.className = 'slider';
+          switchLabel.appendChild(cb);
+          switchLabel.appendChild(slider);
+          toggleTd.appendChild(switchLabel);
+
+          const actTd = document.createElement('td');
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger btn-sm';
+          delBtn.textContent = 'Remove';
+          delBtn.addEventListener('click', async function () {
+            if (!window.confirm('Remove rule for ' + rule.path_prefix + '?')) return;
+            try {
+              await adminPost({ action: 'delete_lock', id: rule.id });
+              showToast('Removed rule ' + rule.path_prefix);
+              await loadAll();
+            } catch (err) {
+              showAlert(err.message, 'error');
+            }
+          });
+          actTd.appendChild(delBtn);
+
+          tr.appendChild(infoTd);
+          tr.appendChild(pathTd);
+          tr.appendChild(modeTd);
+          tr.appendChild(statusTd);
+          tr.appendChild(toggleTd);
+          tr.appendChild(actTd);
+          el.locksBody.appendChild(tr);
+        });
+      }
+
+      function renderPathCheckboxes(container, selectedPaths, preselectLocked) {
+        container.innerHTML = '';
+        const selectedSet = new Set(Array.isArray(selectedPaths) ? selectedPaths : []);
+
+        state.locks.forEach(function (rule) {
+          const label = document.createElement('label');
+          label.className = 'check-item';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.value = rule.path_prefix;
+          cb.checked = preselectLocked ? Boolean(rule.is_locked) : selectedSet.has(rule.path_prefix);
+
+          const textWrap = document.createElement('div');
+          const title = document.createElement('span');
+          title.style.fontWeight = '600';
+          title.textContent = rule.label;
+          const pathSpan = document.createElement('span');
+          pathSpan.className = 'check-path';
+          pathSpan.textContent = rule.path_prefix + (rule.is_locked ? ' (currently locked)' : ' (public)');
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(pathSpan);
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+          container.appendChild(label);
+        });
+      }
+
+      function renderInvites() {
+        renderPathCheckboxes(el.invPathsGrid, [], true);
+        updateInviteScopeVisibility();
+
+        el.invitesBody.innerHTML = '';
+        if (!state.invitations.length) {
+          const emptyTr = document.createElement('tr');
+          emptyTr.innerHTML = '<td colspan="6" class="muted-note">No invitations issued yet.</td>';
+          el.invitesBody.appendChild(emptyTr);
+          return;
+        }
+
+        state.invitations.forEach(function (inv) {
+          const tr = document.createElement('tr');
+          const status = getInviteStatus(inv);
+
+          const recTd = document.createElement('td');
+          const emailDiv = document.createElement('strong');
+          emailDiv.textContent = inv.email;
+          recTd.appendChild(emailDiv);
+          if (inv.display_name) {
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'muted-note';
+            nameDiv.textContent = inv.display_name;
+            recTd.appendChild(nameDiv);
+          }
+
+          const accessTd = document.createElement('td');
+          accessTd.appendChild(
+            makePill(inv.role === 'admin' ? 'Admin' : 'Member', inv.role === 'admin' ? 'pill-navy' : 'pill-muted'),
+          );
+          const scopeText = document.createElement('div');
+          scopeText.className = 'muted-note';
+          scopeText.style.marginTop = '4px';
+          scopeText.textContent =
+            inv.access_scope === 'all'
+              ? 'All locked pages'
+              : (Array.isArray(inv.allowed_paths) && inv.allowed_paths.length
+                  ? inv.allowed_paths.join(', ')
+                  : 'None');
+          accessTd.appendChild(scopeText);
+
+          const methodsTd = document.createElement('td');
+          const methods = [];
+          if (inv.allow_password) methods.push('Password');
+          if (inv.allow_google) methods.push('Google');
+          methodsTd.textContent = methods.join(' · ') || '-';
+
+          const statusTd = document.createElement('td');
+          const pillTone =
+            status === 'accepted'
+              ? 'pill-green'
+              : status === 'pending'
+                ? 'pill-amber'
+                : status === 'revoked'
+                  ? 'pill-red'
+                  : 'pill-muted';
+          statusTd.appendChild(makePill(status.toUpperCase(), pillTone));
+
+          const expTd = document.createElement('td');
+          expTd.className = 'muted-note';
+          expTd.textContent = new Date(inv.expires_at).toLocaleString('en-GB', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          });
+
+          const actTd = document.createElement('td');
+          const rowActions = document.createElement('div');
+          rowActions.className = 'actions-row';
+
+          if (status === 'pending') {
+            const inviteUrl = window.location.origin + '/login?invite=' + encodeURIComponent(inv.token);
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn btn-secondary btn-sm';
+            copyBtn.textContent = 'Copy Link';
+            copyBtn.addEventListener('click', function () {
+              navigator.clipboard.writeText(inviteUrl).then(function () {
+                showToast('Copied invite link for ' + inv.email);
+              });
+            });
+            rowActions.appendChild(copyBtn);
+
+            const revokeBtn = document.createElement('button');
+            revokeBtn.type = 'button';
+            revokeBtn.className = 'btn btn-danger btn-sm';
+            revokeBtn.textContent = 'Revoke';
+            revokeBtn.addEventListener('click', async function () {
+              if (!window.confirm('Revoke pending invitation for ' + inv.email + '?')) return;
+              try {
+                await adminPost({ action: 'revoke_invite', id: inv.id });
+                showToast('Revoked invitation for ' + inv.email);
+                await loadAll();
+              } catch (err) {
+                showAlert(err.message, 'error');
+              }
+            });
+            rowActions.appendChild(revokeBtn);
+          } else {
+            const doneNote = document.createElement('span');
+            doneNote.className = 'muted-note';
+            doneNote.textContent = inv.accepted_at
+              ? 'Accepted ' + new Date(inv.accepted_at).toLocaleDateString('en-GB')
+              : 'Inactive';
+            rowActions.appendChild(doneNote);
+          }
+
+          actTd.appendChild(rowActions);
+
+          tr.appendChild(recTd);
+          tr.appendChild(accessTd);
+          tr.appendChild(methodsTd);
+          tr.appendChild(statusTd);
+          tr.appendChild(expTd);
+          tr.appendChild(actTd);
+          el.invitesBody.appendChild(tr);
+        });
+      }
+
+      function renderUsers() {
+        el.usersBody.innerHTML = '';
+
+        state.users.forEach(function (user) {
+          const isSelf = state.admin && user.user_id === state.admin.user_id;
+          const tr = document.createElement('tr');
+
+          const acctTd = document.createElement('td');
+          const strong = document.createElement('strong');
+          strong.textContent = user.email + (isSelf ? ' (You)' : '');
+          acctTd.appendChild(strong);
+          if (user.display_name) {
+            const sub = document.createElement('div');
+            sub.className = 'muted-note';
+            sub.textContent = user.display_name;
+            acctTd.appendChild(sub);
+          }
+
+          const roleTd = document.createElement('td');
+          roleTd.appendChild(
+            makePill(user.role === 'admin' ? 'Admin' : 'Member', user.role === 'admin' ? 'pill-navy' : 'pill-muted'),
+          );
+
+          const scopeTd = document.createElement('td');
+          if (user.role === 'admin' || user.access_scope === 'all') {
+            scopeTd.textContent = 'All locked stubs & pages';
+          } else if (Array.isArray(user.allowed_paths) && user.allowed_paths.length) {
+            scopeTd.className = 'mono';
+            scopeTd.textContent = user.allowed_paths.join(', ');
+          } else {
+            scopeTd.innerHTML = '<span class="muted-note">No paths assigned</span>';
+          }
+
+          const statusTd = document.createElement('td');
+          statusTd.appendChild(
+            makePill(
+              user.status === 'active' ? 'ACTIVE' : 'REVOKED',
+              user.status === 'active' ? 'pill-green' : 'pill-red',
+            ),
+          );
+
+          const actTd = document.createElement('td');
+          const rowActions = document.createElement('div');
+          rowActions.className = 'actions-row';
+
+          if (isSelf) {
+            const span = document.createElement('span');
+            span.className = 'muted-note';
+            span.textContent = 'Primary Admin';
+            rowActions.appendChild(span);
+          } else {
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn btn-secondary btn-sm';
+            editBtn.textContent = state.editingUserId === user.user_id ? 'Close' : 'Edit Access';
+            editBtn.addEventListener('click', function () {
+              state.editingUserId = state.editingUserId === user.user_id ? null : user.user_id;
+              renderUsers();
+            });
+            rowActions.appendChild(editBtn);
+
+            const toggleStatusBtn = document.createElement('button');
+            toggleStatusBtn.type = 'button';
+            toggleStatusBtn.className = user.status === 'active' ? 'btn btn-danger btn-sm' : 'btn btn-secondary btn-sm';
+            toggleStatusBtn.textContent = user.status === 'active' ? 'Revoke' : 'Re-activate';
+            toggleStatusBtn.addEventListener('click', async function () {
+              const nextStatus = user.status === 'active' ? 'revoked' : 'active';
+              try {
+                await adminPost({
+                  action: 'update_user',
+                  user_id: user.user_id,
+                  display_name: user.display_name,
+                  role: user.role,
+                  status: nextStatus,
+                  access_scope: user.access_scope,
+                  allowed_paths: user.allowed_paths,
+                });
+                showToast(user.email + ' status updated to ' + nextStatus);
+                await loadAll();
+              } catch (err) {
+                showAlert(err.message, 'error');
+              }
+            });
+            rowActions.appendChild(toggleStatusBtn);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn btn-danger btn-sm';
+            removeBtn.textContent = 'Remove';
+            removeBtn.addEventListener('click', async function () {
+              if (!window.confirm('Remove OmniHub access for ' + user.email + '?')) return;
+              try {
+                await adminPost({ action: 'delete_user', user_id: user.user_id });
+                showToast('Removed ' + user.email + ' from OmniHub');
+                await loadAll();
+              } catch (err) {
+                showAlert(err.message, 'error');
+              }
+            });
+            rowActions.appendChild(removeBtn);
+          }
+
+          actTd.appendChild(rowActions);
+          tr.appendChild(acctTd);
+          tr.appendChild(roleTd);
+          tr.appendChild(scopeTd);
+          tr.appendChild(statusTd);
+          tr.appendChild(actTd);
+          el.usersBody.appendChild(tr);
+
+          if (!isSelf && state.editingUserId === user.user_id) {
+            const editTr = document.createElement('tr');
+            const editTd = document.createElement('td');
+            editTd.colSpan = 5;
+
+            const box = document.createElement('div');
+            box.className = 'edit-box stack';
+
+            const grid = document.createElement('div');
+            grid.className = 'form-grid';
+
+            const nameField = document.createElement('div');
+            nameField.className = 'field';
+            nameField.innerHTML = '<label>Display Name</label>';
+            const nameInput = document.createElement('input');
+            nameInput.className = 'input';
+            nameInput.value = user.display_name || '';
+            nameField.appendChild(nameInput);
+
+            const roleField = document.createElement('div');
+            roleField.className = 'field';
+            roleField.innerHTML = '<label>Role</label>';
+            const roleSel = document.createElement('select');
+            roleSel.className = 'select';
+            roleSel.innerHTML =
+              '<option value="member">Member</option><option value="admin">Admin</option>';
+            roleSel.value = user.role;
+            roleField.appendChild(roleSel);
+
+            const statusField = document.createElement('div');
+            statusField.className = 'field';
+            statusField.innerHTML = '<label>Status</label>';
+            const statusSel = document.createElement('select');
+            statusSel.className = 'select';
+            statusSel.innerHTML =
+              '<option value="active">Active</option><option value="revoked">Revoked</option>';
+            statusSel.value = user.status;
+            statusField.appendChild(statusSel);
+
+            const scopeField = document.createElement('div');
+            scopeField.className = 'field';
+            scopeField.innerHTML = '<label>Access Scope</label>';
+            const scopeSel = document.createElement('select');
+            scopeSel.className = 'select';
+            scopeSel.innerHTML =
+              '<option value="specific">Specific stubs / pages</option><option value="all">All locked stubs &amp; pages</option>';
+            scopeSel.value = user.access_scope;
+            scopeField.appendChild(scopeSel);
+
+            grid.appendChild(nameField);
+            grid.appendChild(roleField);
+            grid.appendChild(statusField);
+            grid.appendChild(scopeField);
+
+            const pathsWrap = document.createElement('div');
+            pathsWrap.className = 'field';
+            pathsWrap.innerHTML = '<label>Permitted Stubs &amp; Pages</label>';
+            const pathsGrid = document.createElement('div');
+            pathsGrid.className = 'check-grid';
+            renderPathCheckboxes(pathsGrid, user.allowed_paths || [], false);
+            pathsWrap.appendChild(pathsGrid);
+
+            function syncEditVisibility() {
+              const isAll = roleSel.value === 'admin' || scopeSel.value === 'all';
+              if (roleSel.value === 'admin') scopeSel.value = 'all';
+              pathsWrap.classList.toggle('hidden', isAll);
+            }
+            roleSel.addEventListener('change', syncEditVisibility);
+            scopeSel.addEventListener('change', syncEditVisibility);
+            syncEditVisibility();
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'actions-row';
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'btn btn-primary btn-sm';
+            saveBtn.textContent = 'Save User Access';
+            saveBtn.addEventListener('click', async function () {
+              const checkedPaths = Array.from(pathsGrid.querySelectorAll('input[type="checkbox"]:checked')).map(
+                function (c) { return c.value; },
+              );
+              saveBtn.disabled = true;
+              try {
+                await adminPost({
+                  action: 'update_user',
+                  user_id: user.user_id,
+                  display_name: nameInput.value.trim(),
+                  role: roleSel.value,
+                  status: statusSel.value,
+                  access_scope: roleSel.value === 'admin' ? 'all' : scopeSel.value,
+                  allowed_paths: roleSel.value === 'admin' || scopeSel.value === 'all' ? [] : checkedPaths,
+                });
+                state.editingUserId = null;
+                showToast('Saved access for ' + user.email);
+                await loadAll();
+              } catch (err) {
+                showAlert(err.message, 'error');
+              } finally {
+                saveBtn.disabled = false;
+              }
+            });
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn btn-secondary btn-sm';
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.addEventListener('click', function () {
+              state.editingUserId = null;
+              renderUsers();
+            });
+
+            btnRow.appendChild(saveBtn);
+            btnRow.appendChild(cancelBtn);
+
+            box.appendChild(grid);
+            box.appendChild(pathsWrap);
+            box.appendChild(btnRow);
+            editTd.appendChild(box);
+            editTr.appendChild(editTd);
+            el.usersBody.appendChild(editTr);
+          }
+        });
+      }
+
+      function updateInviteScopeVisibility() {
+        const isAdminRole = el.invRole.value === 'admin';
+        if (isAdminRole) {
+          el.invScope.value = 'all';
+        }
+        el.invScope.disabled = isAdminRole;
+        el.invPathsField.classList.toggle('hidden', isAdminRole || el.invScope.value === 'all');
+      }
+
+      async function loadAll() {
+        showAlert('');
+        try {
+          const res = await fetch('/api/admin', { cache: 'no-store' });
+          if (res.status === 401 || res.status === 403) {
+            window.location.replace('/login?next=/admin');
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Failed to load admin console.');
+          }
+          state.admin = data.admin;
+          state.locks = data.locks || [];
+          state.users = data.users || [];
+          state.invitations = data.invitations || [];
+
+          el.adminEmailDisplay.textContent = state.admin.email;
+          renderKpis();
+          renderLocks();
+          renderInvites();
+          renderUsers();
+        } catch (err) {
+          showAlert(err.message || 'Unable to load admin console.', 'error');
+        }
+      }
+
+      el.tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          el.tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          el.tabLocks.classList.toggle('hidden', target !== 'locks');
+          el.tabInvites.classList.toggle('hidden', target !== 'invites');
+          el.tabUsers.classList.toggle('hidden', target !== 'users');
+        });
+      });
+
+      el.refreshBtn.addEventListener('click', loadAll);
+      el.invRole.addEventListener('change', updateInviteScopeVisibility);
+      el.invScope.addEventListener('change', updateInviteScopeVisibility);
+
+      el.addLockForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        showAlert('');
+        try {
+          await adminPost({
+            action: 'add_lock',
+            path_prefix: el.newPathInput.value.trim(),
+            label: el.newLabelInput.value.trim(),
+            match_type: el.newMatchSelect.value,
+            category: el.newCategorySelect.value,
+            is_locked: el.newStateSelect.value === 'true',
+            notes: el.newNotesInput.value.trim(),
+          });
+          el.addLockForm.reset();
+          showToast('Added path rule');
+          await loadAll();
+        } catch (err) {
+          showAlert(err.message, 'error');
+        }
+      });
+
+      el.createInviteForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        showAlert('');
+
+        const checkedPaths = Array.from(el.invPathsGrid.querySelectorAll('input[type="checkbox"]:checked')).map(
+          function (cb) { return cb.value; },
+        );
+
+        el.createInviteBtn.disabled = true;
+        el.createInviteBtn.textContent = 'Generating...';
+        try {
+          const res = await adminPost({
+            action: 'create_invite',
+            email: el.invEmail.value.trim(),
+            display_name: el.invName.value.trim(),
+            role: el.invRole.value,
+            access_scope: el.invRole.value === 'admin' ? 'all' : el.invScope.value,
+            allowed_paths: el.invRole.value === 'admin' || el.invScope.value === 'all' ? [] : checkedPaths,
+            allow_password: el.invAllowPassword.checked,
+            allow_google: el.invAllowGoogle.checked,
+            expires_in_days: Number(el.invExpiry.value),
+          });
+
+          state.lastInvite = res;
+          el.createdInviteUrl.value = res.invite_url;
+          el.inviteResultBox.classList.remove('hidden');
+          el.invEmail.value = '';
+          el.invName.value = '';
+          showToast('Invitation generated');
+          await loadAll();
+        } catch (err) {
+          showAlert(err.message, 'error');
+        } finally {
+          el.createInviteBtn.disabled = false;
+          el.createInviteBtn.textContent = 'Generate One-Time Invite Link';
+        }
+      });
+
+      el.copyInviteUrlBtn.addEventListener('click', function () {
+        if (!el.createdInviteUrl.value) return;
+        navigator.clipboard.writeText(el.createdInviteUrl.value).then(function () {
+          showToast('Invitation link copied');
+        });
+      });
+
+      el.copyInviteMsgBtn.addEventListener('click', function () {
+        if (!state.lastInvite || !state.lastInvite.invite_url) return;
+        const inv = state.lastInvite.invitation || {};
+        const methods = [];
+        if (inv.allow_password) methods.push('creating an email & password');
+        if (inv.allow_google) methods.push('signing in with Google');
+        const msg =
+          'You have been invited to access OmniHub (' +
+          (inv.access_scope === 'all'
+            ? 'all protected pages'
+            : (inv.allowed_paths || []).join(', ')) +
+          ').\n\nOpen your one-time invitation link:\n' +
+          state.lastInvite.invite_url +
+          '\n\nYou can accept by ' +
+          methods.join(' or ') +
+          ' using ' +
+          (inv.email || 'your invited email address') +
+          '.';
+        navigator.clipboard.writeText(msg).then(function () {
+          showToast('Invitation message copied');
+        });
+      });
+
+      el.signOutBtn.addEventListener('click', async function () {
+        await fetch('/api/auth/session', { method: 'DELETE' });
+        window.location.replace('/login');
+      });
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

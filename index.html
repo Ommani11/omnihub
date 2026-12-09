@@ -13,8 +13,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Source Sans 3", system-ui, sans-serif; background: var(--deep); color: var(--paper); min-height: 100dvh; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 20px 80px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
-    .tag { font-family: ui-monospace, monospace; font-size: 11px; border: 1px solid color-mix(in oklab, white 15%, transparent); padding: 6px 10px; border-radius: 999px; color: var(--mist); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { font-family: ui-monospace, monospace; font-size: 11px; border: 1px solid color-mix(in oklab, white 15%, transparent); padding: 6px 10px; border-radius: 999px; color: var(--mist); text-decoration: none; background: transparent; cursor: pointer; }
+    a.tag:hover, button.tag:hover { border-color: color-mix(in oklab, var(--steel) 70%, transparent); color: var(--paper); }
+    .tag-admin { border-color: color-mix(in oklab, var(--steel) 55%, transparent); color: var(--paper); }
     .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
     h1 { font-family: Fraunces, serif; font-weight: 500; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 0.95; max-width: 12ch; margin: 12px 0 16px; }
     .lede { max-width: 42ch; color: var(--mist); }
@@ -34,7 +37,10 @@
   <div class="wrap">
     <header>
       <strong>OmniHub</strong>
-      <span class="tag">work tools · one roof</span>
+      <div class="header-right">
+        <span class="tag">work tools · one roof</span>
+        <span id="authSlot"><a class="tag" href="/login">Sign in</a></span>
+      </div>
     </header>
     <p class="kicker">Cover</p>
     <h1>Small tools. One umbrella.</h1>
@@ -78,5 +84,42 @@
     </section>
     <footer>OmniHub · Andrew Wright</footer>
   </div>
+  <script>
+    (function () {
+      const slot = document.getElementById('authSlot');
+      if (!slot) return;
+      fetch('/api/auth/session', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.authenticated || !data.user) return;
+          slot.innerHTML = '';
+          if (data.user.role === 'admin') {
+            const adminLink = document.createElement('a');
+            adminLink.className = 'tag tag-admin';
+            adminLink.href = '/admin';
+            adminLink.textContent = 'Admin';
+            slot.appendChild(adminLink);
+          } else {
+            const emailTag = document.createElement('a');
+            emailTag.className = 'tag';
+            emailTag.href = '/login';
+            emailTag.textContent = data.user.email;
+            slot.appendChild(emailTag);
+          }
+          const signOutBtn = document.createElement('button');
+          signOutBtn.type = 'button';
+          signOutBtn.className = 'tag';
+          signOutBtn.style.marginLeft = '6px';
+          signOutBtn.textContent = 'Sign out';
+          signOutBtn.addEventListener('click', function () {
+            fetch('/api/auth/session', { method: 'DELETE' }).finally(function () {
+              window.location.reload();
+            });
+          });
+          slot.appendChild(signOutBtn);
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

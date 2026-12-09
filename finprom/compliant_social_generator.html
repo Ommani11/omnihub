@@ -824,7 +824,9 @@
             </div>
             <div class="field">
               <label for="lenderName">Lender / Panel Disclosure</label>
-              <input type="text" id="lenderName" class="input" value="Authorised Finance Panel / Named Lender Ltd" />
+              <select id="lenderName" class="select">
+                <option value="Authorised Finance Panel / Named Lender Ltd">Loading providers...</option>
+              </select>
             </div>
             <div class="field">
               <label for="expiryDate">Offer Expiry Date</label>
@@ -2505,6 +2507,7 @@
       el.branchPreset.addEventListener('change', function () {
         applyBranchPreset(this.value);
       });
+      el.lenderName.addEventListener('change', updateAll);
 
       // Mode switcher & carousel controls
       el.modeTabs.forEach(function (tab) {
@@ -2641,8 +2644,61 @@
       // =========================================================================
       // INITIALISE
       // =========================================================================
+      async function loadBranchPresets() {
+        try {
+          const res = await fetch('/finprom/locations.json');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const locations = await res.json();
+          if (!Array.isArray(locations) || !locations.length) return;
+
+          el.branchPreset.innerHTML = '';
+          locations.forEach(function (loc, idx) {
+            const key = (loc.config && loc.config.locationCode) || ('loc_' + idx);
+            BRANCH_PRESETS[key] = {
+              legalEntity: 'Eastern Western Motor Group Limited',
+              tradingName: loc.name,
+              frn: '310505',
+              postalAddress: loc.address
+            };
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = loc.name;
+            el.branchPreset.appendChild(opt);
+          });
+
+          const firstKey = el.branchPreset.options[0].value;
+          el.branchPreset.value = firstKey;
+          applyBranchPreset(firstKey);
+        } catch (err) {
+          applyBranchPreset('edinburgh');
+        }
+      }
+
+      async function loadProviders() {
+        try {
+          const res = await fetch('/finprom/providers.json');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const providers = await res.json();
+          if (!Array.isArray(providers) || !providers.length) return;
+
+          el.lenderName.innerHTML = '';
+          providers.forEach(function (prov) {
+            const opt = document.createElement('option');
+            opt.value = prov.name;
+            opt.textContent = prov.name + (prov.service ? ' (' + prov.service + ')' : '');
+            el.lenderName.appendChild(opt);
+          });
+          updateAll();
+        } catch (err) {
+          el.lenderName.innerHTML = '<option value="Authorised Finance Panel / Named Lender Ltd">Authorised Finance Panel / Named Lender Ltd</option>';
+          updateAll();
+        }
+      }
+
       setDefaultExpiryDate();
       applyBranchPreset('edinburgh');
+      loadBranchPresets();
+      loadProviders();
       renderRegisterTable();
     })();
   </script>

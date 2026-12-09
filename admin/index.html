@@ -619,6 +619,13 @@
               <label>Permitted Stubs &amp; Pages for this Invite</label>
               <div id="invPathsGrid" class="check-grid"></div>
             </div>
+            <div class="field full">
+              <label for="invRedirectSelect">Redirect Page After Account Creation / Sign-In (optional)</label>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <select id="invRedirectSelect" class="select" style="flex:1; min-width:260px;"></select>
+                <input id="invRedirectCustom" class="input mono hidden" type="text" style="flex:1; min-width:260px;" placeholder="/finprom/EWMG_FB_finance_promotions_review" />
+              </div>
+            </div>
             <div class="field full" style="display:flex; flex-direction:row; justify-content:flex-end;">
               <button type="submit" id="createInviteBtn" class="btn btn-primary">Generate One-Time Invite Link</button>
             </div>
@@ -733,6 +740,8 @@
         invScope: document.getElementById('invScope'),
         invPathsField: document.getElementById('invPathsField'),
         invPathsGrid: document.getElementById('invPathsGrid'),
+        invRedirectSelect: document.getElementById('invRedirectSelect'),
+        invRedirectCustom: document.getElementById('invRedirectCustom'),
         createInviteBtn: document.getElementById('createInviteBtn'),
         inviteResultBox: document.getElementById('inviteResultBox'),
         createdInviteUrl: document.getElementById('createdInviteUrl'),
@@ -939,9 +948,92 @@
         });
       }
 
+      const KNOWN_SUBPAGES = [
+        { path: '/finprom/EWMG_FB_finance_promotions_review', label: 'FinProm — Full Review Report' },
+        { path: '/finprom/fb_finprom_wireframe', label: 'FinProm — Wireframe Demonstration' },
+        { path: '/finprom/compliant_social_generator', label: 'FinProm — Compliant Graphic Generator' },
+      ];
+
+      function populateInviteRedirects() {
+        const previous = el.invRedirectSelect.value;
+        el.invRedirectSelect.innerHTML = '';
+
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = 'Default (first permitted stub or /)';
+        el.invRedirectSelect.appendChild(defaultOpt);
+
+        const seen = new Set();
+        const addOption = function (path, label) {
+          if (!path || seen.has(path)) return;
+          seen.add(path);
+          const opt = document.createElement('option');
+          opt.value = path;
+          opt.textContent = label;
+          el.invRedirectSelect.appendChild(opt);
+        };
+
+        state.locks.forEach(function (rule) {
+          addOption(
+            rule.path_prefix,
+            rule.label + ' (' + rule.path_prefix + ')' + (rule.is_locked ? ' — Locked' : ''),
+          );
+          if (rule.path_prefix === '/finprom') {
+            KNOWN_SUBPAGES.forEach(function (sub) {
+              addOption(sub.path, sub.label + ' (' + sub.path + ')');
+            });
+          }
+        });
+
+        KNOWN_SUBPAGES.forEach(function (sub) {
+          addOption(sub.path, sub.label + ' (' + sub.path + ')');
+        });
+        addOption('/', 'OmniHub Landing Page (/)');
+        addOption('/admin', 'Admin Console (/admin)');
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = 'Custom path (enter URL path)...';
+        el.invRedirectSelect.appendChild(customOpt);
+
+        if (previous && (previous === '__custom__' || seen.has(previous))) {
+          el.invRedirectSelect.value = previous;
+        } else {
+          el.invRedirectSelect.value = '';
+        }
+        el.invRedirectCustom.classList.toggle('hidden', el.invRedirectSelect.value !== '__custom__');
+      }
+
+      function getSelectedRedirectPath() {
+        if (el.invRedirectSelect.value === '__custom__') {
+          return el.invRedirectCustom.value.trim();
+        }
+        return el.invRedirectSelect.value.trim();
+      }
+
+      function syncStubCheckboxForRedirect() {
+        const target = getSelectedRedirectPath();
+        if (!target || el.invRole.value === 'admin' || el.invScope.value !== 'specific') return;
+        const normalized = target.split('?')[0].split('#')[0];
+        const checkboxes = Array.from(el.invPathsGrid.querySelectorAll('input[type="checkbox"]'));
+        checkboxes.forEach(function (cb) {
+          const prefix = cb.value;
+          if (!prefix) return;
+          const rule = state.locks.find(function (l) { return l.path_prefix === prefix; });
+          const isMatch = rule && rule.match_type === 'exact'
+            ? normalized === prefix
+            : normalized === prefix || (prefix !== '/' && normalized.startsWith(prefix + '/'));
+          if (isMatch) {
+            cb.checked = true;
+          }
+        });
+      }
+
       function renderInvites() {
         renderPathCheckboxes(el.invPathsGrid, [], true);
+        populateInviteRedirects();
         updateInviteScopeVisibility();
+        syncStubCheckboxForRedirect();
 
         el.invitesBody.innerHTML = '';
         if (!state.invitations.length) {
@@ -980,6 +1072,13 @@
                   ? inv.allowed_paths.join(', ')
                   : 'None');
           accessTd.appendChild(scopeText);
+          if (inv.redirect_path) {
+            const redirectLine = document.createElement('div');
+            redirectLine.className = 'muted-note mono';
+            redirectLine.style.marginTop = '4px';
+            redirectLine.textContent = 'Lands on: ' + inv.redirect_path;
+            accessTd.appendChild(redirectLine);
+          }
 
           const methodsTd = document.createElement('td');
           const methods = [];
@@ -1339,8 +1438,23 @@
       });
 
       el.refreshBtn.addEventListener('click', loadAll);
-      el.invRole.addEventListener('change', updateInviteScopeVisibility);
-      el.invScope.addEventListener('change', updateInviteScopeVisibility);
+      el.invRole.addEventListener('change', function () {
+        updateInviteScopeVisibility();
+        syncStubCheckboxForRedirect();
+      });
+      el.invScope.addEventListener('change', function () {
+        updateInviteScopeVisibility();
+        syncStubCheckboxForRedirect();
+      });
+      el.invRedirectSelect.addEventListener('change', function () {
+        const isCustom = el.invRedirectSelect.value === '__custom__';
+        el.invRedirectCustom.classList.toggle('hidden', !isCustom);
+        if (isCustom) {
+          el.invRedirectCustom.focus();
+        }
+        syncStubCheckboxForRedirect();
+      });
+      el.invRedirectCustom.addEventListener('input', syncStubCheckboxForRedirect);
 
       el.addLockForm.addEventListener('submit', async function (e) {
         e.preventDefault();
@@ -1367,6 +1481,13 @@
         e.preventDefault();
         showAlert('');
 
+        const redirectPath = getSelectedRedirectPath();
+        if (el.invRedirectSelect.value === '__custom__' && !redirectPath) {
+          showAlert('Enter a custom redirect path starting with /, or choose Default.', 'error');
+          el.invRedirectCustom.focus();
+          return;
+        }
+
         const checkedPaths = Array.from(el.invPathsGrid.querySelectorAll('input[type="checkbox"]:checked')).map(
           function (cb) { return cb.value; },
         );
@@ -1384,6 +1505,7 @@
             allow_password: el.invAllowPassword.checked,
             allow_google: el.invAllowGoogle.checked,
             expires_in_days: Number(el.invExpiry.value),
+            redirect_path: redirectPath,
           });
 
           state.lastInvite = res;
@@ -1391,6 +1513,9 @@
           el.inviteResultBox.classList.remove('hidden');
           el.invEmail.value = '';
           el.invName.value = '';
+          el.invRedirectSelect.value = '';
+          el.invRedirectCustom.value = '';
+          el.invRedirectCustom.classList.add('hidden');
           showToast('Invitation generated');
           await loadAll();
         } catch (err) {
@@ -1425,7 +1550,8 @@
           methods.join(' or ') +
           ' using ' +
           (inv.email || 'your invited email address') +
-          '.';
+          '.' +
+          (inv.redirect_path ? '\n\nOnce signed in, you will be redirected to: ' + inv.redirect_path : '');
         navigator.clipboard.writeText(msg).then(function () {
           showToast('Invitation message copied');
         });

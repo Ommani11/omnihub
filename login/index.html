@@ -590,6 +590,7 @@
       let supabaseClient = null;
       let activeInviteToken = '';
       let activeNextPath = '';
+      let activeInviteRedirect = '';
 
       function showAlert(msg, type) {
         if (!msg) {
@@ -820,7 +821,7 @@
               window.history.replaceState({}, document.title, '/login' + (activeInviteToken && !sync.ok ? '?invite=' + encodeURIComponent(activeInviteToken) : ''));
 
               if (sync.ok && sync.data?.user) {
-                window.location.replace(destinationForUser(sync.data.user, activeNextPath));
+                window.location.replace(destinationForUser(sync.data.user, sync.data.redirect_path || activeNextPath));
                 return;
               }
 
@@ -878,6 +879,7 @@
           el.inviteEmailInput.value = invData.email;
           if (invData.display_name) el.inviteNameInput.value = invData.display_name;
 
+          activeInviteRedirect = sanitizeNext(invData.redirect_path || '');
           el.inviteAccessChips.innerHTML = '';
           renderChip(el.inviteAccessChips, invData.role === 'admin' ? 'Admin' : 'Member');
           if (invData.access_scope === 'all') {
@@ -886,6 +888,9 @@
             invData.allowed_paths.forEach(function (p) {
               renderChip(el.inviteAccessChips, p);
             });
+          }
+          if (activeInviteRedirect) {
+            renderChip(el.inviteAccessChips, 'Lands on: ' + activeInviteRedirect);
           }
 
           if (invData.expires_at) {
@@ -898,7 +903,7 @@
           el.inviteDivider.classList.toggle('hidden', !(invData.allow_google && invData.allow_password));
 
           el.inviteGoogleBtn.onclick = function () {
-            startGoogleOAuth(invData.email, activeInviteToken, activeNextPath);
+            startGoogleOAuth(invData.email, activeInviteToken, activeInviteRedirect || activeNextPath);
           };
 
           el.useExistingPasswordBtn.onclick = function () {
@@ -929,7 +934,7 @@
 
       el.googleSignInBtn.addEventListener('click', function () {
         showAlert('');
-        startGoogleOAuth('', activeInviteToken, activeNextPath);
+        startGoogleOAuth('', activeInviteToken, activeInviteRedirect || activeNextPath);
       });
 
       el.passwordLoginForm.addEventListener('submit', async function (e) {
@@ -955,7 +960,9 @@
             showAlert(data.error || 'Invalid email or password.', 'error');
             return;
           }
-          window.location.replace(destinationForUser(data.user, activeNextPath));
+          window.location.replace(
+            destinationForUser(data.user, data.redirect_path || activeInviteRedirect || activeNextPath),
+          );
         } catch (err) {
           showAlert('Network error while signing in. Please try again.', 'error');
         } finally {
@@ -1007,13 +1014,16 @@
           }
 
           if (data.requiresSignIn) {
+            activeInviteRedirect = sanitizeNext(data.redirect_path || '') || activeInviteRedirect;
             showAlert(data.message || 'Account created. Please sign in.', 'success');
             el.loginEmail.value = data.email || el.inviteEmailInput.value;
             showOnlyPanel(el.signInPanel);
             return;
           }
 
-          window.location.replace(destinationForUser(data.user, activeNextPath));
+          window.location.replace(
+            destinationForUser(data.user, data.redirect_path || activeInviteRedirect || activeNextPath),
+          );
         } catch (err) {
           showAlert('Network error while registering. Please try again.', 'error');
         } finally {

@@ -90,6 +90,7 @@ export async function POST(request) {
       return jsonResponse({ ok: false, error: 'Invalid or expired sign-in token.' }, 401);
     }
 
+    let claimedRedirectPath = null;
     if (inviteToken) {
       const claim = await claimInviteWithSession(accessToken, inviteToken, 'google');
       if (!claim.ok) {
@@ -102,6 +103,7 @@ export async function POST(request) {
           claim.status || 403,
         );
       }
+      claimedRedirectPath = claim.data?.redirect_path || null;
     }
 
     let omnihubUser;
@@ -138,7 +140,7 @@ export async function POST(request) {
 
     const cookies = buildSessionCookies(accessToken, refreshToken, isHttps);
     return jsonResponse(
-      { ok: true, user: omnihubUser },
+      { ok: true, user: omnihubUser, redirect_path: claimedRedirectPath },
       200,
       appendCookiesToHeaders(cookies),
     );
@@ -172,6 +174,7 @@ export async function POST(request) {
     );
   }
 
+  let claimedRedirectPath = null;
   if (inviteToken) {
     const claim = await claimInviteWithSession(signInData.access_token, inviteToken, 'password');
     if (!claim.ok) {
@@ -184,6 +187,7 @@ export async function POST(request) {
         claim.status || 403,
       );
     }
+    claimedRedirectPath = claim.data?.redirect_path || null;
   }
 
   let omnihubUser;
@@ -224,7 +228,7 @@ export async function POST(request) {
     isHttps,
   );
   return jsonResponse(
-    { ok: true, user: omnihubUser },
+    { ok: true, user: omnihubUser, redirect_path: claimedRedirectPath },
     200,
     appendCookiesToHeaders(cookies),
   );

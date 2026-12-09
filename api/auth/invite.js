@@ -86,6 +86,7 @@ export async function POST(request) {
         ok: true,
         requiresSignIn: true,
         email: regData.email,
+        redirect_path: regData.redirect_path || null,
         message: 'Account created. Please sign in with your new email and password.',
       },
       200,
@@ -102,7 +103,7 @@ export async function POST(request) {
     isHttps,
   );
   return jsonResponse(
-    { ok: true, user: omnihubUser },
+    { ok: true, user: omnihubUser, redirect_path: regData.redirect_path || null },
     200,
     { 'Set-Cookie': cookies },
   );

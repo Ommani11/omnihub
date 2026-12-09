@@ -6,6 +6,7 @@ import {
   jsonResponse,
   normalizeRulePrefix,
   resolveSessionFromRequest,
+  sanitizeNextPath,
   SUPABASE_PUBLISHABLE_KEY,
   SUPABASE_URL,
 } from '../lib/auth.js';
@@ -89,7 +90,7 @@ export async function GET(request) {
     ),
     pgRest(
       session.accessToken,
-      'omnihub_invitations?select=id,token,email,display_name,role,access_scope,allowed_paths,allow_google,allow_password,expires_at,accepted_at,revoked_at,created_at&order=created_at.desc',
+      'omnihub_invitations?select=id,token,email,display_name,role,access_scope,allowed_paths,redirect_path,allow_google,allow_password,expires_at,accepted_at,revoked_at,created_at&order=created_at.desc',
     ),
   ]);
 
@@ -281,6 +282,22 @@ export async function POST(request) {
         ? Math.floor(expiresDaysRaw)
         : 7;
 
+    const rawRedirect = typeof body?.redirect_path === 'string' ? body.redirect_path.trim() : '';
+    let redirectPath = null;
+    if (rawRedirect) {
+      redirectPath = rawRedirect.length <= 250 ? sanitizeNextPath(rawRedirect) : null;
+      if (!redirectPath) {
+        return jsonResponse(
+          {
+            ok: false,
+            error: 'Redirect page must be a valid OmniHub path starting with / (and not /login).',
+          },
+          400,
+          cookieHeaders,
+        );
+      }
+    }
+
     if (!EMAIL_RE.test(email)) {
       return jsonResponse({ ok: false, error: 'Please enter a valid email address.' }, 400, cookieHeaders);
     }
@@ -312,6 +329,7 @@ export async function POST(request) {
         role,
         access_scope: accessScope,
         allowed_paths: allowedPaths,
+        redirect_path: redirectPath,
         allow_google: allowGoogle,
         allow_password: allowPassword,
         expires_at: expiresAt,

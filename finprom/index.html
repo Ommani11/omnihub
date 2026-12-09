@@ -542,6 +542,31 @@
       justify-content: space-between;
     }
 
+
+    .row-link {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(20, 54, 101, 0.35);
+      text-underline-offset: 2px;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .row-link:hover {
+      background: var(--navy-light);
+      text-decoration-color: var(--navy);
+    }
+
+    .verdict-banner .row-link {
+      color: inherit;
+      text-decoration-color: currentColor;
+    }
+
+    .verdict-banner .row-link:hover {
+      background: rgba(185, 28, 28, 0.12);
+    }
+
     /* STRICT SINGLE-PAGE A4 PRINT LAYOUT */
     @page {
       size: A4 portrait;
@@ -726,7 +751,7 @@
     <!-- EXECUTIVE VERDICT -->
     <section class="verdict-banner" aria-label="Executive Verdict">
       <div>
-        <div class="verdict-title">Only 1 of 290 assessed posts (0.3%) passes all three compliance levels (Honda row 846, HP).</div>
+        <div class="verdict-title">Only 1 of 290 assessed posts (0.3%) passes all three compliance levels (Honda <a class="row-link" data-row="846" href="https://www.facebook.com/westernhonda/posts/pfbid02YCjCRDCqKZdNPFBN7UsiohKvs6YhxiugSPLT6N6LsE7sSiSFws7gZCWZXP12SfPel" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 846)">row 846</a>, HP).</div>
         <div class="verdict-copy">
           <strong>88% of failures stem from template design (46%) or mixed template/branch issues (42%)</strong>, not isolated poster errors. Fixing shared templates and replacing caption-led finance posts with a compliance-locked workflow resolves the Group's systemic exposure.
         </div>
@@ -766,7 +791,7 @@
           <span class="rag-pill rag-red">ALL THREE</span>
         </div>
         <div class="metric-label">Pass L1, L2 &amp; L3</div>
-        <div class="metric-detail">Row 846 only (Honda HP)</div>
+        <div class="metric-detail"><a class="row-link" data-row="846" href="https://www.facebook.com/westernhonda/posts/pfbid02YCjCRDCqKZdNPFBN7UsiohKvs6YhxiugSPLT6N6LsE7sSiSFws7gZCWZXP12SfPel" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 846)">Row 846</a> only (Honda HP)</div>
       </div>
     </section>
 
@@ -785,7 +810,7 @@
               <span class="rag-pill rag-red">HIGH / HIGH</span>
             </div>
             <p class="finding-copy">
-              55 posts fail outside rounding tolerance, including <strong>7 urgent errors (&pound;6k&ndash;&pound;100k conflicts or charge for credit mislabelled as amount of credit)</strong> across CDW (row 548), MB Vans (1122, 1119), VW Cars (1675, 1619), and BMW (117, 79). Toyota accounts for 19 of the 55 figure errors.
+              55 posts fail outside rounding tolerance, including <strong>7 urgent errors (&pound;6k&ndash;&pound;100k conflicts or charge for credit mislabelled as amount of credit)</strong> across CDW (<a class="row-link" data-row="548" href="https://www.facebook.com/cardealwarehouse/posts/pfbid0299T4YJqRbbnajU2UfUJcgLdxAbWroKMpRUE7ECD7PAzSWuhb4u4pgEoQdkh3RVEkl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 548)">row 548</a>), MB Vans (<a class="row-link" data-row="1122" href="https://www.facebook.com/westernmbvans/posts/pfbid02TnJWA7SufnESyh1Mo7883pWwPsqAoaqAV2karkJXHnPBdN8PDtpvzyKjbAcEAqN1l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1122)">1122</a>, <a class="row-link" data-row="1119" href="https://www.facebook.com/westernmbvans/posts/pfbid0PufAdgVmHVAJWS4nHmrehQWGTjYMGyQBEr5mELvwbKmzgCgqcn46NjKRrfJWVtqRl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1119)">1119</a>), VW Cars (<a class="row-link" data-row="1675" href="https://www.facebook.com/westernvolkswagen/posts/pfbid0282UDmimXDZeRUFvGELSbvD3ftidicCYE9EXXcWQbFyM6x1JnXC7r18NyE4zAWsSjl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1675)">1675</a>, <a class="row-link" data-row="1619" href="https://www.facebook.com/westernvolkswagen/posts/pfbid023BahCTbBT8kjRbvxD2giXLpmXuz3RAa5YF7SU2V87J75u8emWTL7fMf39PULvN48l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1619)">1619</a>), and BMW (<a class="row-link" data-row="117" href="https://www.facebook.com/easternbmw/posts/pfbid02bzgCWuxjNohX1mZy1D5WdjUWquMu1mvtr6uKZ6mYQXPzgUF9Nu4WmrydfVEwkZK9l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 117)">117</a>, <a class="row-link" data-row="79" href="https://www.facebook.com/easternbmw/posts/pfbid0ABQbAo5rhkC8AwxWhmtSpDWXKbDfJpHwcfK5fBFbwSsqCKjtFtmSbxgTyaVMhn45l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 79)">79</a>). Toyota accounts for 19 of the 55 figure errors.
             </p>
           </div>
 
@@ -828,7 +853,7 @@
               <span class="rag-pill rag-red">IMMEDIATE</span>
             </div>
             <ol class="action-list">
-              <li><strong>Correct or take down</strong> the 7 critical figure-error posts immediately: rows <strong>548, 1122, 1119, 1675, 1619, 117 &amp; 79</strong>.</li>
+              <li><strong>Correct or take down</strong> the 7 critical figure-error posts immediately: rows <strong><a class="row-link" data-row="548" href="https://www.facebook.com/cardealwarehouse/posts/pfbid0299T4YJqRbbnajU2UfUJcgLdxAbWroKMpRUE7ECD7PAzSWuhb4u4pgEoQdkh3RVEkl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 548)">548</a>, <a class="row-link" data-row="1122" href="https://www.facebook.com/westernmbvans/posts/pfbid02TnJWA7SufnESyh1Mo7883pWwPsqAoaqAV2karkJXHnPBdN8PDtpvzyKjbAcEAqN1l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1122)">1122</a>, <a class="row-link" data-row="1119" href="https://www.facebook.com/westernmbvans/posts/pfbid0PufAdgVmHVAJWS4nHmrehQWGTjYMGyQBEr5mELvwbKmzgCgqcn46NjKRrfJWVtqRl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1119)">1119</a>, <a class="row-link" data-row="1675" href="https://www.facebook.com/westernvolkswagen/posts/pfbid0282UDmimXDZeRUFvGELSbvD3ftidicCYE9EXXcWQbFyM6x1JnXC7r18NyE4zAWsSjl" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1675)">1675</a>, <a class="row-link" data-row="1619" href="https://www.facebook.com/westernvolkswagen/posts/pfbid023BahCTbBT8kjRbvxD2giXLpmXuz3RAa5YF7SU2V87J75u8emWTL7fMf39PULvN48l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 1619)">1619</a>, <a class="row-link" data-row="117" href="https://www.facebook.com/easternbmw/posts/pfbid02bzgCWuxjNohX1mZy1D5WdjUWquMu1mvtr6uKZ6mYQXPzgUF9Nu4WmrydfVEwkZK9l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 117)">117</a> &amp; <a class="row-link" data-row="79" href="https://www.facebook.com/easternbmw/posts/pfbid0ABQbAo5rhkC8AwxWhmtSpDWXKbDfJpHwcfK5fBFbwSsqCKjtFtmSbxgTyaVMhn45l" target="_blank" rel="noopener noreferrer" title="Open Facebook post (Row 79)">79</a></strong>.</li>
               <li><strong>Suspend/rebuild the Volkswagen Vans template</strong> immediately and remediate the remaining 48 figure-error posts (prioritising Toyota 19, BMW 8, CDW 6).</li>
               <li><strong>Mandate one locked Group footer</strong> across all 13 brands: <em>Eastern Western Motor Group Ltd</em>, credit-broker statement, <em>subject to status</em>, and <em>UK residents aged 18+</em>.</li>
             </ol>

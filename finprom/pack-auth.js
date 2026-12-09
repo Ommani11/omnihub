@@ -43,4 +43,30 @@
       container.appendChild(signOutBtn);
     })
     .catch(function () {});
+
+  const rowLinks = document.querySelectorAll('a.row-link[data-row]');
+  if (rowLinks.length > 0) {
+    fetch('/finprom/post_links.json')
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (entries) {
+        if (!Array.isArray(entries)) return;
+        const byRow = new Map();
+        for (let i = 0; i < entries.length; i += 1) {
+          const item = entries[i];
+          if (item && item.row && item.link) {
+            byRow.set(String(item.row), item.link);
+          }
+        }
+        rowLinks.forEach(function (anchor) {
+          const rowId = anchor.getAttribute('data-row');
+          const link = rowId ? byRow.get(rowId) : null;
+          if (link) {
+            anchor.href = link;
+          }
+        });
+      })
+      .catch(function () {});
+  }
 })();

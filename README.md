@@ -41,6 +41,7 @@ The `/personal` directory is a private stub for occasional personal pages. It is
   2. **Full Compliance Review Report (`/finprom/EWMG_FB_finance_promotions_review`, optional deep-dive)**: Full 13-brand data review, figure error schedule, inferred templates, prominence analysis, and scoring decisions.
   3. **Facebook Finance Post Wireframes (`/finprom/fb_finprom_wireframe`)**: Interactive comparison deck showing why caption-based finance posts fail Facebook mobile truncation versus graphic-led layouts.
   4. **Compliant 4:5 Social Finance Graphic Generator (`/finprom/compliant_social_generator`)**: Proposed solution with deterministic PCP parser, £99 admin fee reconciliation, locked 1080×1350 Canvas renderers, companion captions, and FG24/1 audit register.
+  - Row references in both reports link directly to the underlying Facebook posts via [`/finprom/post_links.json`](./finprom/post_links.json) (`Row | Link`).
 
 ## Access Control & Admin
 

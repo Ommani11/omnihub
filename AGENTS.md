@@ -4,7 +4,7 @@ This file provides standing instructions and shared context for AI agents and pl
 
 ## Project Overview
 
-OmniHub is a static umbrella site that hosts a collection of small, self-contained work tools. It is a pure static site (HTML/CSS/JS) with no backend, build step, or framework.
+OmniHub is an umbrella site that hosts a collection of small, self-contained work tools. All tool pages remain static HTML/CSS/JS served directly from their top-level directories with no frontend build step or framework, paired with lightweight server-side access control (`proxy.js` Routing Middleware, `lib/auth.js`, and 3 Node.js functions under `api/`) backed by Supabase (`VRSNT` project, isolated `omnihub_*` tables).
 
 - **Repository**: `Ommani11/omnihub` (GitHub)
 - **Live site**: https://omnihub-rust.vercel.app
@@ -48,7 +48,9 @@ Do not remove or weaken these protections. Do not add sitemap references or publ
 | Path | Purpose | Linked on umbrella? |
 |------|---------|---------------------|
 | `/` (`index.html`) | Umbrella landing page with tool cards | — |
-| `/sddms`, `/ewldochub`, `/filecheck`, `/vulnerablecustomer`, `/financereflectionguide`, `/aah`, `/gcm` | Individual tools | Yes (unless explicitly excluded) |
+| `/sddms`, `/ewldochub`, `/filecheck`, `/vulnerablecustomer`, `/financereflectionguide`, `/auditsupport`, `/aah`, `/gcm` | Individual tools | Yes (unless explicitly excluded) |
+| `/finprom` | Locked Financial Promotions Report Pack | **No** (unlinked) |
+| `/login`, `/admin` | Auth gateway & admin lock/invite console | Header pill only (`/login`, `/admin` shown to admins) |
 | `/personal` | Private personal pages | **Never** |
 | External links | Some cards point to other Vercel apps | Yes (external) |
 
@@ -103,13 +105,13 @@ git config user.email "64896106+Ommani11@users.noreply.github.com"
 ## Standing Instructions for Agents
 
 - **Do not add umbrella links** unless the user explicitly requests a tile/card on the root page.
-- **Never link `/personal`** from the umbrella.
+- **Never link `/personal` or `/finprom`** from the umbrella.
 - **Always use absolute asset paths** (`/slug/...`) inside tool directories.
 - Preserve or strengthen privacy headers and `robots.txt`. Do not weaken them.
 - Prefer small, focused commits.
 - When uploading multi-file tools, place them in their own directory and do not modify the root `index.html` unless asked.
 - Match existing card markup and colour tokens when editing the umbrella.
-- The site is static only. Do not introduce build tools, package.json, or server-side code unless the user explicitly requests a change in architecture.
+- Do not introduce frontend build steps or frameworks (`package.json` intentionally contains only `@vercel/functions` for `proxy.js` and has no `build` script). Keep `api/` small and put shared server helpers in `lib/`.
 - External tool cards should use `target="_blank" rel="noopener noreferrer"`.
 
 ## File Formats & Expectations
@@ -126,7 +128,10 @@ git config user.email "64896106+Ommani11@users.noreply.github.com"
 - `/filecheck` — File Check work aid
 - `/vulnerablecustomer` — Vulnerable Customer explainer
 - `/financereflectionguide` — Finance Reflection Guide
+- `/auditsupport` — Audit Support debrief & quiz tool
 - `/aah` — Compliance Desk (client-side audit tool)
+- `/finprom` — Account-locked Financial Promotions Report Pack (unlinked)
+- `/login` & `/admin` — Supabase Auth gateway & Admin Lock/Invite Console
 - External: Automotive Finance Foundation
 - `/personal` — private (unlinked) personal pages
 

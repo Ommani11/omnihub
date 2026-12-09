@@ -649,7 +649,7 @@
     .finprom-nav {
       background-color: var(--navy-dark);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 6px 20px;
+      padding: 7px 20px;
       font-size: 12px;
     }
 
@@ -659,13 +659,21 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .finprom-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
     }
 
     .finprom-nav a {
       color: #cbd5e1;
       text-decoration: none;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 5px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -685,17 +693,116 @@
       color: rgba(255, 255, 255, 0.28);
       user-select: none;
     }
+
+    .finprom-nav-account {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .finprom-nav-email {
+      color: #dbeafe;
+      font-size: 11.5px;
+    }
+
+    .finprom-nav-acct-link,
+    .finprom-nav-signout {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .finprom-nav-acct-link:hover,
+    .finprom-nav-signout:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .finprom-nav-admin {
+      background: rgba(74, 127, 181, 0.35);
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+
+    .pack-step-footer-wrap {
+      max-width: 1440px;
+      margin: 0 auto 28px;
+      padding: 0 20px;
+    }
+
+    .pack-step-footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .pack-step-footer h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .pack-step-footer p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pack-step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pack-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+    }
+
+    .pack-btn:hover {
+      background: var(--navy-light);
+      border-color: var(--navy);
+    }
   </style>
 </head>
 <body>
 
   <!-- FINPROM NAVIGATION -->
-  <nav class="finprom-nav" aria-label="Financial Promotions navigation">
+  <nav class="finprom-nav" aria-label="Financial Promotions Report Pack navigation">
     <div class="finprom-nav-inner">
-      <a href="/finprom">&larr; FinProm Index</a>
-      <span class="finprom-nav-sep" aria-hidden="true">|</span>
-      <a href="/finprom/compliant_social_generator" class="active" aria-current="page">4:5 Graphic Generator</a>
-      <a href="/finprom/fb_finprom_wireframe">Compliance Wireframes</a>
+      <div class="finprom-nav-links">
+        <a href="/finprom">1. One-Page Summary</a>
+        <span class="finprom-nav-sep" aria-hidden="true">&middot;</span>
+        <a href="/finprom/EWMG_FB_finance_promotions_review">Full Report (Optional)</a>
+        <span class="finprom-nav-sep" aria-hidden="true">&rarr;</span>
+        <a href="/finprom/fb_finprom_wireframe">2. Wireframe Demo</a>
+        <span class="finprom-nav-sep" aria-hidden="true">&rarr;</span>
+        <a href="/finprom/compliant_social_generator" class="active" aria-current="page">3. Graphic Generator (Solution)</a>
+      </div>
+      <div class="finprom-nav-account" id="finpromAccountNav"></div>
     </div>
   </nav>
 
@@ -708,7 +815,7 @@
           Hybrid Serverless Prototype: Deterministic CONC 3 Parser, Locked 1080x1350 Prominence Renderer &amp; FG24/1 Off-Platform Audit Register
         </p>
       </div>
-      <span class="header-badge">FCA CONC 3 / FG24/1 / PRIN 2A.5</span>
+      <span class="header-badge">REPORT PACK &middot; STEP 3 OF 3 &middot; FCA CONC 3 / FG24/1 / PRIN 2A.5</span>
     </div>
   </header>
 
@@ -1012,6 +1119,20 @@
 
     </div>
   </main>
+
+  <div class="pack-step-footer-wrap">
+    <section class="pack-step-footer" aria-label="Report Pack step navigation">
+      <div>
+        <h3>Report Pack · Step 3 of 3 (Proposed Solution)</h3>
+        <p>Return to the executive summary, open the optional full 290-post report, or revisit the Facebook compliance wireframes.</p>
+      </div>
+      <div class="pack-step-actions">
+        <a class="pack-btn" href="/finprom/fb_finprom_wireframe">&larr; 2. Wireframe Demonstration</a>
+        <a class="pack-btn" href="/finprom/EWMG_FB_finance_promotions_review">Full Report (Optional)</a>
+        <a class="pack-btn" href="/finprom">&#8634; Back to 1. One-Page Summary</a>
+      </div>
+    </section>
+  </div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -2702,5 +2823,6 @@
       renderRegisterTable();
     })();
   </script>
+  <script src="/finprom/pack-auth.js" defer></script>
 </body>
 </html>

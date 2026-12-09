@@ -81,6 +81,16 @@ export default async function proxy(request) {
     return new Response('Not Found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }
 
+  // Forward OAuth callbacks landing on bare origin / directly to /login
+  if (
+    (normPath === '/' || normPath === '/index' || normPath === '/index.html') &&
+    (url.searchParams.has('code') ||
+      url.searchParams.has('error_description') ||
+      url.searchParams.has('error'))
+  ) {
+    return redirectResponse(`/login${url.search}`);
+  }
+
   // Always allow public auth & static crawler/meta routes
   if (
     normPath === '/' ||

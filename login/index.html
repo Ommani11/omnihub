@@ -666,7 +666,7 @@
         const { error } = await supabaseClient.auth.signInWithOAuth({
           provider: 'google',
           options: {
-            redirectTo: window.location.origin + '/login',
+            redirectTo: window.location.origin,
             queryParams: queryParams,
           },
         });
@@ -734,7 +734,12 @@
         const queryInvite = (url.searchParams.get('invite') || '').trim();
         const errorParam = url.searchParams.get('error') || '';
         const deniedPath = url.searchParams.get('path') || '';
-        const oauthErrorDesc = url.searchParams.get('error_description') || '';
+        const authCode = url.searchParams.get('code') || '';
+        const hasCode = Boolean(authCode);
+        const omnihubErrors = new Set(['not_authorised', 'admin_required', 'no_access']);
+        const oauthErrorDesc =
+          url.searchParams.get('error_description') ||
+          (!omnihubErrors.has(errorParam) ? errorParam : '');
 
         let pendingState = { next: '', invite: '' };
         try {
@@ -765,7 +770,7 @@
             {
               auth: {
                 flowType: 'pkce',
-                detectSessionInUrl: true,
+                detectSessionInUrl: !hasCode,
                 persistSession: true,
               },
             },
@@ -774,7 +779,7 @@
 
         // Complete OAuth callback if returning from Google
         const hasOAuthCallback =
-          url.searchParams.has('code') ||
+          hasCode ||
           window.location.hash.includes('access_token=') ||
           Boolean(oauthErrorDesc);
 
@@ -792,7 +797,17 @@
             window.history.replaceState({}, document.title, '/login' + (activeInviteToken ? '?invite=' + encodeURIComponent(activeInviteToken) : ''));
             showAlert(oauthErrorDesc, 'error');
           } else {
-            const { data: sdkData, error: sdkErr } = await supabaseClient.auth.getSession();
+            let sdkData = null;
+            let sdkErr = null;
+            if (hasCode) {
+              const exchanged = await supabaseClient.auth.exchangeCodeForSession(authCode);
+              sdkData = exchanged.data;
+              sdkErr = exchanged.error;
+            } else {
+              const resSession = await supabaseClient.auth.getSession();
+              sdkData = resSession.data;
+              sdkErr = resSession.error;
+            }
             if (sdkErr || !sdkData?.session?.access_token) {
               window.history.replaceState({}, document.title, '/login');
               showAlert(sdkErr?.message || 'Google sign-in did not return an active session. Please try again.', 'error');

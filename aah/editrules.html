@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Rules — Compliance Desk</title>
+  <meta name="robots" content="noindex, nofollow, noai" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #143665;
+      --deep: #0e274a;
+      --steel: #4a7fb5;
+      --mist: #d7e2ee;
+      --paper: #f3f0e8;
+      --pass: #166534;
+      --warn: #b45309;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: var(--deep);
+      color: var(--paper);
+      min-height: 100dvh;
+    }
+    .header {
+      background: var(--navy);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid color-mix(in oklab, white 12%, transparent);
+    }
+    .header h1 {
+      font-family: Fraunces, serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+    }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in oklab, white 15%, transparent);
+      background: var(--steel);
+      color: white;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover, .btn:hover { background: #3a6a9a; }
+    button.secondary { background: transparent; color: var(--mist); }
+    button.danger { background: var(--danger); border-color: var(--danger); }
+    button.success { background: var(--pass); }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100dvh - 70px);
+    }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: color-mix(in oklab, var(--navy) 80%, black);
+      border-right: 1px solid color-mix(in oklab, white 10%, transparent);
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 12px;
+    }
+    .doc-list, .rec-list { display: flex; flex-direction: column; gap: 4px; }
+    .doc-item, .rec-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .doc-item:hover, .rec-item:hover { background: color-mix(in oklab, white 6%, transparent); }
+    .doc-item.active, .rec-item.active {
+      background: var(--navy);
+      border-color: var(--steel);
+    }
+    .doc-item .short { font-weight: 600; color: var(--steel); font-size: 0.8rem; }
+    .main { padding: 24px; overflow-y: auto; }
+    .panel {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid color-mix(in oklab, white 10%, transparent);
+    }
+    .panel h2 { font-family: Fraunces, serif; font-weight: 500; margin-bottom: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-bottom: 4px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in oklab, white 15%, transparent);
+      background: var(--deep);
+      color: var(--paper);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 60px; resize: vertical; }
+    .check-row, .rec-row {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      background: color-mix(in oklab, var(--deep) 60%, transparent);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid color-mix(in oklab, white 8%, transparent);
+    }
+    .check-row { grid-template-columns: 1fr auto auto; align-items: start; }
+    .rec-row { grid-template-columns: 1fr 1fr 2fr auto auto; }
+    @media (max-width: 700px) {
+      .check-row, .rec-row { grid-template-columns: 1fr; }
+    }
+    .required-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .status-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--navy);
+      padding: 10px 24px;
+      border-top: 1px solid color-mix(in oklab, white 10%, transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--mist);
+    }
+    .warning {
+      background: color-mix(in oklab, var(--warn) 20%, var(--navy));
+      border: 1px solid var(--warn);
+      color: #fcd34d;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 8px 16px; border-radius: 8px; cursor: pointer; background: transparent; border: 1px solid transparent; color: var(--mist); }
+    .tab.active { background: var(--navy); border-color: var(--steel); color: white; }
+    .empty { color: var(--mist); font-style: italic; padding: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>Edit Rules</h1>
+    <div class="header-actions">
+      <button class="secondary" id="btn-reload">Reload from server</button>
+      <button class="secondary" id="btn-reset-draft">Discard draft</button>
+      <button class="success" id="btn-download">Download documents.json</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tabs">
+        <div class="tab active" data-tab="docs">Documents</div>
+        <div class="tab" data-tab="recs">Reconciliations</div>
+      </div>
+      <div id="doc-list" class="doc-list"></div>
+      <div id="rec-list" class="rec-list" hidden></div>
+      <div style="margin-top: 16px;">
+        <button id="btn-add-rec" class="secondary" style="width:100%;" hidden>+ Add Reconciliation</button>
+      </div>
+    </aside>
+    <main class="main" id="editor-main">
+      <div class="empty">Select a document or reconciliation to edit.</div>
+    </main>
+  </div>
+
+  <div class="status-bar">
+    <span id="status-text">Loading rules...</span>
+    <span id="draft-indicator"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'editrules_draft_v1';
+    let rulesData = null;
+    let currentTab = 'docs';
+    let selectedDocId = null;
+    let selectedRecIndex = null;
+    let warnings = [];
+
+    async function loadRules() {
+      try {
+        const res = await fetch('/aah/documents.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed to fetch');
+        const fresh = await res.json();
+        const draft = localStorage.getItem(STORAGE_KEY);
+        if (draft) {
+          try {
+            const parsed = JSON.parse(draft);
+            if (confirm('A local draft exists. Load the draft instead of the server version?')) {
+              rulesData = parsed;
+              updateStatus('Loaded local draft');
+            } else {
+              rulesData = fresh;
+              updateStatus('Loaded from server (draft ignored)');
+            }
+          } catch {
+            rulesData = fresh;
+            updateStatus('Loaded from server');
+          }
+        } else {
+          rulesData = fresh;
+          updateStatus('Loaded from server');
+        }
+        renderSidebar();
+        validateSchema();
+      } catch (err) {
+        document.getElementById('editor-main').innerHTML = '<div class="warning">Could not load /aah/documents.json. Check the path and try Reload.</div>';
+        updateStatus('Load failed');
+      }
+    }
+
+    function saveDraft() {
+      if (!rulesData) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rulesData));
+      document.getElementById('draft-indicator').textContent = 'Draft saved';
+      setTimeout(() => { document.getElementById('draft-indicator').textContent = ''; }, 1500);
+    }
+
+    function updateStatus(msg) {
+      document.getElementById('status-text').textContent = msg;
+    }
+
+    function validateSchema() {
+      warnings = [];
+      if (!rulesData || !Array.isArray(rulesData.documents)) {
+        warnings.push('Missing or invalid documents array');
+      }
+      if (!Array.isArray(rulesData.reconciliations)) {
+        warnings.push('Missing or invalid reconciliations array');
+      }
+      (rulesData.documents || []).forEach(doc => {
+        if (!doc.id || !doc.name) warnings.push(`Document missing id or name`);
+        (doc.checks || []).forEach(chk => {
+          if (!chk.id || typeof chk.text !== 'string') warnings.push(`Check in ${doc.id} missing id or text`);
+        });
+      });
+      (rulesData.reconciliations || []).forEach((r, i) => {
+        if (!r.from || !r.to || !r.check) warnings.push(`Reconciliation ${i} missing from/to/check`);
+      });
+      renderWarnings();
+    }
+
+    function renderWarnings() {
+      const main = document.getElementById('editor-main');
+      const existing = main.querySelector('.warnings-container');
+      if (existing) existing.remove();
+      if (warnings.length === 0) return;
+      const div = document.createElement('div');
+      div.className = 'warnings-container';
+      div.innerHTML = warnings.map(w => `<div class="warning">${w}</div>`).join('');
+      main.prepend(div);
+    }
+
+    function renderSidebar() {
+      const docList = document.getElementById('doc-list');
+      const recList = document.getElementById('rec-list');
+      docList.innerHTML = '';
+      recList.innerHTML = '';
+
+      (rulesData.documents || []).forEach(doc => {
+        const el = document.createElement('div');
+        el.className = 'doc-item' + (selectedDocId === doc.id ? ' active' : '');
+        el.innerHTML = `<div class="short">${doc.shortName || doc.id}</div><div>${doc.name}</div>`;
+        el.onclick = () => selectDocument(doc.id);
+        docList.appendChild(el);
+      });
+
+      (rulesData.reconciliations || []).forEach((rec, idx) => {
+        const el = document.createElement('div');
+        el.className = 'rec-item' + (selectedRecIndex === idx ? ' active' : '');
+        el.textContent = `${rec.from} → ${rec.to}`;
+        el.onclick = () => selectReconciliation(idx);
+        recList.appendChild(el);
+      });
+    }
+
+    function selectDocument(id) {
+      selectedDocId = id;
+      selectedRecIndex = null;
+      currentTab = 'docs';
+      updateTabUI();
+      renderEditor();
+      renderSidebar();
+    }
+
+    function selectReconciliation(idx) {
+      selectedRecIndex = idx;
+      selectedDocId = null;
+      currentTab = 'recs';
+      updateTabUI();
+      renderEditor();
+      renderSidebar();
+    }
+
+    function updateTabUI() {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === currentTab));
+      document.getElementById('doc-list').hidden = currentTab !== 'docs';
+      document.getElementById('rec-list').hidden = currentTab !== 'recs';
+      document.getElementById('btn-add-rec').hidden = currentTab !== 'recs';
+    }
+
+    function renderEditor() {
+      const main = document.getElementById('editor-main');
+      main.innerHTML = '';
+      renderWarnings();
+
+      if (currentTab === 'docs' && selectedDocId) {
+        const doc = rulesData.documents.find(d => d.id === selectedDocId);
+        if (!doc) return;
+        const panel = document.createElement('div');
+        panel.className = 'panel';
+        panel.innerHTML = `
+          <h2>${doc.name} <span style="color:var(--steel);font-size:0.8em;">(${doc.shortName || doc.id})</span></h2>
+          <p style="color:var(--mist);margin-bottom:16px;font-size:0.9rem;">Importance: ${doc.importance || '—'} · Category: ${doc.category || '—'}</p>
+          <h3 style="margin-bottom:12px;">Checks</h3>
+          <div id="checks-container"></div>
+          <button class="secondary" id="btn-add-check" style="margin-top:8px;">+ Add Check</button>
+        `;
+        main.appendChild(panel);
+        renderChecks(doc);
+        document.getElementById('btn-add-check').onclick = () => addCheck(doc);
+      } else if (currentTab === 'recs' && selectedRecIndex !== null) {
+        const rec = rulesData.reconciliations[selectedRecIndex];
+        if (!rec) return;
+        const panel = document.createElement('div');
+        panel.className = 'panel';
+        panel.innerHTML = `
+          <h2>Reconciliation</h2>
+          <div class="field"><label>From (document id)</label><input type="text" id="rec-from" value="${escapeHtml(rec.from || '')}"></div>
+          <div class="field"><label>To (document id)</label><input type="text" id="rec-to" value="${escapeHtml(rec.to || '')}"></div>
+          <div class="field"><label>Check description</label><textarea id="rec-check">${escapeHtml(rec.check || '')}</textarea></div>
+          <div class="field"><label>Severity</label>
+            <select id="rec-severity">
+              <option value="critical" ${rec.severity === 'critical' ? 'selected' : ''}>critical</option>
+              <option value="high" ${rec.severity === 'high' ? 'selected' : ''}>high</option>
+              <option value="medium" ${rec.severity === 'medium' ? 'selected' : ''}>medium</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="success" id="btn-save-rec">Save</button>
+            <button class="danger" id="btn-delete-rec">Delete</button>
+          </div>
+        `;
+        main.appendChild(panel);
+        document.getElementById('btn-save-rec').onclick = () => saveReconciliation(selectedRecIndex);
+        document.getElementById('btn-delete-rec').onclick = () => deleteReconciliation(selectedRecIndex);
+      } else {
+        main.innerHTML = '<div class="empty">Select a document or reconciliation from the sidebar.</div>';
+      }
+    }
+
+    function renderChecks(doc) {
+      const container = document.getElementById('checks-container');
+      container.innerHTML = '';
+      (doc.checks || []).forEach((chk, idx) => {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        row.innerHTML = `
+          <div>
+            <div class="field" style="margin-bottom:6px;"><label>Check text</label>
+              <textarea data-idx="${idx}" class="check-text">${escapeHtml(chk.text || '')}</textarea>
+            </div>
+            <div style="font-size:0.75rem;color:var(--mist);">id: ${escapeHtml(chk.id || '')}</div>
+          </div>
+          <label class="required-toggle">
+            <input type="checkbox" data-idx="${idx}" class="check-required" ${chk.required ? 'checked' : ''}>
+            Required
+          </label>
+          <button class="danger" data-idx="${idx}" style="padding:6px 10px;">Mark not required</button>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.check-text').forEach(el => {
+        el.onchange = () => updateCheckText(doc, +el.dataset.idx, el.value);
+      });
+      container.querySelectorAll('.check-required').forEach(el => {
+        el.onchange = () => updateCheckRequired(doc, +el.dataset.idx, el.checked);
+      });
+      container.querySelectorAll('button.danger').forEach(btn => {
+        btn.onclick = () => {
+          const idx = +btn.dataset.idx;
+          doc.checks[idx].required = false;
+          saveDraft();
+          renderChecks(doc);
+        };
+      });
+    }
+
+    function updateCheckText(doc, idx, text) {
+      doc.checks[idx].text = text;
+      saveDraft();
+      validateSchema();
+    }
+
+    function updateCheckRequired(doc, idx, required) {
+      doc.checks[idx].required = required;
+      saveDraft();
+    }
+
+    function addCheck(doc) {
+      const id = prompt('New check id (e.g. of-new-check):');
+      if (!id) return;
+      if ((doc.checks || []).some(c => c.id === id)) {
+        alert('A check with that id already exists.');
+        return;
+      }
+      doc.checks = doc.checks || [];
+      doc.checks.push({ id, text: 'New check', required: true });
+      saveDraft();
+      renderChecks(doc);
+      validateSchema();
+    }
+
+    function saveReconciliation(idx) {
+      const rec = rulesData.reconciliations[idx];
+      rec.from = document.getElementById('rec-from').value.trim();
+      rec.to = document.getElementById('rec-to').value.trim();
+      rec.check = document.getElementById('rec-check').value.trim();
+      rec.severity = document.getElementById('rec-severity').value;
+      saveDraft();
+      validateSchema();
+      renderSidebar();
+      updateStatus('Reconciliation saved');
+    }
+
+    function deleteReconciliation(idx) {
+      if (!confirm('Delete this reconciliation?')) return;
+      rulesData.reconciliations.splice(idx, 1);
+      selectedRecIndex = null;
+      saveDraft();
+      renderSidebar();
+      renderEditor();
+      validateSchema();
+    }
+
+    function addReconciliation() {
+      rulesData.reconciliations = rulesData.reconciliations || [];
+      rulesData.reconciliations.push({ from: '', to: '', check: '', severity: 'high' });
+      selectedRecIndex = rulesData.reconciliations.length - 1;
+      saveDraft();
+      renderSidebar();
+      renderEditor();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.onclick = () => {
+        currentTab = tab.dataset.tab;
+        selectedDocId = null;
+        selectedRecIndex = null;
+        updateTabUI();
+        renderEditor();
+      };
+    });
+
+    document.getElementById('btn-add-rec').onclick = addReconciliation;
+
+    document.getElementById('btn-download').onclick = () => {
+      if (!rulesData) return;
+      const blob = new Blob([JSON.stringify(rulesData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'documents.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      updateStatus('Downloaded documents.json');
+    };
+
+    document.getElementById('btn-reload').onclick = () => {
+      if (confirm('Reload from server? Unsaved draft changes will be lost unless you downloaded them.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        loadRules();
+      }
+    };
+
+    document.getElementById('btn-reset-draft').onclick = () => {
+      if (confirm('Discard local draft and reload from server?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        loadRules();
+      }
+    };
+
+    // Init
+    loadRules();
+  </script>
+</body>
+</html>

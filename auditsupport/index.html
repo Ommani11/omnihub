@@ -299,12 +299,22 @@
                 <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-kahoot">Sync From Audit</button>
               </div>
             </div>
-            <div id="kahoot-list" class="kahoot-list"></div>
+            <div class="kahoot-add-row">
+              <label class="kahoot-add-label" for="kahoot-extra-select">Add bonus question from bank:</label>
+              <select id="kahoot-extra-select"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-kahoot-extra">+ Add to Quiz</button>
+            </div>
+            <div id="kahoot-limit-notice" class="limit-notice" hidden></div>
           </div>
+          <div id="kahoot-list" class="kahoot-list"></div>
         </div>
       </section>
     </main>
   </div>
+
+  <div id="print-root" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="/auditsupport/app.js"></script>
 </body>
 </html>

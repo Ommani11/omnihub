@@ -132,4 +132,4 @@ Loaded via `initQuestionBank()` → `setQuestionBank()`. Manual upload fallback 
 - RKE and TCF/RB counts use the `code` field on included findings only
 
 ---
-*Updated 2026-12-31 with Branch Audit Report (step 2). Last reviewed against feature/branch-audit-report. Update this file when major flows or data shapes change.*
+*Updated 2026-12-31: restored truncated app.js / styles.css / HTML hooks and wired Branch Audit Report as step 2. Last reviewed against the restored 5-step flow. Update this file when major flows or data shapes change.*

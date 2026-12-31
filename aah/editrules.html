@@ -79,6 +79,7 @@
       margin-bottom: 12px;
     }
     .doc-list, .rec-list { display: flex; flex-direction: column; gap: 4px; }
+    .doc-list[hidden], .rec-list[hidden] { display: none !important; }
     .doc-item, .rec-item {
       padding: 10px 12px;
       border-radius: 8px;
@@ -528,12 +529,13 @@
 
     // Tab switching
     document.querySelectorAll('.tab').forEach(tab => {
-      tab.onclick = () => {
+      tab.onclick = (e) => {
+        e.stopPropagation();
         currentTab = tab.dataset.tab;
         selectedDocId = null;
         selectedRecIndex = null;
-        updateTabUI();
         renderSidebar();
+        updateTabUI();
         renderEditor();
       };
     });

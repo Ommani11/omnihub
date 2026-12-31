@@ -343,12 +343,18 @@
         panel.innerHTML = `
           <h2>${doc.name} <span style="color:var(--steel);font-size:0.8em;">(${doc.shortName || doc.id})</span></h2>
           <p style="color:var(--mist);margin-bottom:16px;font-size:0.9rem;">Importance: ${doc.importance || '—'} · Category: ${doc.category || '—'}</p>
+          <h3 style="margin-bottom:12px;">Rules</h3>
+          <div id="rules-container"></div>
+          <button class="secondary" id="btn-add-rule" style="margin-top:8px;">+ Add Rule</button>
+          <hr style="margin:20px 0;border-color:color-mix(in oklab, white 10%, transparent);">
           <h3 style="margin-bottom:12px;">Checks</h3>
           <div id="checks-container"></div>
           <button class="secondary" id="btn-add-check" style="margin-top:8px;">+ Add Check</button>
         `;
         main.appendChild(panel);
+        renderRules(doc);
         renderChecks(doc);
+        document.getElementById('btn-add-rule').onclick = () => addRule(doc);
         document.getElementById('btn-add-check').onclick = () => addCheck(doc);
       } else if (currentTab === 'recs' && selectedRecIndex !== null) {
         const rec = rulesData.reconciliations[selectedRecIndex];
@@ -378,6 +384,44 @@
       } else {
         main.innerHTML = '<div class="empty">Select a document or reconciliation from the sidebar.</div>';
       }
+    }
+
+    function renderRules(doc) {
+      const container = document.getElementById('rules-container');
+      if (!container) return;
+      container.innerHTML = '';
+      (doc.rules || []).forEach((rule, idx) => {
+        const row = document.createElement('div');
+        row.className = 'check-row';
+        row.style.gridTemplateColumns = '1fr auto';
+        row.innerHTML = `
+          <div class="field" style="margin-bottom:0;">
+            <textarea data-idx="${idx}" class="rule-text">${escapeHtml(rule || '')}</textarea>
+          </div>
+          <button class="danger" data-idx="${idx}" style="padding:6px 10px;">Remove</button>
+        `;
+        container.appendChild(row);
+      });
+      container.querySelectorAll('.rule-text').forEach(el => {
+        el.onchange = () => {
+          doc.rules[+el.dataset.idx] = el.value;
+          saveDraft();
+        };
+      });
+      container.querySelectorAll('button.danger').forEach(btn => {
+        btn.onclick = () => {
+          doc.rules.splice(+btn.dataset.idx, 1);
+          saveDraft();
+          renderRules(doc);
+        };
+      });
+    }
+
+    function addRule(doc) {
+      doc.rules = doc.rules || [];
+      doc.rules.push('New rule');
+      saveDraft();
+      renderRules(doc);
     }
 
     function renderChecks(doc) {
